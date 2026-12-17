@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marlowby — Explore Your City, One Box at a Time</title>
+  <meta name="description" content="Marlowby is a monthly subscription box featuring the best local products, small businesses and cultural experiences from a different U.S. city every month.">
+  <meta name="theme-color" content="#120b06">
+  <meta property="og:title" content="Marlowby — Explore Your City, One Box at a Time">
+  <meta property="og:description" content="Marlowby is a monthly subscription box featuring the best local products, small businesses and cultural experiences from a different U.S. city every month.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
+  <script type="module" src="assets/js/bag3d.js"></script>
+</head>
+<body class="page-index">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Marlowby home">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 10 16 4l12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="10" r="2.2" fill="#ff6a1f"/></svg>
+    Marlowby
+  </a>
+  <nav class="nav" aria-label="Main">
+    <ul class="nav-list" id="nav-list">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="boxes.html">City Boxes</a></li>
+      <li><a href="makers.html">Makers</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="subscribe.html">Subscribe</a></li>
+    </ul>
+    <button class="nav-search-btn" type="button" data-open-search aria-label="Search the site (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="label">Search</span>
+    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span>Menu</span></button>
+  </nav>
+</header>
+
+<dialog class="search-dialog" aria-label="Search Marlowby">
+  <form role="search">
+    <label class="visually-hidden" for="site-search">Search cities, makers, plans and pages</label>
+    <input id="site-search" type="search" placeholder="Search cities, makers, foods…" autocomplete="off">
+    <button class="visually-hidden" type="submit">Go to first result</button>
+    <button class="close" type="button">Esc</button>
+  </form>
+  <p class="visually-hidden" role="status" aria-live="polite"></p>
+  <ul class="search-results"></ul>
+</dialog>
+
+<main id="main">
+<canvas id="bag-canvas" aria-hidden="true"></canvas>
+
+<!-- HERO ================================================================ -->
+<section class="hero" data-scene="hero" data-anchor="top" aria-labelledby="hero-title">
+  <div class="hero-mat" aria-hidden="true">
+    <div class="hero-mat__map" data-map="hero"></div>
+    <div class="hero-mat__ruler hero-mat__ruler--x" data-ruler="x"></div>
+    <div class="hero-mat__ruler hero-mat__ruler--y" data-ruler="y"></div>
+  </div>
+
+  <h1 id="hero-title" class="hero-word title-display">
+    <span class="split-line is-in"><span>Marlowby</span></span>
+    <span class="visually-hidden">: explore your city, one box at a time</span>
+  </h1>
+
+  <img class="hero-fallback" src="assets/img/bag-front.webp" width="810" height="1119"
+       alt="A bag of caramel popcorn from Ocean City, Maryland, the first item in Marlowby Box No. 01">
+
+  <p class="hero-copy reveal" style="--d:.3s">
+    <span class="hero-copy__eyebrow mono caps">Made for curious people. Built by small businesses.</span>
+    A curated box from a different U.S. city, every month. Snacks, goods and stories from the people who make them.
+  </p>
+
+  <aside class="hero-card glass reveal" style="--d:.45s" aria-label="This month">
+    <p class="hero-card__big title-serif">Box No. 01<br>Ocean City, MD</p>
+    <hr>
+    <p class="hero-card__small">Our launch box ships in June: boardwalk caramel corn, saltwater taffy and a beach day’s worth of local finds.</p>
+  </aside>
+
+  <a class="hero-cta btn btn--orange reveal" style="--d:.6s" href="subscribe.html">Get the launch box</a>
+
+  <div class="scroll-cue mono caps" aria-hidden="true">
+    <span class="scroll-cue__dot"></span> Scroll to explore
+  </div>
+
+  <a class="hero-tab mono caps" href="boxes.html#ocean-city">Box 01 · Ocean City</a>
+</section>
+
+<!-- STATEMENT =========================================================== -->
+<section class="statement" data-scene="statement" aria-labelledby="statement-title">
+  <div class="sticky">
+    <h2 id="statement-title" class="statement__title title-serif" data-reveal>
+      <span class="split-line"><span>Isn’t just</span></span>
+      <span class="split-line"><span style="--d:.1s">a snack.</span></span>
+    </h2>
+    <p class="statement__copy" data-reveal>
+      <span class="split-line"><span>Marlowby isn’t just a</span></span>
+      <span class="split-line"><span style="--d:.08s">subscription box. It’s a</span></span>
+      <span class="split-line"><span style="--d:.16s">whole American city,</span></span>
+      <span class="split-line"><span style="--d:.24s">folded flat and mailed*</span></span>
+      <span class="split-line"><span style="--d:.32s">to your door.</span></span>
+    </p>
+    <p class="footnote mono caps">* Popcorn included.</p>
+  </div>
+</section>
+
+<!-- LOCALS ============================================================== -->
+<section class="locals" data-scene="locals" aria-labelledby="locals-title">
+  <div class="sticky">
+    <h2 id="locals-title" class="locals__title" data-reveal>
+      <span class="split-line"><span>Made by locals<sup>*</sup></span></span>
+    </h2>
+    <p class="locals__sub mono caps text-orange reveal">Box No. 01 · Ocean City, Maryland</p>
+    <p class="locals__aside reveal">
+      Every item comes from a small business in or near the featured city.
+      We meet the makers, taste everything and tell their story in the box.
+    </p>
+    <p class="footnote mono caps">* Real people. No warehouses, no algorithms.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS ======================================================== -->
+<section class="how" id="how" data-scene="how" aria-labelledby="how-title">
+  <div class="wrap how__wrap">
+    <div class="how__intro">
+      <p class="eyebrow eyebrow--accent reveal">How it works</p>
+      <h2 id="how-title" class="title-serif how__title" data-reveal>
+        <span class="split-line"><span>One city.</span></span>
+        <span class="split-line"><span style="--d:.08s">One box.</span></span>
+        <span class="split-line"><span style="--d:.16s">Every month.</span></span>
+      </h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__n">01</span>
+        <h3 class="step__title">Pick your plan</h3>
+        <p>Choose Day Trip, Weekender or Local. Pay monthly or save with a yearly plan, and skip or cancel any time.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">02</span>
+        <h3 class="step__title">We pick a city</h3>
+        <p>Our team spends weeks in a new U.S. city, tasting, shopping and meeting the people behind its best small businesses.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">03</span>
+        <h3 class="step__title">Unbox the city</h3>
+        <p>Around the 15th, your box arrives with snacks, pantry goods and handmade pieces, plus a map of where to find them.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">04</span>
+        <h3 class="step__title">Meet the makers</h3>
+        <p>Read each maker’s story, reorder favorites straight from their shop and vote on which city we visit next.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- BURST =============================================================== -->
+<section class="burst" data-scene="burst" aria-labelledby="burst-title">
+  <div class="sticky burst__inner">
+    <p class="eyebrow eyebrow--plain mono reveal">Box No. 01 · June</p>
+    <h2 id="burst-title" class="burst__title title-display" data-reveal>
+      <span class="split-line"><span>Pop it</span></span>
+      <span class="split-line"><span style="--d:.1s">open.</span></span>
+    </h2>
+  </div>
+</section>
+
+<!-- INSIDE THE BOX ====================================================== -->
+<section class="inside" data-scene="inside" aria-labelledby="inside-title">
+  <div class="wrap inside__wrap">
+    <div class="inside__panel">
+      <p class="eyebrow eyebrow--accent reveal">Inside the launch box</p>
+      <h2 id="inside-title" class="title-serif inside__title" data-reveal>
+        <span class="split-line"><span>A beach day,</span></span>
+        <span class="split-line"><span style="--d:.08s">packed flat.</span></span>
+      </h2>
+      <ul class="inside__list">
+        <li class="reveal">
+          <span class="mono text-orange">01</span>
+          <div><strong>Caramel Popcorn, 10 oz</strong><span>Fisher’s Popcorn · Ocean City, MD</span></div>
+          <span class="tag">Star item</span>
+        </li>
+        <li class="reveal">
+          <span class="mono text-orange">02</span>
+          <div><strong>Saltwater taffy, 12 flavors</strong><span>Boardwalk Pull Co. · Ocean City, MD</span></div>
+        </li>
+        <li class="reveal">
+          <span class="mono text-orange">03</span>
+          <div><strong>Crab-shack seasoning blend</strong><span>Assateague Spice House · Berlin, MD</span></div>
+        </li>
+        <li class="reveal">
+          <span class="mono text-orange">04</span>
+          <div><strong>Sea-glass tumbled coaster</strong><span>Tideline Studio · Ocean City, MD</span></div>
+        </li>
+        <li class="reveal">
+          <span class="mono text-orange">05</span>
+          <div><strong>Boardwalk map &amp; postcard set</strong><span>Illustrated by the Marlowby city team</span></div>
+        </li>
+      </ul>
+      <a class="btn btn--ghost reveal" href="boxes.html#ocean-city">See the full box</a>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES ============================================================== -->
+<section class="cities" data-scene="out" aria-labelledby="cities-title">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Ocean City</span><span>New Orleans</span><span>Santa Fe</span><span>Portland</span><span>Nashville</span><span>Chicago</span><span>San Antonio</span><span>Seattle</span><span>Savannah</span><span>Detroit</span><span>Honolulu</span><span>Minneapolis</span>
+      <span>Ocean City</span><span>New Orleans</span><span>Santa Fe</span><span>Portland</span><span>Nashville</span><span>Chicago</span><span>San Antonio</span><span>Seattle</span><span>Savannah</span><span>Detroit</span><span>Honolulu</span><span>Minneapolis</span>
+    </div>
+  </div>
+  <div class="cities__pin">
+    <div class="cities__sticky">
+      <div class="wrap cities__head">
+        <div>
+          <p class="eyebrow eyebrow--accent reveal">Featured cities</p>
+          <h2 id="cities-title" class="title-serif cities__title" data-reveal>
+            <span class="split-line"><span>Twelve months,</span></span>
+            <span class="split-line"><span style="--d:.08s">twelve cities.</span></span>
+          </h2>
+        </div>
+        <a class="btn btn--ghost reveal" href="boxes.html">Browse every box</a>
+      </div>
+      <div class="cities__track" data-cities></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS =============================================================== -->
+<section class="section plans-teaser" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="plans-teaser__head">
+      <p class="eyebrow eyebrow--accent reveal">Plans</p>
+      <h2 id="plans-title" class="title-serif plans-teaser__title" data-reveal>
+        <span class="split-line"><span>Choose how far</span></span>
+        <span class="split-line"><span style="--d:.08s">you want to go.</span></span>
+      </h2>
+    </div>
+    <div class="picker" data-plan-picker>
+      <div class="picker__tabs" role="tablist" aria-label="Subscription plans"></div>
+      <div class="picker__panels"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS ============================================================= -->
+<section class="section reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <h2 id="reviews-title" class="title-serif reviews__title" data-reveal>
+      <span class="split-line"><span>Early testers</span></span>
+      <span class="split-line"><span style="--d:.08s">are hooked.</span></span>
+    </h2>
+    <p class="reviews__lede reveal">We sent our launch box to 120 beta testers across 31 states. Here’s what they told us.</p>
+    <div class="review-table reveal">
+      <div class="review-table__head mono caps">
+        <span>Ratings &amp; reviews</span>
+        <span>Beta reviews [ 120 ]</span>
+        <span class="text-orange">[ 4.9 / 5 ]</span>
+      </div>
+      <figure class="review">
+        <span class="review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“I’ve never been to Ocean City, but now I know exactly which popcorn stand I’m going to first.”</blockquote>
+        <figcaption><strong>Maya T.</strong> · Weekender, Phoenix AZ</figcaption>
+      </figure>
+      <figure class="review">
+        <span class="review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“The maker stories are the best part. I ordered more taffy the same night.”</blockquote>
+        <figcaption><strong>Jordan R.</strong> · Day Trip, Columbus OH</figcaption>
+      </figure>
+      <figure class="review">
+        <span class="review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“We use the Local box in my 5th-grade class. Every month is a new geography lesson.”</blockquote>
+        <figcaption><strong>Ms. Alvarez</strong> · Local, San Jose CA</figcaption>
+      </figure>
+      <figure class="review">
+        <span class="review__stars" role="img" aria-label="4.5 out of 5 stars">★★★★½</span>
+        <blockquote>“A gift that actually feels personal. My grandpa called me just to talk about the crab seasoning.”</blockquote>
+        <figcaption><strong>Sam K.</strong> · Gift subscriber, Denver CO</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION ============================================================= -->
+<section class="section mission" aria-labelledby="mission-title">
+  <div class="wrap mission__wrap">
+    <h2 id="mission-title" class="title-serif mission__title" data-reveal>
+      <span class="split-line"><span>Every box keeps</span></span>
+      <span class="split-line"><span style="--d:.08s">a main street open.</span></span>
+    </h2>
+    <dl class="stats">
+      <div class="reveal"><dt class="mono caps">Of each box price goes straight to makers</dt><dd><span data-count="60">60</span>%</dd></div>
+      <div class="reveal" style="--d:.1s"><dt class="mono caps">Small businesses in our first year</dt><dd><span data-count="60">60</span>+</dd></div>
+      <div class="reveal" style="--d:.2s"><dt class="mono caps">Miles from the city, max, for any item</dt><dd><span data-count="50">50</span></dd></div>
+    </dl>
+    <a class="btn btn--ghost reveal" href="about.html">Read our mission</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
+      <a class="btn btn--orange btn--lg reveal" style="--d:.1s" href="subscribe.html">Start my subscription</a>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="boxes.html">City boxes</a></li>
+          <li><a href="makers.html">Meet the makers</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Subscribe</h2>
+        <ul>
+          <li><a href="plans.html">Plans &amp; pricing</a></li>
+          <li><a href="plans.html#faq">FAQ</a></li>
+          <li><a href="subscribe.html">Sign up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About &amp; mission</a></li>
+          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="works-cited.html">Works cited</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say hello</h2>
+        <ul>
+          <li><a href="mailto:hello@marlowby.example">hello@marlowby.example</a></li>
+          <li><button class="linklike" type="button" data-open-search>Search the site</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Marlowby</div>
+    <div class="footer-legal">
+      <span>© <span data-year>2027</span> Marlowby · Explore your city, one box at a time.</span>
+      <span>Marlowby is a fictional company created for the BPA Website Design &amp; Development Team event.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

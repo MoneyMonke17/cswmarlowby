@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Boxes · Marlowby</title>
+  <meta name="description" content="Browse every Marlowby city box, from Ocean City, Maryland to Honolulu, Hawaii, and see the local products and makers inside each one.">
+  <meta name="theme-color" content="#120b06">
+  <meta property="og:title" content="City Boxes · Marlowby">
+  <meta property="og:description" content="Browse every Marlowby city box, from Ocean City, Maryland to Honolulu, Hawaii, and see the local products and makers inside each one.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/boxes.js"></script>
+</head>
+<body class="page-boxes">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Marlowby home">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 10 16 4l12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="10" r="2.2" fill="#ff6a1f"/></svg>
+    Marlowby
+  </a>
+  <nav class="nav" aria-label="Main">
+    <ul class="nav-list" id="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="boxes.html" aria-current="page">City Boxes</a></li>
+      <li><a href="makers.html">Makers</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="subscribe.html">Subscribe</a></li>
+    </ul>
+    <button class="nav-search-btn" type="button" data-open-search aria-label="Search the site (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="label">Search</span>
+    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span>Menu</span></button>
+  </nav>
+</header>
+
+<dialog class="search-dialog" aria-label="Search Marlowby">
+  <form role="search">
+    <label class="visually-hidden" for="site-search">Search cities, makers, plans and pages</label>
+    <input id="site-search" type="search" placeholder="Search cities, makers, foods…" autocomplete="off">
+    <button class="visually-hidden" type="submit">Go to first result</button>
+    <button class="close" type="button">Esc</button>
+  </form>
+  <p class="visually-hidden" role="status" aria-live="polite"></p>
+  <ul class="search-results"></ul>
+</dialog>
+
+<main id="main">
+<section class="page-hero wrap" aria-labelledby="page-title">
+  <span class="page-hero__no" aria-hidden="true">12</span>
+  <p class="eyebrow eyebrow--accent reveal">City boxes · 2027 season</p>
+  <h1 id="page-title" data-reveal>
+    <span class="split-line"><span>Twelve cities,</span></span>
+    <span class="split-line"><span style="--d:.08s"><em>one</em> at a time.</span></span>
+  </h1>
+  <p class="lede reveal">Each month our team moves into a new American city, tastes everything and packs the best of it into one box. Here’s the full 2027 route.</p>
+  <div class="hero-meta reveal">
+    <div class="meta-item"><b>12</b><span>Cities a year</span></div>
+    <div class="meta-item"><b>5</b><span>Regions</span></div>
+    <div class="meta-item"><b>60+</b><span>Local makers</span></div>
+  </div>
+</section>
+
+<section class="wrap section--tight" aria-labelledby="browse-title">
+  <h2 id="browse-title" class="visually-hidden">Browse boxes</h2>
+  <div class="toolbar">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
+      <label class="visually-hidden" for="box-search">Search boxes by city, state, month or product</label>
+      <input id="box-search" type="search" placeholder="Search a city, state or food…" autocomplete="off">
+    </div>
+    <div class="chips" role="group" aria-label="Filter by region" data-regions></div>
+    <p class="result-count" role="status" aria-live="polite" data-count></p>
+  </div>
+  <div class="box-grid" data-box-grid></div>
+  <noscript><p class="text-muted">Turn on JavaScript to browse the city boxes.</p></noscript>
+</section>
+
+<dialog class="city-dialog" aria-label="City box details">
+  <button class="city-dialog__close" type="button" aria-label="Close">✕</button>
+  <div class="city-dialog__inner" data-dialog-body></div>
+</dialog>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
+      <a class="btn btn--orange btn--lg reveal" style="--d:.1s" href="subscribe.html">Start my subscription</a>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="boxes.html">City boxes</a></li>
+          <li><a href="makers.html">Meet the makers</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Subscribe</h2>
+        <ul>
+          <li><a href="plans.html">Plans &amp; pricing</a></li>
+          <li><a href="plans.html#faq">FAQ</a></li>
+          <li><a href="subscribe.html">Sign up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About &amp; mission</a></li>
+          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="works-cited.html">Works cited</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say hello</h2>
+        <ul>
+          <li><a href="mailto:hello@marlowby.example">hello@marlowby.example</a></li>
+          <li><button class="linklike" type="button" data-open-search>Search the site</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Marlowby</div>
+    <div class="footer-legal">
+      <span>© <span data-year>2027</span> Marlowby · Explore your city, one box at a time.</span>
+      <span>Marlowby is a fictional company created for the BPA Website Design &amp; Development Team event.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

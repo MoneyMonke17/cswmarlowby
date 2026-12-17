@@ -1,0 +1,40 @@
+<!-- title: City Boxes -->
+<!-- description: Browse every Marlowby city box, from Ocean City, Maryland to Honolulu, Hawaii, and see the local products and makers inside each one. -->
+<!-- nav: boxes -->
+<!-- css: pages -->
+<!-- js: boxes -->
+
+<section class="page-hero wrap" aria-labelledby="page-title">
+  <span class="page-hero__no" aria-hidden="true">12</span>
+  <p class="eyebrow eyebrow--accent reveal">City boxes · 2027 season</p>
+  <h1 id="page-title" data-reveal>
+    <span class="split-line"><span>Twelve cities,</span></span>
+    <span class="split-line"><span style="--d:.08s"><em>one</em> at a time.</span></span>
+  </h1>
+  <p class="lede reveal">Each month our team moves into a new American city, tastes everything and packs the best of it into one box. Here’s the full 2027 route.</p>
+  <div class="hero-meta reveal">
+    <div class="meta-item"><b>12</b><span>Cities a year</span></div>
+    <div class="meta-item"><b>5</b><span>Regions</span></div>
+    <div class="meta-item"><b>60+</b><span>Local makers</span></div>
+  </div>
+</section>
+
+<section class="wrap section--tight" aria-labelledby="browse-title">
+  <h2 id="browse-title" class="visually-hidden">Browse boxes</h2>
+  <div class="toolbar">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
+      <label class="visually-hidden" for="box-search">Search boxes by city, state, month or product</label>
+      <input id="box-search" type="search" placeholder="Search a city, state or food…" autocomplete="off">
+    </div>
+    <div class="chips" role="group" aria-label="Filter by region" data-regions></div>
+    <p class="result-count" role="status" aria-live="polite" data-count></p>
+  </div>
+  <div class="box-grid" data-box-grid></div>
+  <noscript><p class="text-muted">Turn on JavaScript to browse the city boxes.</p></noscript>
+</section>
+
+<dialog class="city-dialog" aria-label="City box details">
+  <button class="city-dialog__close" type="button" aria-label="Close">✕</button>
+  <div class="city-dialog__inner" data-dialog-body></div>
+</dialog>

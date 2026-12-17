@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plans &amp; Pricing · Marlowby</title>
+  <meta name="description" content="Compare Marlowby subscription plans: Day Trip, Weekender and Local. Pay monthly or yearly, gift a box, skip or cancel any time.">
+  <meta name="theme-color" content="#120b06">
+  <meta property="og:title" content="Plans &amp; Pricing · Marlowby">
+  <meta property="og:description" content="Compare Marlowby subscription plans: Day Trip, Weekender and Local. Pay monthly or yearly, gift a box, skip or cancel any time.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/plans.js"></script>
+</head>
+<body class="page-plans">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Marlowby home">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 10 16 4l12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="10" r="2.2" fill="#ff6a1f"/></svg>
+    Marlowby
+  </a>
+  <nav class="nav" aria-label="Main">
+    <ul class="nav-list" id="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="boxes.html">City Boxes</a></li>
+      <li><a href="makers.html">Makers</a></li>
+      <li><a href="plans.html" aria-current="page">Plans</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="subscribe.html">Subscribe</a></li>
+    </ul>
+    <button class="nav-search-btn" type="button" data-open-search aria-label="Search the site (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="label">Search</span>
+    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span>Menu</span></button>
+  </nav>
+</header>
+
+<dialog class="search-dialog" aria-label="Search Marlowby">
+  <form role="search">
+    <label class="visually-hidden" for="site-search">Search cities, makers, plans and pages</label>
+    <input id="site-search" type="search" placeholder="Search cities, makers, foods…" autocomplete="off">
+    <button class="visually-hidden" type="submit">Go to first result</button>
+    <button class="close" type="button">Esc</button>
+  </form>
+  <p class="visually-hidden" role="status" aria-live="polite"></p>
+  <ul class="search-results"></ul>
+</dialog>
+
+<main id="main">
+<section class="page-hero wrap" aria-labelledby="page-title">
+  <span class="page-hero__no" aria-hidden="true">$29</span>
+  <p class="eyebrow eyebrow--accent reveal">Plans &amp; pricing</p>
+  <h1 id="page-title" data-reveal>
+    <span class="split-line"><span>Pick how far</span></span>
+    <span class="split-line"><span style="--d:.08s">you <em>travel.</em></span></span>
+  </h1>
+  <p class="lede reveal">Three ways to explore. Every plan includes free U.S. shipping, a new city each month and the freedom to skip or cancel whenever you want.</p>
+</section>
+
+<section class="wrap section--tight" aria-labelledby="plans-title">
+  <div class="plans-bar">
+    <h2 id="plans-title" class="title-serif" style="font-size:var(--step-2)">Choose a plan</h2>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <span class="save-note">Save up to 15% yearly</span>
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button type="button" aria-pressed="true" data-billing="monthly">Monthly</button>
+        <button type="button" aria-pressed="false" data-billing="yearly">Yearly</button>
+      </div>
+    </div>
+  </div>
+  <div class="plans" data-plans></div>
+</section>
+
+<section class="section wrap" aria-labelledby="compare-title">
+  <h2 id="compare-title" class="title-serif reveal" style="font-size:var(--step-3);margin-bottom:2rem">Compare everything</h2>
+  <div class="compare-wrap reveal" tabindex="0" role="region" aria-label="Plan comparison table, scrolls sideways on small screens">
+    <table class="compare">
+      <caption>What’s included in each plan</caption>
+      <thead>
+        <tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Day Trip</th><th scope="col">Weekender</th><th scope="col">Local</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Items per box</th><td>3–4</td><td>6–8</td><td>10+</td></tr>
+        <tr><th scope="row">Fold-out city map</th><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+        <tr><th scope="row">Maker zine</th><td class="no">—</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+        <tr><th scope="row">Recipe cards</th><td class="no">—</td><td class="no">—</td><td class="yes">Included</td></tr>
+        <tr><th scope="row">Premium handmade piece</th><td class="no">—</td><td class="no">—</td><td class="yes">Every box</td></tr>
+        <tr><th scope="row">Live virtual maker tour</th><td class="no">—</td><td class="no">—</td><td class="yes">Monthly</td></tr>
+        <tr><th scope="row">Vote on next city</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Free U.S. shipping</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Skip or cancel any time</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section--tight" aria-labelledby="gift-title">
+  <div class="gift reveal">
+    <div class="stack-md">
+      <p class="eyebrow eyebrow--accent">Gifting</p>
+      <h2 id="gift-title">Give someone a whole city.</h2>
+      <p>Send 3, 6 or 12 months of Marlowby to anyone in the U.S. We include a handwritten note and you choose the start month. No renewal surprises: gift plans end on their own.</p>
+      <a class="btn btn--orange" href="subscribe.html?gift=1">Send a gift</a>
+    </div>
+    <div class="gift__tag" aria-hidden="true">
+      <span>To: a curious friend</span>
+      <b>Box<br>No. 01<br>Ocean<br>City</b>
+      <span>From: Marlowby</span>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="faq" aria-labelledby="faq-title">
+  <div class="two-col">
+    <h2 id="faq-title" class="reveal">Questions, answered.</h2>
+    <div class="faq reveal">
+      <details>
+        <summary>When will my box arrive?</summary>
+        <p>Boxes ship on the 8th of every month and usually arrive around the 15th. Sign up by the 1st to get that month’s city.</p>
+      </details>
+      <details>
+        <summary>Can I skip a month or cancel?</summary>
+        <p>Yes. Skip any month or cancel from your account before the 1st and you won’t be charged for the next box. No phone calls, no fees.</p>
+      </details>
+      <details>
+        <summary>What if I have food allergies?</summary>
+        <p>Tell us during sign-up. Every item lists its ingredients in the zine, and Weekender and Local subscribers can choose a nut-free or gluten-free box.</p>
+      </details>
+      <details>
+        <summary>Do you ship outside the United States?</summary>
+        <p>Not yet. We currently ship to all 50 states, including Alaska and Hawaii, for free.</p>
+      </details>
+      <details>
+        <summary>How do makers get paid?</summary>
+        <p>We buy every item up front at a fair wholesale price. About 60% of your box price goes directly to the small businesses inside it.</p>
+      </details>
+      <details>
+        <summary>Can my classroom use Marlowby?</summary>
+        <p>Yes! The Local plan includes a monthly live video tour with a maker, which teachers use for geography and social studies lessons.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
+      <a class="btn btn--orange btn--lg reveal" style="--d:.1s" href="subscribe.html">Start my subscription</a>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="boxes.html">City boxes</a></li>
+          <li><a href="makers.html">Meet the makers</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Subscribe</h2>
+        <ul>
+          <li><a href="plans.html">Plans &amp; pricing</a></li>
+          <li><a href="plans.html#faq">FAQ</a></li>
+          <li><a href="subscribe.html">Sign up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About &amp; mission</a></li>
+          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="works-cited.html">Works cited</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say hello</h2>
+        <ul>
+          <li><a href="mailto:hello@marlowby.example">hello@marlowby.example</a></li>
+          <li><button class="linklike" type="button" data-open-search>Search the site</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Marlowby</div>
+    <div class="footer-legal">
+      <span>© <span data-year>2027</span> Marlowby · Explore your city, one box at a time.</span>
+      <span>Marlowby is a fictional company created for the BPA Website Design &amp; Development Team event.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
