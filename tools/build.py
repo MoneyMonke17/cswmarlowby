@@ -15,6 +15,7 @@ src/partials and writes <name>.html at the top of the project.
 Run it from the project folder:  python3 tools/build.py
 """
 import html
+import json
 import pathlib
 import re
 
@@ -29,7 +30,7 @@ HEAD = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#120b06">
+  <meta name="theme-color" content="#fbf3e6">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:type" content="website">
@@ -47,6 +48,21 @@ def settings(text):
     found = dict(re.findall(r"<!--\s*(\w+):\s*(.*?)\s*-->", text.split("\n\n", 1)[0]))
     body = re.sub(r"\A(\s*<!--.*?-->\s*)+", "", text, flags=re.S)
     return found, body
+
+
+def photo_credits():
+    """MLA-style entries for every photo in assets/img/photos/credits.json."""
+    path = ROOT / "assets/img/photos/credits.json"
+    if not path.exists():
+        return ""
+    items = []
+    for c in sorted(json.loads(path.read_text()).values(), key=lambda c: c["author"].lower()):
+        lic = f'<a href="{html.escape(c["licurl"])}">{html.escape(c["license"])}</a>' if c.get("licurl") else html.escape(c["license"])
+        items.append(
+            f'    <li>{html.escape(c["author"])}. <em>{html.escape(c["title"])}</em>. Wikimedia Commons, '
+            f'<a href="{html.escape(c["page"])}">commons.wikimedia.org</a>. License: {lic}.</li>'
+        )
+    return "\n".join(items)
 
 
 def build():
@@ -75,6 +91,7 @@ def build():
             lambda m: ' aria-current="page"' if m.group(1) == nav else "",
             header,
         )
+        body = body.replace("<!-- photo-credits -->", photo_credits())
         out = f"{head}{hdr}\n<main id=\"main\">\n{body.strip()}\n</main>\n\n{footer}</body>\n</html>\n"
         (ROOT / f"{name}.html").write_text(out)
         print("built", f"{name}.html")

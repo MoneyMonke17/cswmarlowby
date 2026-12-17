@@ -4,7 +4,8 @@
    opens from the card or from a link like boxes.html#seattle.
    ========================================================================== */
 import { CITIES } from "./data.js";
-import { cityMapSVG } from "./art.js";
+import { photoOrMap } from "./art.js";
+import { PHOTOS } from "./photos.js";
 import { observeReveals } from "./site.js";
 
 const grid = document.querySelector("[data-box-grid]");
@@ -24,7 +25,7 @@ chips.innerHTML = regions
 function card(c) {
   return `<button class="city-card reveal" type="button" data-id="${c.id}" id="${c.id}" style="--c1:${c.colors[0]};--c2:${c.colors[1]}" aria-haspopup="dialog">
     <span class="city-card__art">
-      ${cityMapSVG(c.id)}
+      ${photoOrMap(PHOTOS[c.id], c.id, { credit: false })}
       <span class="city-card__no">Box ${c.no} · ${c.month}</span>
       <span class="city-card__big" aria-hidden="true">${c.short}</span>
     </span>
@@ -72,14 +73,14 @@ function openCity(id) {
   lastFocus = document.activeElement;
   dialogBody.innerHTML = `
     <div class="city-dialog__art city-card__art" style="--c1:${c.colors[0]};--c2:${c.colors[1]}">
-      ${cityMapSVG(c.id)}
+      ${photoOrMap(PHOTOS[c.id], c.id)}
       <span class="city-card__no">Box ${c.no} · ${c.month} 2027</span>
       <span class="city-card__big" aria-hidden="true">${c.short}</span>
     </div>
     <div class="city-dialog__body">
       <p class="eyebrow eyebrow--accent">${c.region} · ${c.theme}</p>
       <h2 id="dialog-title" class="title-serif" style="font-size:var(--step-3)">${c.city}, ${c.state}</h2>
-      <p style="color:var(--cream-dim);margin:0">${c.blurb}</p>
+      <p style="color:var(--fg-dim);margin:0">${c.blurb}</p>
       <h3 class="mono caps" style="font-size:.75rem;color:var(--muted)">What’s inside</h3>
       <ol class="items">
         ${c.items

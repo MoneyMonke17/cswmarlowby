@@ -2,7 +2,8 @@
    Marlowby — Makers page: maker profiles with a craft filter
    ========================================================================== */
 import { CITIES, MAKERS } from "./data.js";
-import { cityMapSVG } from "./art.js";
+import { photoOrMap } from "./art.js";
+import { PHOTOS } from "./photos.js";
 import { observeReveals } from "./site.js";
 
 const list = document.querySelector("[data-makers]");
@@ -22,12 +23,15 @@ chips.innerHTML = Object.keys(groups)
 
 function profile(m) {
   const city = CITIES.find((c) => c.no === m.box);
+  const photo = PHOTOS[m.photo];
   const art = m.real
-    ? `<img src="assets/img/bag-front.webp" width="810" height="1119" alt="Bag of caramel popcorn from ${m.name}">`
-    : `<span class="maker__mono" aria-hidden="true">${m.name[0]}</span>`;
+    ? `<img class="maker__bag" src="assets/img/bag-front.webp" width="810" height="1119" alt="Bag of caramel popcorn from ${m.name}">`
+    : photo
+      ? ""
+      : `<span class="maker__mono" aria-hidden="true">${m.name[0]}</span>`;
   return `<article class="maker reveal" id="maker-${m.box}">
     <div class="maker__art" style="--c1:${city.colors[0]};--c2:${city.colors[1]}">
-      ${cityMapSVG(city.id, { pin: false })}
+      ${photoOrMap(m.real ? PHOTOS[city.id] : photo, city.id, { pin: false })}
       <a class="maker__box" href="boxes.html#${city.id}">Box ${m.box} · ${city.city}</a>
       ${art}
     </div>

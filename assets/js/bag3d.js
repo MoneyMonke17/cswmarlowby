@@ -8,11 +8,15 @@
    Build notes
    - The pouch is two curved planes (front + back) that meet at their edges.
      The front uses the product photo; the back is our own Marlowby label.
+   - A soft "studio" environment map gives the foil real reflections, and a
+     generated normal map adds crinkles and the ridged heat seals.
    - Each popcorn kernel is an icosphere pushed outward in a few random
      directions, which gives the lumpy "cauliflower" shape of popped corn.
    - Rendering pauses when the bag is off screen or the tab is hidden.
    ========================================================================== */
 import * as THREE from "../../vendor/three/three.min.js";
+
+const { RoomEnvironment } = THREE;
 
 const canvas = document.getElementById("bag-canvas");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,7 +29,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
    ------------------------------------------------------------------------- */
 const TAU = Math.PI * 2;
 const SCENES = {
-  hero:      { x: 0.0,  y: -0.17, s: 0.56, rx: 0.06,  ry: -0.38,       rz: 0.05,  burst: 0,   o: 1 },
+  hero:      { x: -0.13, y: -0.15, s: 0.54, rx: 0.06,  ry: -0.38,       rz: 0.05,  burst: 0,   o: 1 },
   statement: { x: 0.0,  y: 0.0,   s: 0.74, rx: -0.12, ry: 2.75,        rz: -0.32, burst: 0,   o: 1 },
   locals:    { x: 0.0,  y: -0.36, s: 0.44, rx: 0.05,  ry: TAU - 0.15,  rz: 0.12,  burst: 0,   o: 1 },
   how:       { x: 0.52, y: -0.02, s: 0.6,  rx: 0.04,  ry: TAU + 0.45,  rz: -0.1,  burst: 0,   o: 1 },
@@ -36,7 +40,7 @@ const SCENES = {
 const MOBILE = { xScale: 0.15, sScale: 0.82 };
 // on phones some scenes move the bag so it doesn't cover the text
 const MOBILE_SCENES = {
-  hero:   { y: 0.1,   s: 0.42 },
+  hero:   { x: 0, y: 0.12,  s: 0.42 },
   statement: { s: 0.56 },
   locals: { y: 0.0,   s: 0.36 },
   how:    { y: 0.62,  s: 0.36 },
@@ -57,20 +61,23 @@ document.documentElement.classList.add("has-webgl");
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 0.95;
 
 const scene = new THREE.Scene();
+// studio lighting for reflections on the foil
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
 camera.position.set(0, 0, 12);
 
-scene.add(new THREE.HemisphereLight(0xffe7cc, 0x2a1306, 1.1));
-const key = new THREE.DirectionalLight(0xfff1de, 2.6);
+scene.add(new THREE.HemisphereLight(0xfff1e0, 0x8a6a4a, 0.55));
+const key = new THREE.DirectionalLight(0xfff1de, 1.9);
 key.position.set(-4, 5, 7);
 scene.add(key);
-const rim = new THREE.PointLight(0xff6a1f, 60, 30, 1.6);
+const rim = new THREE.PointLight(0xff9a50, 35, 30, 1.6);
 rim.position.set(5, -2, -3);
 scene.add(rim);
-const fill = new THREE.PointLight(0xffb070, 22, 30, 1.6);
+const fill = new THREE.PointLight(0xffd2a0, 12, 30, 1.6);
 fill.position.set(4, 3, 5);
 scene.add(fill);
 
@@ -85,6 +92,7 @@ function pouchGeometry() {
   const g = new THREE.PlaneGeometry(BAG_W, BAG_H, 56, 72);
   const pos = g.attributes.position;
   const uv = g.attributes.uv;
+  const shade = [];
   for (let i = 0; i < pos.count; i++) {
     const u = uv.getX(i);
     const v = uv.getY(i);
@@ -96,7 +104,11 @@ function pouchGeometry() {
     pos.setZ(i, z);
     // the sides pull in a little where the bag is fullest
     pos.setX(i, pos.getX(i) * (1 - 0.05 * (z / BULGE)));
+    // slightly darker where the bag pinches flat, like soft ambient shadow
+    const k = 0.8 + 0.2 * Math.sqrt(z / BULGE);
+    shade.push(k, k, k);
   }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(shade, 3));
   g.computeVertexNormals();
   return g;
 }
@@ -110,8 +122,20 @@ function tex(url) {
   return t;
 }
 
+const crinkles = loader.load("assets/img/bag-normal.webp", () => requestRender());
 const bagMat = (map) =>
-  new THREE.MeshStandardMaterial({ map, alphaTest: 0.5, roughness: 0.34, metalness: 0.22 });
+  new THREE.MeshPhysicalMaterial({
+    map,
+    normalMap: crinkles,
+    normalScale: new THREE.Vector2(0.6, 0.6),
+    vertexColors: true,
+    alphaTest: 0.5,
+    roughness: 0.3,
+    metalness: 0.12,
+    clearcoat: 0.35,          // glossy laminate on top of the print
+    clearcoatRoughness: 0.18,
+    envMapIntensity: 0.55
+  });
 
 const bag = new THREE.Group();
 const pivot = new THREE.Group(); // pivot lets the bag tilt from its center
@@ -121,6 +145,27 @@ back.rotation.y = Math.PI;
 pivot.add(front, back);
 bag.add(pivot);
 scene.add(bag);
+
+// soft contact shadow that sits under the bag
+function shadowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, "rgba(60,32,12,0.55)");
+  grd.addColorStop(0.5, "rgba(60,32,12,0.2)");
+  grd.addColorStop(1, "rgba(60,32,12,0)");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+const shadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(1, 1),
+  new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false })
+);
+shadow.rotation.x = -Math.PI / 2.15;
+shadow.renderOrder = -1;
+scene.add(shadow);
 
 /* -------------------------------------------------------------------------
    Popcorn kernels
@@ -135,8 +180,8 @@ function kernelGeometry(seed) {
   );
   const v = new THREE.Vector3();
   const colors = [];
-  const caramel = new THREE.Color(0xc9741f);
-  const light = new THREE.Color(0xf3c27a);
+  const caramel = new THREE.Color(0xa8551a);
+  const light = new THREE.Color(0xe2a153);
   for (let i = 0; i < pos.count; i++) {
     v.fromBufferAttribute(pos, i).normalize();
     // a small core with many round "puffs" pushing out of it
@@ -153,7 +198,7 @@ function kernelGeometry(seed) {
 }
 
 const KERNELS_PER_MESH = reduceMotion ? 30 : 70;
-const kernelMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.05 });
+const kernelMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.02, envMapIntensity: 0.6 });
 const kernelMeshes = [11, 23, 47].map((seed) => {
   const m = new THREE.InstancedMesh(kernelGeometry(seed), kernelMat, KERNELS_PER_MESH);
   m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -298,6 +343,12 @@ function frame() {
     current.rz + Math.sin(t * 0.8) * 0.02 * idle
   );
   canvas.style.opacity = current.o.toFixed(3);
+
+  // shadow follows the bag; it fades as the bag pops open or flies away
+  const hover = 0.12 + Math.sin(t * 1.1) * 0.06 * idle;
+  shadow.position.set(bag.position.x, bag.position.y - (BAG_H / 2) * scale - hover - 0.15, -0.4);
+  shadow.scale.set(BAG_W * scale * 1.5, BAG_W * scale * 0.9, 1);
+  shadow.material.opacity = Math.max(0, 1 - Math.min(1, current.burst) * 0.85) * (1 - Math.abs(Math.sin(current.rz)) * 0.8);
 
   // kernels fly from the top of the bag
   bag.updateMatrixWorld();

@@ -81,3 +81,14 @@ export function cityMapSVG(id, { pin = true } = {}) {
   ${water}${pinMark}
 </svg>`;
 }
+
+/**
+ * Returns an <img> for a real photo (with a shade for text legibility and a
+ * small credit), or the generated map when no photo is available.
+ */
+export function photoOrMap(photo, id, { pin = true, credit = true } = {}) {
+  if (!photo) return cityMapSVG(id, { pin });
+  return `<img class="photo" src="${photo.src}" alt="${photo.alt}" loading="lazy" decoding="async" width="${photo.w}" height="${photo.h}"><span class="shade" aria-hidden="true"></span>${
+    credit ? `<span class="credit">Photo: ${photo.author}</span>` : ""
+  }`;
+}

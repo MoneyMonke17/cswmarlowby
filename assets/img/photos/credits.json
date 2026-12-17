@@ -1,0 +1,57 @@
+{
+ "hero": {
+  "src": "assets/img/photos/hero.webp",
+  "alt": "People walking on the wooden boardwalk in Ocean City, Maryland, with shops on one side and the beach on the other",
+  "w": 1400,
+  "h": 849,
+  "author": "David",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boardwalk_of_Ocean_City,_Maryland.jpg",
+  "title": "Boardwalk of Ocean City, Maryland.jpg"
+ },
+ "ocean-city": {
+  "src": "assets/img/photos/ocean-city.webp",
+  "alt": "The boardwalk in Ocean City, Maryland",
+  "w": 1000,
+  "h": 607,
+  "author": "David",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boardwalk_of_Ocean_City,_Maryland.jpg",
+  "title": "Boardwalk of Ocean City, Maryland.jpg"
+ },
+ "new-orleans": {
+  "src": "assets/img/photos/new-orleans.webp",
+  "alt": "Bourbon Street in the French Quarter of New Orleans, lined with iron balconies",
+  "w": 1000,
+  "h": 666,
+  "author": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bourbon_St,_French_Quarter,_New_Orleans,_USA2.jpg",
+  "title": "Bourbon St, French Quarter, New Orleans, USA2.jpg"
+ },
+ "nashville": {
+  "src": "assets/img/photos/nashville.webp",
+  "alt": "Neon signs along Lower Broadway in Nashville, Tennessee",
+  "w": 1000,
+  "h": 750,
+  "author": "An Errant Knight",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:East_on_Lower_Broadway,_Aug_17.jpg",
+  "title": "East on Lower Broadway, Aug 17.jpg"
+ },
+ "chicago": {
+  "src": "assets/img/photos/chicago.webp",
+  "alt": "The Chicago skyline seen from the 16th Street bridge",
+  "w": 1000,
+  "h": 596,
+  "author": "John Picken",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicago_skyline_from_16th_Street_bridge.jpg",
+  "title": "Chicago skyline from 16th Street bridge.jpg"
+ }
+}

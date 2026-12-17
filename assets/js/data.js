@@ -265,6 +265,7 @@ export const CITIES = [
 export const MAKERS = [
   {
     name: "Fisher's Popcorn",
+    photo: "ocean-city",
     city: "Ocean City, MD",
     box: "01",
     craft: "Caramel popcorn",
@@ -275,6 +276,7 @@ export const MAKERS = [
   },
   {
     name: "Bywater Roasting",
+    photo: "coffee",
     city: "New Orleans, LA",
     box: "02",
     craft: "Coffee & chicory",
@@ -284,6 +286,7 @@ export const MAKERS = [
   },
   {
     name: "Cerrillos Clay",
+    photo: "pottery",
     city: "Madrid, NM",
     box: "03",
     craft: "Ceramics",
@@ -293,6 +296,7 @@ export const MAKERS = [
   },
   {
     name: "Casco Bay Preserves",
+    photo: "jam",
     city: "Portland, ME",
     box: "04",
     craft: "Jams & preserves",
@@ -302,6 +306,7 @@ export const MAKERS = [
   },
   {
     name: "Music Row Paper",
+    photo: "letterpress",
     city: "Nashville, TN",
     box: "05",
     craft: "Stationery",
@@ -311,6 +316,7 @@ export const MAKERS = [
   },
   {
     name: "Pilsen Cacao",
+    photo: "chocolate",
     city: "Chicago, IL",
     box: "06",
     craft: "Chocolate",
@@ -320,6 +326,7 @@ export const MAKERS = [
   },
   {
     name: "Southtown Paper Arts",
+    photo: "papel",
     city: "San Antonio, TX",
     box: "07",
     craft: "Papel picado",
@@ -329,6 +336,7 @@ export const MAKERS = [
   },
   {
     name: "Elliott Bay Smokehouse",
+    photo: "salmon",
     city: "Seattle, WA",
     box: "08",
     craft: "Smoked seafood",
@@ -338,6 +346,7 @@ export const MAKERS = [
   },
   {
     name: "Tybee Weavers",
+    photo: "weaving",
     city: "Tybee Island, GA",
     box: "09",
     craft: "Weaving",
@@ -347,6 +356,7 @@ export const MAKERS = [
   },
   {
     name: "Motor City Ink",
+    photo: "screenprint",
     city: "Detroit, MI",
     box: "10",
     craft: "Screen printing",
@@ -356,6 +366,7 @@ export const MAKERS = [
   },
   {
     name: "Mānoa Coffee Farm",
+    photo: "coffeefarm",
     city: "Honolulu, HI",
     box: "11",
     craft: "Coffee",
@@ -365,6 +376,7 @@ export const MAKERS = [
   },
   {
     name: "Lake Harriet Knits",
+    photo: "knitting",
     city: "Minneapolis, MN",
     box: "12",
     craft: "Knitwear",

@@ -4,25 +4,17 @@
    3 Plan picker (accessible tabs)   4 Count-up numbers
    ========================================================================== */
 import { CITIES, PLANS } from "./data.js";
-import { cityMapSVG } from "./art.js";
+import { photoOrMap } from "./art.js";
+import { PHOTOS } from "./photos.js";
 import { observeReveals } from "./site.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* 1 — Hero map and ruler numbers ----------------------------------------- */
-const heroMap = document.querySelector("[data-map='hero']");
-if (heroMap) heroMap.innerHTML = cityMapSVG("ocean-city-hero", { pin: false });
-
-document.querySelectorAll("[data-ruler]").forEach((el) => {
-  const count = el.dataset.ruler === "x" ? 24 : 16;
-  el.innerHTML = Array.from({ length: count + 1 }, (_, i) => `<span>${i * 10}</span>`).join("");
-});
 
 /* 2 — City gallery ------------------------------------------------------- */
 export function cityCard(c) {
   return `<a class="city-card reveal" href="boxes.html#${c.id}" style="--c1:${c.colors[0]};--c2:${c.colors[1]}">
     <div class="city-card__art">
-      ${cityMapSVG(c.id)}
+      ${photoOrMap(PHOTOS[c.id], c.id, { credit: false })}
       <span class="city-card__no">Box ${c.no} · ${c.month}</span>
       <span class="city-card__big" aria-hidden="true">${c.short}</span>
     </div>
