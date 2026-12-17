@@ -55,5 +55,71 @@ export const PHOTOS = {
   "licurl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chicago_skyline_from_16th_Street_bridge.jpg",
   "title": "Chicago skyline from 16th Street bridge.jpg"
+ },
+ "detroit": {
+  "src": "assets/img/photos/detroit.webp",
+  "alt": "The Detroit skyline seen across the Detroit River",
+  "w": 1000,
+  "h": 666,
+  "author": "Andrew Heneen",
+  "license": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Detroit_skyline_from_Windsor_riverfront.jpg",
+  "title": "Detroit skyline from Windsor riverfront.jpg"
+ },
+ "letterpress": {
+  "src": "assets/img/photos/letterpress.webp",
+  "alt": "Drawers of wooden and metal letterpress type",
+  "w": 960,
+  "h": 720,
+  "author": "Kyle Van Horn",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Letterpress_typefaces.jpg",
+  "title": "Letterpress typefaces.jpg"
+ },
+ "taffy": {
+  "src": "assets/img/photos/taffy.webp",
+  "alt": "A pile of colorful wrapped saltwater taffy",
+  "w": 1000,
+  "h": 666,
+  "author": "Sean Freese",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Assorted_saltwater_taffy_(6776346754).jpg",
+  "title": "Assorted saltwater taffy (6776346754).jpg"
+ },
+ "santa-fe": {
+  "src": "assets/img/photos/santa-fe.webp",
+  "alt": "Adobe buildings in downtown Santa Fe, New Mexico",
+  "w": 500,
+  "h": 335,
+  "author": "Daniel Schwen",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Fe_downtown.jpg",
+  "title": "Santa Fe downtown.jpg"
+ },
+ "san-antonio": {
+  "src": "assets/img/photos/san-antonio.webp",
+  "alt": "Restaurants and trees along the San Antonio River Walk",
+  "w": 960,
+  "h": 723,
+  "author": "3steph14",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:San_Antonio_riverwalk.jpg",
+  "title": "San Antonio riverwalk.jpg"
+ },
+ "seattle": {
+  "src": "assets/img/photos/seattle.webp",
+  "alt": "The neon Public Market sign at Pike Place Market in Seattle",
+  "w": 1000,
+  "h": 666,
+  "author": "Madi Fawcett",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Public_Market_sign_at_Pike_Place_Market,_2017.jpg",
+  "title": "Public Market sign at Pike Place Market, 2017.jpg"
  }
 };

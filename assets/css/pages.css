@@ -326,3 +326,19 @@
   color: var(--fg-dim);
 }
 .note strong { color: var(--fg); }
+
+/* full-width photo with caption (About) */
+.photo-band { margin: 0 auto clamp(3rem, 8vh, 6rem); }
+.photo-band img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: calc(var(--radius) * 1.5); box-shadow: var(--shadow); }
+.photo-band figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}

@@ -532,3 +532,7 @@ main > section { position: relative; z-index: 2; }
 .stats dt { font-size: 0.75rem; letter-spacing: 0.05em; color: var(--muted); max-width: 22ch; }
 .stats dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-5); letter-spacing: -0.05em; line-height: 0.9; }
 @media (max-width: 767.98px) { .stats { grid-template-columns: 1fr; } }
+
+.inside__photo { margin: 0; width: 100%; }
+.inside__photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.inside__photo figcaption { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); margin-top: 0.5rem; letter-spacing: 0.03em; }
