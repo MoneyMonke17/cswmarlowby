@@ -9,7 +9,7 @@
     "css:watch": "sass src/scss:assets/css --no-source-map --style=expanded --watch",
     "map": "node tools/map.mjs",
     "html": "python3 tools/build.py",
-    "build": "npm run map && npm run css && npm run html",
+    "build:site": "npm run map && npm run css && npm run html",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {

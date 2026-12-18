@@ -40,10 +40,12 @@ npm install
 ```
 
 ```bash
-npm run build
+npm run build:site
 ```
 
-`npm run build` runs three steps that also work on their own: `npm run map` (route map), `npm run css` (Sass) and `npm run html` (pages). Only Python 3 is needed for `npm run html`.
+`npm run build:site` runs three steps that also work on their own: `npm run map` (route map), `npm run css` (Sass) and `npm run html` (pages). Only Python 3 is needed for `npm run html`. Commit the rebuilt files along with your changes.
+
+The script is not called `build` on purpose. Vercel runs a script named `build` on every deploy, but the finished pages are already in the repository, so Vercel only needs to serve them.
 
 The team table on the About page reads from the `team` list in `src/data/content.json`. Put each member’s name and role there, then run `npm run html`.
 
@@ -57,9 +59,11 @@ npm run serve
 
 Then go to http://localhost:8000. Without npm, `python3 -m http.server 8000` does the same thing.
 
-## Publishing with GitHub Pages
+## Publishing
 
-In the repository on GitHub, open **Settings**, then **Pages**. Under **Build and deployment**, choose **Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, and save. The site appears at https://moneymonke17.github.io/cswmarlowby/ after a minute or two.
+The site is published on Vercel and on GitHub Pages (https://moneymonke17.github.io/cswmarlowby/). Both update by themselves a minute or two after a change is pushed to `main`. Neither one needs a build step, because the finished pages are committed.
+
+To set up GitHub Pages on a new copy of the repository, open **Settings**, then **Pages**. Under **Build and deployment**, choose **Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, and save.
 
 ## Credits
 
