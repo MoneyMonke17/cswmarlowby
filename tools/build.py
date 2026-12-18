@@ -62,6 +62,7 @@ HEAD = """<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
   <title>{title}</title>
   <meta name="description" content="{description}">
   <meta name="theme-color" content="#fcfbf7">
@@ -273,6 +274,26 @@ def render_city_cards():
     return "\n".join(out)
 
 
+def render_city_rail():
+    """The twelve cities as large photo cards for the home page. home.js
+    moves them sideways as you scroll and draws the route on the map."""
+    out = []
+    for c in CITIES:
+        p = PHOTOS[c["photo"]]
+        out.append(
+            f'<li class="rail__card" data-city="{c["id"]}">\n'
+            f'  <img src="{esc(p["src"])}" width="{p["w"]}" height="{p["h"]}" alt="{esc(p["alt"])}" loading="lazy">\n'
+            f'  <div class="rail__text">\n'
+            f'    <p class="rail__when">Box {c["no"]}, {esc(c["month"])} {c["year"]}</p>\n'
+            f'    <h3 class="rail__city"><a href="boxes.html#{c["id"]}">{esc(c["city"])}'
+            f'<span class="rail__state">{esc(c["stateName"])}</span></a></h3>\n'
+            f'    <p class="rail__theme">{esc(c["theme"])}</p>\n'
+            f"  </div>\n"
+            f"</li>"
+        )
+    return "\n".join(out)
+
+
 def render_city_sheets():
     """A dialog for each box: photo, the full packing list and the maker."""
     close = (
@@ -373,6 +394,7 @@ RENDER = {
     "route-list": render_route_list,
     "plan-cards": render_plan_cards,
     "city-cards": render_city_cards,
+    "city-rail": render_city_rail,
     "city-sheets": render_city_sheets,
     "gift-rows": render_gift_rows,
     "money-rows": render_money_rows,

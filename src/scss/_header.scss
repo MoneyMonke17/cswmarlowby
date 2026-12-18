@@ -137,3 +137,11 @@
 @include up($bp-lg) {
   .nav-list__cta { display: none; }
 }
+
+// the narrowest phones (320px): tighten the bar so nothing hangs off the edge
+@include down(360px) {
+  .site-header__inner { gap: 0.75rem; }
+  .logo { gap: 0.45rem; font-size: 1.125rem; }
+  .nav { gap: 0.5rem; }
+  .menu-btn { padding-inline: 0.6rem; }
+}

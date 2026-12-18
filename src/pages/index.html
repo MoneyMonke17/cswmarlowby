@@ -4,97 +4,150 @@
 <!-- css: home -->
 <!-- js: home -->
 
+<!-- The 3D popcorn bag is drawn on this one canvas, fixed over the page.
+     assets/js/bag3d.js moves it from chapter to chapter as you scroll. -->
 <canvas id="bag-canvas" aria-hidden="true"></canvas>
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <h1 id="hero-title">Explore your city, one box at a time.</h1>
-    <p class="lede">Every month, Marlowby sends you snacks, pantry goods and handmade things from small businesses in a different U.S. city. You get to know a new place, and the makers get paid fairly for every item.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="plans.html">See plans and prices</a>
-      <a class="btn btn--secondary" href="#box">Look inside Box 01</a>
-    </div>
-    <p class="hero__note">From $24 a month. Skip a month or cancel anytime.</p>
-  </div>
-  <figure class="hero__photo">
-    <img src="assets/img/photos/hero.webp" width="1400" height="849" fetchpriority="high" alt="The Ocean City boardwalk on a summer evening, with a Ferris wheel in the distance and shops along the boards">
-    <img class="hero__bag-still" src="assets/img/bag-still.webp" width="600" height="656" alt="">
-    <figcaption>Box 01 comes from the boardwalk in Ocean City, Maryland. <span class="credit">Photo: David, CC BY 2.0</span></figcaption>
-  </figure>
-</section>
-
-<section class="how" id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <h2 id="how-title">How Marlowby works</h2>
-    <ol class="steps">
-      <li class="step">
-        <span class="step__no" aria-hidden="true">1</span>
-        <h3>Pick a plan</h3>
-        <p>Choose Day Trip, Weekender or Local. Pay month to month, or pay for the year and save about 15%.</p>
-      </li>
-      <li class="step">
-        <span class="step__no" aria-hidden="true">2</span>
-        <h3>We spend a month in the next city</h3>
-        <p>Our city team visits markets, kitchens and studios, tastes everything and picks the five best things to send you.</p>
-      </li>
-      <li class="step">
-        <span class="step__no" aria-hidden="true">3</span>
-        <h3>Your box arrives by the 15th</h3>
-        <p>Every item comes with a note from the people who made it, and a map of where to find them if you ever visit. Turn the bag over and you’ll see.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="box" id="box" aria-labelledby="box-title">
-  <div class="wrap box__grid">
-    <div class="box__intro">
-      <h2 id="box-title">Inside Box 01: Ocean City, Maryland</h2>
-      <p class="lede">Our launch box is a day on the boardwalk: caramel corn from a copper kettle, saltwater taffy, crab seasoning for the grill and two things to keep.</p>
-    </div>
-    <div class="box__stage" aria-hidden="true"><div class="box__spot"></div></div>
-    <div class="box__list">
-      <div class="slip">
-        <table>
-          <caption><strong>Packing list</strong> Weekender box, June 2027</caption>
-          <thead>
-            <tr><th scope="col">Item</th><th scope="col">Made in</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Caramel kettle corn, 8 oz <span class="slip__maker">Wexley’s Kettle Corn</span></th><td>Ocean City, MD</td></tr>
-            <tr><th scope="row">Saltwater taffy in 12 flavors <span class="slip__maker">Boardwalk Pull Co.</span></th><td>Ocean City, MD</td></tr>
-            <tr><th scope="row">Crab-shack seasoning <span class="slip__maker">Assateague Spice House</span></th><td>Berlin, MD</td></tr>
-            <tr><th scope="row">Sea-glass coaster <span class="slip__maker">Tideline Studio</span></th><td>Ocean City, MD</td></tr>
-            <tr><th scope="row">Watercolor boardwalk postcards (6) <span class="slip__maker">Pier Light Prints</span></th><td>Ocean City, MD</td></tr>
-          </tbody>
-          <tfoot>
-            <tr><td colspan="2">Also inside: a boardwalk map and the maker zine.</td></tr>
-          </tfoot>
-        </table>
+<!-- 1. The bag on the boardwalk, under the wordmark. With motion, the hero
+     holds still while night falls and the bag comes forward. -->
+<section class="hero" data-ground="dark" aria-labelledby="hero-title">
+  <div class="hero__pin">
+    <div class="hero__stage">
+      <div class="hero__scene" aria-hidden="true">
+        <img class="hero__photo" src="assets/img/photos/hero-soft.webp" width="1600" height="900" alt="" fetchpriority="high">
       </div>
-      <p class="box__more"><a href="boxes.html#ocean-city">See the full Ocean City box</a> or <a href="boxes.html">browse all twelve cities</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section route" id="cities" aria-labelledby="route-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="route-title">Twelve cities, one each month</h2>
-      <p class="lede">The first season starts on the Atlantic boardwalk in June 2027 and ends by the lakes of Minneapolis in May 2028.</p>
-    </div>
-    <div class="route__grid">
-      <div class="route__map">
-        <!-- include: route-map.svg -->
+      <div class="hero__grid">
+        <h1 class="masthead" id="hero-title">
+          <span class="masthead__word">Marlowby<span class="visually-hidden">:</span></span>
+          <span class="masthead__line">Explore your city, one box at a time.</span>
+        </h1>
+        <div class="hero__spot" aria-hidden="true">
+          <img class="bag-still" src="assets/img/bag-still.webp" width="600" height="656" alt="">
+        </div>
+        <div class="hero__aside">
+          <p>Every month, a box of snacks, pantry goods and handmade things from small businesses in a different U.S. city.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="plans.html">See plans and prices</a>
+            <a class="btn btn--light" href="#box">Look inside Box 01</a>
+          </div>
+        </div>
+        <p class="hero__card">Box 01 ships June 10, 2027, from the boardwalk in Ocean City, Maryland. Plans start at $24 a month.</p>
+        <p class="hero__credit">Boardwalk photo: David, CC BY 2.0</p>
       </div>
-      <ol class="route__list">
-        <!-- render: route-list -->
-      </ol>
     </div>
   </div>
 </section>
 
-<section class="section makers-home" aria-labelledby="makers-title">
+<!-- 2. The bag alone, turning -->
+<section class="chapter chapter--turn" id="story" data-ground="dark" aria-labelledby="turn-title">
+  <div class="chapter__pin">
+    <div class="chapter__stage">
+      <h2 class="chapter-line turn__title" id="turn-title" data-reveal data-split data-at="-0.3">It isn’t just popcorn.</h2>
+      <div class="turn__spot" aria-hidden="true">
+        <img class="bag-still" src="assets/img/poster-front.webp" width="560" height="760" alt="" loading="lazy">
+      </div>
+      <p class="turn__text" data-reveal data-at="0.1">It’s caramel corn the Wexley family has stirred by hand on the Ocean City boardwalk since 1978, and it’s the first of five things in Box 01. Everything in a Marlowby box comes from a small business in that month’s city.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. How it works, one step at a time while the bag turns to its back -->
+<section class="chapter chapter--steps" id="how" data-ground="dark" aria-labelledby="how-title">
+  <div class="chapter__pin">
+    <div class="chapter__stage">
+      <div class="steps-panel">
+        <h2 class="steps-panel__title" id="how-title">How Marlowby works</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__no" aria-hidden="true">1</span>
+            <h3>Pick a plan</h3>
+            <p>Choose Day Trip, Weekender or Local. Pay month to month, or pay for the year and save about 15%.</p>
+          </li>
+          <li class="step">
+            <span class="step__no" aria-hidden="true">2</span>
+            <h3>We spend a month in the next city</h3>
+            <p>Our city team visits markets, kitchens and studios, tastes everything and picks the five best things to send you.</p>
+          </li>
+          <li class="step">
+            <span class="step__no" aria-hidden="true">3</span>
+            <h3>Your box arrives by the 15th</h3>
+            <p>Every item comes with a note from the people who made it, and a map of where to find them if you ever visit. Turn the bag over and you’ll see.</p>
+          </li>
+        </ol>
+        <div class="steps-panel__meter" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      <div class="steps__spot" aria-hidden="true">
+        <img class="bag-still" src="assets/img/poster-back.webp" width="560" height="760" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Box 01: the bag tears open across the name of the city -->
+<section class="chapter chapter--box" id="box" data-ground="dark" aria-labelledby="box-title">
+  <div class="chapter__pin">
+    <div class="chapter__stage">
+      <h2 class="box-title" id="box-title" data-at="0.08">
+        <span class="box-title__kicker">Inside Box 01<span class="visually-hidden">:</span></span>
+        <span class="box-title__city"><span>Ocean</span> <span>City</span></span>
+        <span class="box-title__state"><span class="visually-hidden">, </span>Maryland</span>
+      </h2>
+      <p class="box-caption" data-reveal data-at="0.6">Our launch box is a day on the boardwalk: caramel corn from a copper kettle, saltwater taffy, crab seasoning for the grill and two things to keep.</p>
+      <div class="box__spot" aria-hidden="true">
+        <img class="bag-still" src="assets/img/poster-open.webp" width="760" height="760" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="box-list">
+    <div class="wrap box-list__grid">
+      <div class="box-list__spot" aria-hidden="true"></div>
+      <div class="box-list__body">
+        <div class="slip">
+          <table>
+            <caption><strong>Packing list</strong> Weekender box, June 2027</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Made in</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Caramel kettle corn, 8 oz <span class="slip__maker">Wexley’s Kettle Corn</span></th><td>Ocean City, MD</td></tr>
+              <tr><th scope="row">Saltwater taffy in 12 flavors <span class="slip__maker">Boardwalk Pull Co.</span></th><td>Ocean City, MD</td></tr>
+              <tr><th scope="row">Crab-shack seasoning <span class="slip__maker">Assateague Spice House</span></th><td>Berlin, MD</td></tr>
+              <tr><th scope="row">Sea-glass coaster <span class="slip__maker">Tideline Studio</span></th><td>Ocean City, MD</td></tr>
+              <tr><th scope="row">Watercolor boardwalk postcards (6) <span class="slip__maker">Pier Light Prints</span></th><td>Ocean City, MD</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="2">Also inside: a boardwalk map and the maker zine.</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="box__more"><a href="boxes.html#ocean-city">See the full Ocean City box</a> or <a href="boxes.html">browse all twelve cities</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Twelve cities. Scrolling moves the cards sideways and draws the
+     year's route on the map, one leg per city. -->
+<section class="cities" id="cities" data-ground="light" aria-labelledby="cities-title">
+  <div class="cities__pin">
+    <div class="cities__stage">
+      <div class="cities__head">
+        <h2 id="cities-title">Twelve cities, one each month</h2>
+        <p class="lede">The first season starts on the Atlantic boardwalk in June 2027 and ends by the lakes of Minneapolis in May 2028.</p>
+        <div class="cities__map">
+          <!-- include: route-map.svg -->
+        </div>
+      </div>
+      <div class="rail" tabindex="-1">
+        <ol class="rail__track">
+          <!-- render: city-rail -->
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section makers-home" data-ground="light" aria-labelledby="makers-title">
   <div class="wrap">
     <div class="section-head section-head--split">
       <div>
@@ -109,7 +162,7 @@
   </div>
 </section>
 
-<section class="section plans-home" id="plans" aria-labelledby="plans-title">
+<section class="section plans-home" id="plans" data-ground="light" aria-labelledby="plans-title">
   <div class="wrap">
     <div class="section-head section-head--split">
       <div>
@@ -131,7 +184,7 @@
   </div>
 </section>
 
-<section class="section reviews" aria-labelledby="reviews-title">
+<section class="section reviews" data-ground="light" aria-labelledby="reviews-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="reviews-title">What our test subscribers said</h2>
@@ -154,7 +207,7 @@
   </div>
 </section>
 
-<section class="section kraft money" id="money" aria-labelledby="money-title">
+<section class="section kraft money" id="money" data-ground="light" aria-labelledby="money-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="money-title">Where your $49 goes</h2>
@@ -178,7 +231,7 @@
   </div>
 </section>
 
-<section class="section faq-home" aria-labelledby="faq-title">
+<section class="section faq-home" data-ground="light" aria-labelledby="faq-title">
   <div class="wrap faq-home__grid">
     <div>
       <h2 id="faq-title">Questions</h2>
@@ -205,13 +258,18 @@
   </div>
 </section>
 
-<section class="section closing-home" aria-labelledby="closing-title">
-  <div class="wrap closing">
+<!-- 6. The bag comes back and lands in front of the wordmark -->
+<section class="closing" id="start" data-ground="dark" aria-labelledby="closing-title">
+  <p class="closing__word" aria-hidden="true">Marlowby</p>
+  <div class="closing__spot" aria-hidden="true">
+    <img class="bag-still" src="assets/img/bag-still.webp" width="600" height="656" alt="" loading="lazy">
+  </div>
+  <div class="closing__text">
     <h2 id="closing-title">Your first city is Ocean&nbsp;City, Maryland.</h2>
-    <p class="lede">Order by June 1, 2027, and Box 01 ships on June 10.</p>
+    <p>Order by June 1, 2027, and Box 01 ships on June 10.</p>
     <div class="btn-row">
       <a class="btn btn--primary" href="subscribe.html">Start my subscription</a>
-      <a class="btn btn--secondary" href="subscribe.html?gift=1">Give a box as a gift</a>
+      <a class="btn btn--light" href="subscribe.html?gift=1">Give a box as a gift</a>
     </div>
   </div>
 </section>

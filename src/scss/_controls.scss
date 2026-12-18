@@ -39,6 +39,13 @@
   color: var(--paper);
   &:hover { background: #343b46; color: var(--paper); }
 }
+// an outlined button for dark grounds (the night chapters on the home page)
+.btn--light {
+  background: transparent;
+  border-color: rgb(245 238 226 / 0.75);
+  color: #f5eee2;
+  &:hover { background: #f5eee2; border-color: #f5eee2; color: var(--ink); }
+}
 .btn--sm { min-height: 40px; padding: 0.45rem 0.95rem; font-size: 0.9375rem; }
 .btn--block { display: flex; width: 100%; }
 

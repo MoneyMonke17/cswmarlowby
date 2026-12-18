@@ -1,8 +1,25 @@
 // Marlowby home page
+// The page is told in chapters, like a short film about the popcorn bag:
+// the bag on the boardwalk under the wordmark, the bag alone at night, how
+// Marlowby works, Box 01 tearing open over the name of the city, twelve
+// cities sideways, then the useful parts on paper and a closing scene.
+//
+// Without JavaScript, or with reduced motion, every chapter is an ordinary
+// section and all of its text is visible. home.js adds .chapters-on to the
+// page when it runs; only then are chapters pinned and their words brought
+// in as you scroll.
 @use "tokens" as *;
 
-// The 3D bag is drawn on one fixed canvas. It sits above the hero, "how it
-// works" and Box 01 sections; the scroll position decides where it goes.
+.page-index {
+  --night: #0e1923;   // the chapters' night-blue ground
+  --cream: #f5eee2;   // text on night
+  --cream-2: #b8c4ce; // secondary text on night
+  --line-night: rgb(245 238 226 / 0.18);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+// The 3D bag is drawn on one fixed canvas above the page content. Each
+// chapter keeps an empty "spot" where the bag goes; bag3d.js reads it.
 #bag-canvas {
   position: fixed;
   top: 0;
@@ -14,254 +31,567 @@
   pointer-events: none;
 }
 
-// Hero ---------------------------------------------------------------------
-.hero {
-  display: grid;
-  @include up($bp-md) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: clamp(36rem, calc(100svh - var(--header-h)), 58rem);
-  }
-}
-.hero__copy {
-  align-self: center;
-  padding: 2.25rem var(--gutter) 3rem;
-  h1 {
-    font-size: clamp(2.625rem, 1.5rem + 3.4vw, 4.25rem);
-    font-stretch: 114%;
-    max-width: 11ch;
-  }
-  .lede { margin-top: 1.5rem; max-width: 31rem; }
-  .btn-row { margin-top: 2rem; }
-  @include up($bp-md) {
-    // line the text up with the page container on wide screens
-    padding: 3rem clamp(2rem, 5vw, 5rem) 4rem max(var(--gutter), (100vw - #{$max}) / 2);
-  }
-}
-.hero__note { margin-top: 1rem; font-size: var(--fs-sm); color: var(--ink-2); }
-
-.hero__photo {
-  position: relative;
-  order: -1;
-  img:first-child {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    object-position: 10% 50%;
-  }
-  figcaption {
-    position: absolute;
-    left: 0.75rem;
-    bottom: 0.75rem;
-    max-width: calc(100% - 1.5rem);
-    padding: 0.4rem 0.7rem;
-    border-radius: 6px;
-    background: rgb(31 36 44 / 0.78);
-    color: var(--white);
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-  .credit { opacity: 0.75; margin-left: 0.25rem; }
-  @include down($bp-md) {
-    figcaption {
-      position: static;
-      max-width: none;
-      padding: 0.6rem var(--gutter) 0;
-      background: none;
-      color: var(--ink-2);
-    }
-    .credit { opacity: 1; }
-  }
-  @include up($bp-md) {
-    order: 0;
-    img:first-child { aspect-ratio: auto; position: absolute; inset: 0; height: 100%; }
-    figcaption { left: 1.25rem; bottom: 1.25rem; }
-  }
-}
-// A still picture of the bag, shown only when the 3D view can't run
-.hero__bag-still {
-  position: absolute;
-  left: 4%;
-  bottom: -6%;
-  width: 40%;
-  max-width: 300px;
-  filter: drop-shadow(0 18px 24px rgb(31 36 44 / 0.35));
-  @include up($bp-md) { left: -12%; bottom: 10%; width: 42%; max-width: 340px; }
+// Still pictures of the bag, shown in the spots when 3D can't run
+.bag-still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   .has-webgl & { display: none; }
 }
+.hero__spot,
+.turn__spot,
+.steps__spot,
+.box__spot,
+.closing__spot {
+  position: relative;
+}
 
-// How it works -------------------------------------------------------------
-.how {
-  padding-top: var(--section);
-  h2 { font-size: var(--fs-2xl); }
+// The night chapters ----------------------------------------------------------
+.hero,
+.chapter,
+.closing {
+  background: var(--night);
+  color: var(--cream);
+  a:not(.btn) { color: #ffd27a; }
+  a:not(.btn):hover { color: var(--white); }
+  :focus-visible { outline-color: var(--marigold); }
+}
+
+// Header over the night chapters: no paper behind it and cream type. home.js
+// sets data-ground="light" while a paper section is under the header.
+.js .page-index .site-header:not([data-ground="light"]) {
+  background: transparent;
+  backdrop-filter: none;
+  &.is-scrolled {
+    background: rgb(14 25 35 / 0.72);
+    border-bottom-color: var(--line-night);
+    @supports (backdrop-filter: blur(1px)) {
+      background: rgb(14 25 35 / 0.55);
+      backdrop-filter: saturate(1.1) blur(12px);
+    }
+  }
+  .logo,
+  .logo:hover { color: var(--cream); }
+  .search-btn,
+  .menu-btn {
+    background: rgb(245 238 226 / 0.06);
+    border-color: rgb(245 238 226 / 0.4);
+    color: var(--cream);
+    &:hover { border-color: var(--cream); color: var(--cream); }
+  }
+  kbd { background: transparent; border-color: rgb(245 238 226 / 0.4); color: var(--cream-2); }
+  :focus-visible { outline-color: var(--marigold); }
+  @include up($bp-lg) {
+    .nav-list a { color: var(--cream); }
+  }
+}
+
+// 1. Hero ---------------------------------------------------------------------
+.hero {
+  position: relative;
+  margin-top: calc(-1 * var(--header-h)); // runs up under the header
+}
+.hero__stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 42% 50%;
+  }
+  // a scrim only where the words sit: along the bottom, and (on wide
+  // screens) toward the right, so they stay readable over the shop lights
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1; // over the photo, which is layered once it starts to scale
+    background: linear-gradient(to top, rgb(14 25 35 / 0.86), rgb(14 25 35 / 0.62) 30%, rgb(14 25 35 / 0) 58%);
+    @include up($bp-md) {
+      background:
+        linear-gradient(to left, rgb(14 25 35 / 0.74), rgb(14 25 35 / 0.5) 30%, rgb(14 25 35 / 0) 52%),
+        linear-gradient(to top, rgb(14 25 35 / 0.7), rgb(14 25 35 / 0) 26%),
+        linear-gradient(to bottom, rgb(14 25 35 / 0.55), rgb(14 25 35 / 0) 55%);
+    }
+  }
+  // night falls as you scroll (home.js sets --hero-p from 0 to 1)
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--night);
+    opacity: 0;
+  }
+}
+.hero__grid {
+  container-type: inline-size; // the wordmark is sized from this width
+  display: grid;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 0.5rem) var(--gutter) 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(30svh, 1fr) auto auto;
+  row-gap: 1rem;
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 30vw) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    row-gap: 0;
+    padding-bottom: 1.75rem;
+  }
+}
+.masthead {
+  display: grid;
+  row-gap: 0.75rem;
+  margin: 0;
+  @include up($bp-md) { grid-column: 1 / -1; grid-row: 1; row-gap: 1.1rem; }
+}
+// The wordmark spans the page from margin to margin. "Marlowby" set this
+// way is 5.74em wide from the M's stem to the tail of the y.
+.masthead__word {
+  display: block;
+  margin-left: -0.068em; // the M's stem lines up with the text below it
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 16.5vw;
+  font-size: calc(100cqi / 5.74);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+.masthead__line {
+  display: block;
+  max-width: 10.5em;
+  font-family: var(--font-voice);
+  font-weight: 380;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--cream);
+}
+.hero__spot {
+  @include up($bp-md) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    height: min(60svh, 44vw);
+  }
+}
+.hero__aside {
+  max-width: 26rem;
+  p { font-size: var(--fs-base); line-height: 1.5; }
+  .btn-row { margin-top: 1rem; }
+  @include down($bp-sm) {
+    .btn--light { display: none; } // the page goes there next anyway
+  }
+  @include up($bp-md) {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
+    p { font-size: var(--fs-md); }
+    .btn-row { margin-top: 1.5rem; }
+  }
+}
+.hero__card {
+  display: none;
+  @include up($bp-md) {
+    display: block;
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    max-width: 21rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line-night);
+    border-radius: var(--r-md);
+    background: rgb(14 25 35 / 0.6);
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+    @supports (backdrop-filter: blur(1px)) {
+      background: rgb(14 25 35 / 0.4);
+      backdrop-filter: blur(14px) saturate(1.1);
+    }
+  }
+}
+.hero__credit {
+  font-size: 0.8125rem;
+  color: var(--cream);
+  @include up($bp-md) { grid-column: 3; grid-row: 3; align-self: end; justify-self: end; }
+}
+
+// 2–4. Chapters ---------------------------------------------------------------
+.chapter__stage {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 1.25rem) var(--gutter) 2rem;
+}
+.chapter-line {
+  font-family: var(--font-voice);
+  font-weight: 360;
+  font-size: clamp(2.5rem, 1.2rem + 3.9vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--cream);
+}
+
+// 2. "It isn't just popcorn": the words stand either side of the bag
+.chapter--turn .chapter__stage {
+  grid-template-rows: auto minmax(34svh, 1fr) auto;
+  row-gap: 1rem;
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 32vw) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+  }
+}
+.turn__title {
+  @include up($bp-md) { justify-self: end; max-width: 7ch; text-align: right; }
+}
+.turn__spot {
+  @include up($bp-md) { height: min(66svh, 50vw); }
+}
+.turn__text {
+  max-width: 24rem;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--cream-2);
+  @include up($bp-md) { font-size: var(--fs-md); }
+}
+
+// 3. How it works: the steps on the left, the bag turning on the right
+.chapter--steps .chapter__stage {
+  grid-template-rows: minmax(34svh, 1fr) auto;
+  row-gap: 1.5rem;
+  @include up($bp-md) {
+    grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    padding-left: max(var(--gutter), (100vw - #{$max}) / 2);
+  }
+}
+.steps-panel {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+  @include down($bp-md) { grid-row: 2; }
+}
+.steps__spot {
+  @include down($bp-md) { grid-row: 1; }
+  @include up($bp-md) { height: min(64svh, 44vw); }
+}
+.steps-panel__title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--cream-2);
 }
 .steps {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: step;
 }
 .step {
   display: grid;
-  grid-template-columns: 3rem 1fr;
-  column-gap: 1.25rem;
-  align-content: center;
-  max-width: 34rem;
-  padding-block: 2.5rem;
-  h3 { font-size: var(--fs-xl); align-self: center; }
-  p { grid-column: 2; margin-top: 0.75rem; color: var(--ink-2); font-size: var(--fs-md); line-height: 1.5; }
-  // tall steps give the bag time to turn between them
-  @include up($bp-md) {
-    min-height: 88vh;
-    padding-block: 4rem;
+  grid-template-columns: 2.75rem 1fr;
+  column-gap: 1rem;
+  row-gap: 0.6rem;
+  h3 {
+    align-self: center;
+    font-family: var(--font-voice);
+    font-weight: 380;
+    font-size: var(--fs-2xl);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
   }
+  p { grid-column: 2; max-width: 30rem; font-size: var(--fs-base); line-height: 1.55; color: var(--cream-2); }
+  @include up($bp-md) { p { font-size: var(--fs-md); } }
 }
 .step__no {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 2px solid var(--ink);
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid rgb(245 238 226 / 0.6);
   border-radius: 50%;
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-weight: 650;
+  font-size: 1.0625rem;
+}
+.steps-panel__meter {
+  display: none;
+  gap: 0.4rem;
+  max-width: 12rem;
+  span { flex: 1; height: 3px; border-radius: 2px; background: rgb(245 238 226 / 0.2); transition: background-color 0.4s ease; }
+  span.is-on { background: var(--marigold); }
 }
 
-// Box 01 -------------------------------------------------------------------
-.box {
-  --band: #1d4b6b;
-  padding-block: var(--section);
-  background: var(--band);
-  color: var(--paper);
-  .lede { color: #d6e2ea; }
-  a { color: #ffd27a; }
-  a:hover { color: var(--white); }
-  :focus-visible { outline-color: var(--marigold); }
-  h2 { font-size: var(--fs-2xl); color: var(--white); }
-}
-// Phones: heading, then the stage where the bag opens, then the list.
-// Wider screens: the bag opens in the left column beside the text.
-.box__grid {
-  display: grid;
-  row-gap: 2rem;
+// 4. Box 01: the name of the city across the screen, the bag just below
+// it, so the popcorn bursts up across the words
+.chapter--box .chapter__stage {
+  grid-template-rows: auto minmax(34svh, 1fr) auto;
+  row-gap: 1rem;
+  justify-items: center;
+  overflow: clip;
   @include up($bp-md) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    grid-template-areas:
-      "stage intro"
-      "stage list";
-    column-gap: clamp(2rem, 5vw, 5rem);
-    row-gap: 2.5rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 0;
+    padding-top: calc(var(--header-h) + 3svh);
   }
 }
-// On wide screens the band starts with room for the bag to arrive and tear
-// open before the heading comes up, and ends with room for it to float away.
-.box {
-  @include up($bp-md) { padding-bottom: max(var(--section), 24vh); }
+.box-title {
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  text-align: center;
+  line-height: 1;
+  @include up($bp-md) { justify-items: start; gap: 0.6rem; }
 }
-.box__intro {
-  .lede { margin-top: 1rem; }
-  @include up($bp-md) { grid-area: intro; padding-top: 30vh; }
+.box-title__kicker {
+  font-size: var(--fs-base);
+  font-weight: 650;
+  color: var(--marigold);
+  @include up($bp-md) { font-size: var(--fs-md); }
 }
-// Empty on purpose: room for the bag to open and the popcorn to fly. On
-// phones the stage is taller than the spot inside it, and the spot is
-// sticky, so the bag holds still under the header while it opens.
-.box__stage {
-  --spot: clamp(21rem, 96vw, 34rem);
-  height: calc(var(--spot) + 65vh);
-  @include up($bp-md) { grid-area: stage; height: auto; }
+.box-title__city {
+  display: block;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 20.5vw;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--cream);
+  text-wrap: balance;
+  > span { display: inline-block; }
+  @include up($bp-md) { font-size: min(13.6vw, 25svh); white-space: nowrap; }
+}
+.box-title__state {
+  font-family: var(--font-voice);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  color: var(--cream-2);
+  @include up($bp-md) { margin-top: 0.2rem; font-size: var(--fs-xl); }
 }
 .box__spot {
-  position: sticky;
-  top: calc(var(--header-h) + 1rem);
-  height: var(--spot);
-  @include up($bp-md) { display: none; }
+  grid-row: 2;
+  align-self: stretch;
+  width: 100%;
+  @include up($bp-md) {
+    width: min(36vw, 32rem);
+    margin-top: -4svh; // the bag stands a little in front of the words
+  }
 }
-.box__list {
-  .slip { color: var(--ink); }
-  @include up($bp-md) { grid-area: list; }
+.box-caption {
+  grid-row: 3;
+  max-width: 24rem;
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--cream-2);
+  text-align: center;
+  @include up($bp-md) {
+    position: absolute;
+    left: max(var(--gutter), (100vw - #{$max}) / 2);
+    bottom: 2.25rem;
+    text-align: left;
+  }
 }
-// without the 3D bag there is nothing to make room for
-.no-webgl {
-  .box { padding-bottom: var(--section); }
-  .box__intro { padding-top: 0; }
-  .box__stage { display: none; }
-}
-.box__more { margin-top: 1.5rem; color: #d6e2ea; }
 
-// Route --------------------------------------------------------------------
-.route__grid {
+// The packing list follows on the same night ground. With 3D on a wide
+// screen, the open bag hangs on the left while the list comes up beside it.
+.box-list {
+  padding-block: 3rem var(--section);
+}
+.box-list__grid {
   display: grid;
-  gap: 2.5rem;
-  @include up($bp-lg) {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    gap: 3.5rem;
-    align-items: center;
-  }
+  gap: 2rem;
+  max-width: 44rem;
 }
-.route__list {
-  padding: 0;
-  list-style: none;
-  counter-reset: city;
-  border-top: 1px solid var(--line);
-  @include up($bp-sm) { columns: 2; column-gap: 2rem; border-top: 0; }
-  @include up($bp-lg) { columns: 1; border-top: 1px solid var(--line); }
-  li { counter-increment: city; break-inside: avoid; border-bottom: 1px solid var(--line); }
-  a {
-    display: grid;
-    grid-template-columns: 1.6rem auto 1fr auto;
-    grid-template-areas: "no city theme when";
-    column-gap: 0.7rem;
-    align-items: center;
-    padding: 0.5rem 0.25rem;
-    color: var(--ink);
-    text-decoration: none;
-    border-radius: 6px;
-    &::before {
-      content: counter(city);
-      grid-area: no;
-      align-self: center;
-      display: grid;
-      place-items: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--white);
-      font-size: 0.75rem;
-      font-weight: 700;
+.box-list__spot { display: none; }
+@include up($bp-md) {
+  .has-webgl {
+    .box-list { padding-block: 14vh 34vh; }
+    .box-list__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      max-width: none;
     }
-    &:hover, &.is-active { background: #f3eee3; }
-    &:hover::before, &.is-active::before { background: var(--marigold); color: var(--ink); }
+    .box-list__spot { display: block; }
   }
 }
-.route__city { grid-area: city; font-weight: 600; }
-.route__theme {
-  grid-area: theme;
-  font-size: 0.875rem;
-  color: var(--ink-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  @include down($bp-sm) { visibility: hidden; }
+.box-list__body {
+  position: relative;
+  z-index: 2; // in front of the bag's canvas
+  .slip { color: var(--ink); }
 }
-.route__when { grid-area: when; font-size: 0.875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.box__more { margin-top: 1.5rem; color: var(--cream-2); }
 
-// Makers -------------------------------------------------------------------
-.makers-home .maker { gap: 1.5rem; }
+// 5. Twelve cities ------------------------------------------------------------
+// Without JavaScript the cards are a row you can scroll sideways. On a wide
+// screen with motion, scrolling down moves them across instead, and either
+// way the year's route draws itself on the map as the cards go by.
+.cities {
+  background: var(--paper);
+  color: var(--ink);
+}
+.cities__stage {
+  display: grid;
+  gap: 1.75rem;
+  padding: var(--section) 0 calc(var(--section) * 0.75);
+  @include up($bp-md) {
+    grid-template-columns: minmax(17rem, 30vw) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    min-height: 100svh;
+    padding: calc(var(--header-h) + 1rem) 0 2rem max(var(--gutter), (100vw - #{$max}) / 2);
+  }
+}
+.cities__head {
+  padding-inline: var(--gutter);
+  h2 { font-size: var(--fs-3xl); max-width: 11ch; }
+  .lede { margin-top: 0.85rem; }
+  @include up($bp-md) {
+    padding-inline: 0;
+    .lede { font-size: var(--fs-base); }
+  }
+}
+.cities__map {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+  .route-map__name { display: none; }
+  .route-map__leg { stroke-width: 2.6; stroke-dasharray: 5 9; }
+  .route-map__leg.is-active { stroke-width: 4; stroke-dasharray: none; }
+  .route-map__pin circle { r: 13px; }
+  .route-map__no { font-size: 14px; }
+}
+.rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  &:focus { outline: none; }
+}
+.rail__track {
+  display: flex;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  width: max-content;
+  margin: 0;
+  padding: 0.5rem var(--gutter) 1rem;
+  list-style: none;
+  @include up($bp-md) { padding-left: 0.5rem; }
+}
+.rail__card {
+  position: relative;
+  flex: none;
+  width: min(76vw, 21rem);
+  height: min(60svh, 28rem);
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--ink);
+  color: var(--white);
+  scroll-snap-align: start;
+  @include up($bp-md) {
+    width: clamp(16rem, 24vw, 25rem);
+    height: min(68svh, 38rem);
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    @include motion { transition: transform 0.6s var(--ease-out); }
+  }
+  // keeps the words readable over any photo
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to bottom, rgb(14 25 35 / 0.7), rgb(14 25 35 / 0) 46%),
+      linear-gradient(to top, rgb(14 25 35 / 0.7), rgb(14 25 35 / 0) 34%);
+  }
+  &.is-active { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  // one ring at a time: once the script marks the card, it carries the focus
+  &.is-active .rail__city a:focus-visible::after { outline: none; }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover img { transform: scale(1.04); }
+  }
+}
+.rail__text {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+.rail__when { font-size: var(--fs-sm); font-weight: 600; color: #ffd27a; }
+.rail__city {
+  margin-top: 0.35rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 2.9rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  a {
+    color: var(--white);
+    text-decoration: none;
+    // the whole card is the link
+    &::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+    &:hover { color: var(--white); }
+    &:focus-visible { outline: none; }
+    &:focus-visible::after { outline: 3px solid var(--marigold); outline-offset: -3px; }
+  }
+}
+.rail__state {
+  display: block;
+  margin-top: 0.45rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-size: var(--fs-base);
+  letter-spacing: 0;
+}
+.rail__theme { margin-top: auto; font-size: var(--fs-sm); color: rgb(255 255 255 / 0.9); }
 
-// Plans --------------------------------------------------------------------
+// the route: the planned legs stay dotted, the travelled part is drawn in
+.route-map__trail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.route-map.is-tracing {
+  .route-map__pin { transition: opacity 0.3s ease; }
+  .route-map__pin:not(.is-reached) { opacity: 0.4; }
+  .route-map__pin.is-here circle { fill: var(--marigold); }
+  .route-map__pin.is-here .route-map__no { fill: var(--ink); }
+}
+
+// The useful parts, on paper ------------------------------------------------
 .plans-home__more { margin-top: 2rem; color: var(--ink-2); }
-
-// Reviews ------------------------------------------------------------------
 .reviews .review {
   padding-top: 1.5rem;
   border-top: 2px solid var(--ink);
 }
-
-// Money --------------------------------------------------------------------
 .money__more { margin-top: 2rem; }
 .money a { color: var(--ink); }
-
-// Questions ----------------------------------------------------------------
 .faq-home__grid {
   display: grid;
   gap: 2rem;
@@ -270,7 +600,145 @@
   .muted { margin-top: 0.75rem; }
 }
 
-// Closing ------------------------------------------------------------------
-.closing-home {
-  border-top: 1px solid var(--line);
+// 6. The close: the bag lands in front of the wordmark ------------------------
+.closing {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(36svh, 1fr) auto;
+  row-gap: 1.5rem;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 1rem) var(--gutter) clamp(2.5rem, 7vh, 4.5rem);
+  overflow: clip;
+  container-type: inline-size;
+  // a warm light from below, like the boardwalk at night
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgb(242 176 53 / 0.16), transparent 70%),
+    var(--night);
+}
+.closing__word {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  translate: -50% -50%;
+  margin: 0;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 16.5vw;
+  font-size: calc(100cqi / 5.74);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+.closing__spot {
+  justify-self: center;
+  width: min(80vw, 24rem);
+  @include up($bp-md) { height: min(54svh, 34rem); align-self: center; }
+}
+.closing__text {
+  position: relative;
+  z-index: 2; // in front of the bag's canvas
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+  text-align: center;
+  h2 { font-size: var(--fs-2xl); color: var(--cream); text-wrap: balance; }
+  p { color: var(--cream-2); font-size: var(--fs-md); }
+  .btn-row { justify-content: center; margin-top: 0.75rem; }
+}
+
+// Motion: pinned chapters and words that arrive ------------------------------
+// Only when home.js runs and the visitor hasn't asked for reduced motion.
+@include motion {
+  .chapters-on {
+    .hero__pin { height: 150svh; }
+    .chapter--turn .chapter__pin { height: 230svh; }
+    .chapter--steps .chapter__pin { height: 330svh; }
+    .chapter--box .chapter__pin { height: 400svh; }
+    .hero__stage,
+    .chapter__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 0;
+    }
+    .hero__grid { height: 100%; min-height: 0; }
+    .chapter__stage { transition: opacity 0.5s ease; }
+    .chapter.is-leaving .chapter__stage { opacity: 0; }
+
+    // night falls on the boardwalk and the hero's words step back
+    .hero__scene img {
+      scale: calc(1.03 + var(--hero-p, 0) * 0.07);
+      will-change: scale;
+    }
+    .hero__scene::after { opacity: calc(var(--hero-p, 0) * 1.2); }
+    .masthead__word {
+      translate: 0 calc(var(--hero-p, 0) * -12svh);
+      opacity: calc(1 - var(--hero-p, 0) * 1.7);
+    }
+    .masthead__line,
+    .hero__aside,
+    .hero__card,
+    .hero__credit {
+      translate: 0 calc(var(--hero-p, 0) * -6svh);
+      opacity: calc(1 - var(--hero-p, 0) * 2.4);
+    }
+
+    // words fade up out of a blur when their chapter reaches them
+    [data-reveal] {
+      opacity: 0;
+      translate: 0 1.25rem;
+      filter: blur(6px);
+      transition: opacity 0.9s var(--ease-out), translate 0.9s var(--ease-out), filter 0.9s var(--ease-out);
+    }
+    [data-reveal].is-in { opacity: 1; translate: 0 0; filter: none; }
+    [data-split] { opacity: 1; translate: none; filter: none; }
+    [data-split] .w {
+      display: inline-block;
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(8px);
+      transition: opacity 0.8s var(--ease-out), translate 0.9s var(--ease-out), filter 0.8s var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 70ms);
+    }
+    [data-split].is-in .w { opacity: 1; translate: 0 0; filter: none; }
+
+    // one step at a time
+    .steps { grid-template-areas: "step"; }
+    .step {
+      grid-area: step;
+      opacity: 0;
+      translate: 0 1.25rem;
+      transition: opacity 0.5s var(--ease-out), translate 0.6s var(--ease-out);
+      &.is-active { opacity: 1; translate: 0 0; transition-delay: 0.15s; }
+    }
+    .steps-panel__meter { display: flex; }
+
+    // "Ocean City" rises behind the bag after a moment of quiet
+    .box-title__kicker,
+    .box-title__state,
+    .box-title__city > span {
+      opacity: 0;
+      translate: 0 0.3em;
+      transition: opacity 1s var(--ease-out), translate 1.3s var(--ease-out);
+    }
+    .box-title__city > span:last-child { transition-delay: 0.12s; }
+    .box-title__state { transition-delay: 0.35s; }
+    .box-title.is-in {
+      .box-title__kicker,
+      .box-title__state,
+      .box-title__city > span { opacity: 1; translate: 0 0; }
+    }
+    .box-title__city { scale: calc(0.97 + var(--p, 0) * 0.06); }
+
+    // wide screens: the cards move sideways in a pinned stage (home.js
+    // sets the pin's height from how far the cards have to travel)
+    .cities.is-pinned {
+      .cities__stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip; }
+      .rail { overflow: clip; scroll-snap-type: none; }
+      .rail__track { will-change: transform; }
+    }
+  }
 }

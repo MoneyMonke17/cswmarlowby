@@ -1,15 +1,19 @@
 /* ==========================================================================
-   Marlowby — 3D popcorn bag (home page)
-   A Three.js scene drawn on one fixed canvas over the page. While you read
-   how Marlowby works, the bag turns to show its front, its side and its
-   back. In the Box 01 section the strip at the top tears off at the
+   Marlowby: 3D popcorn bag (home page)
+   A Three.js scene drawn on one fixed canvas over the page. The bag stands
+   on the boardwalk in the hero, comes forward as night falls and turns all
+   the way round. It shows its front, its side and its back while the
+   steps of How Marlowby works go by. In Box 01 it waits in front of the
+   words "Ocean City", then the strip at the top tears off at the
    "TEAR HERE" notches, the bag opens and the caramel corn pops out. The
-   popcorn hangs in the air while you read the packing list, then floats
-   away when you move on.
+   popcorn hangs in the air beside the packing list and floats away before
+   the cities. At the end of the page the bag comes back, closed, in front
+   of the wordmark.
 
    How the motion stays smooth
-   - A timeline lists poses ("keyframes") and the page element where each
-     one is reached, so the timing follows the layout at every screen size.
+   - A timeline lists poses ("keyframes") and the place on the page where
+     each one is reached. Every chapter keeps an empty "spot" where the bag
+     stands, so its place and size follow the layout at every screen size.
    - Between keyframes every value follows a monotone cubic curve (PCHIP,
      from Fritsch and Carlson, 1980; cited on the Works Cited page).
      The bag keeps moving through a keyframe instead of stopping at it, and
@@ -22,8 +26,9 @@
      flies its own timed arc, so the popping stays lively at any speed.
    - If frames start taking too long, the canvas drops to a lower
      resolution, and it stops drawing when nothing on it is moving.
-   - With "reduce motion" turned on there is no turning or flying: the bag
-     shows one still pose per section and fades between them.
+   - With "reduce motion" turned on there is no turning or flying: in each
+     chapter the bag is a still picture that scrolls with the page, and it
+     fades from one pose to the next between chapters.
 
    How the bag is built
    - The pouch is two curved panels (front and back) that meet at their
@@ -56,70 +61,87 @@ function seeded(seed) {
 
 /* -------------------------------------------------------------------------
    1. Timelines
-   One for wide screens, where the bag sits beside the text, and one for
-   phones, where it rides along with a picture or an empty "stage". A
-   keyframe lists only what changes; everything else carries over from the
-   keyframe before it.
+   One for wide screens and one for phones (they differ only around the
+   packing list), and a list of still poses for reduced motion. A keyframe
+   lists only what changes; the rest carries over from the one before it.
 
    at      → a scroll position in px, or [selector, a, b]: reached when the
              point a of the element (0 top … 1 bottom) is at b of the
-             window's height (0 top … 1 bottom)
-   x, y    → position, as a fraction of half the window (−1 … 1, + is up)
-   s       → bag height ÷ window height
+             window's height (0 top … 1 bottom). For a pinned chapter,
+             [pin, q, q] is the moment it is q of the way through.
+   fit     → an empty "spot" in the layout: the bag stands in its middle,
+             fs of its height tall. A spot on a pinned stage is measured
+             where it stands while the stage is pinned.
+   x, y, s → or the place and size directly: x and y as a fraction of half
+             the window (−1 … 1, + is up), s = bag height ÷ window height.
+             Any of them given beside fit wins over it.
    rx, ry, rz → turn, in radians
    tear    → 0 sealed … 1 the top strip is torn off and gone
    open    → 0 flat … 1 the mouth of the bag is open
    pop     → share of the popcorn that has popped out (0 … 1)
    drift   → 0 popcorn hanging in place … 1 floated away
+   fence   → 0 … 1: how strictly the popcorn keeps clear of the packing list
    o       → opacity;  sh → the shadow under the bag
-   pin     → (phones) a selector: the bag moves with this element, even
-             while it is sticky. py places it (+ is up, as a fraction of
-             the element's height) and ps sizes it (bag ÷ element height).
-   still   → false marks a keyframe that only exists for the motion; it is
-             skipped when the visitor asks for reduced motion
+   pin     → (still poses) the spot the bag stands in; it scrolls with it
    ------------------------------------------------------------------------- */
-const START = { x: 0.58, y: -0.06, s: 0.6, rx: 0.05, ry: -0.5, rz: 0.05, tear: 0, open: 0, pop: 0, drift: 0, o: 1, sh: 0.9 };
+const HERO = ".hero__pin";
+const TURN = ".chapter--turn .chapter__pin";
+const STEPS = ".chapter--steps .chapter__pin";
+const BOX = ".chapter--box .chapter__pin";
+const through = (pin, q) => [pin, q, q];
 
-const DESKTOP = [
-  { at: 0, ...START },
-  // How Marlowby works: the front, the side, then the back ("turn the bag over")
-  { at: [".step:nth-child(1)", 0.5, 0.5], x: 0.5, y: -0.02, rx: 0.02, ry: 0.16, rz: -0.04, sh: 1 },
-  { at: [".step:nth-child(2)", 0.5, 0.5], y: 0.02, s: 0.58, rx: 0.1, ry: 1.3, rz: 0.12 },
-  { at: [".step:nth-child(3)", 0.4, 0.5], y: -0.02, s: 0.62, rx: 0, ry: PI - 0.22, rz: 0.03 },
-  // it swings down into the Box 01 band, turning back to the front
-  { at: [".box", 0, 0.75], x: 0.02, y: -0.3, s: 0.56, rx: 0.08, ry: 4.6, rz: -0.08, sh: 0, still: false },
-  { at: [".box", 0, 0.4], x: -0.52, y: -0.18, s: 0.52, rx: 0.12, ry: TAU - 0.24, rz: 0.03 },
-  // the strip tears off, the bag opens and the popcorn pops out
-  { at: [".box", 0, 0.08], ry: TAU - 0.16, tear: 1, still: false },
-  { at: [".box__intro", 1, 0.6], open: 1, rx: 0.2, ry: TAU - 0.12, still: false },
-  { at: [".box__list", 0.3, 0.5], pop: 1, ry: TAU - 0.02, rz: -0.02 },
-  { at: [".box__list", 0.8, 0.5], ry: TAU + 0.1, rz: 0.02, still: false },
-  // then it rises and fades, and the popcorn floats away
-  { at: ["#cities", 0, 0.88], y: 0.45, s: 0.48, rx: 0.08, ry: TAU + 0.4, rz: 0.1, drift: 1, o: 0 }
+const START = { rx: 0.04, ry: -0.42, rz: 0.04, tear: 0, open: 0, pop: 0, drift: 0, fence: 0, o: 1, sh: 0.8 };
+
+function motionTimeline(phone) {
+  return [
+    // 1. On the boardwalk at dusk, in front of the wordmark
+    { at: 0, fit: ".hero__spot", fs: 0.92, ...START },
+    // night falls and it comes forward to the middle of the screen …
+    { at: through(HERO, 1), fit: ".turn__spot", fs: 0.84, rx: 0.02, ry: 0, rz: -0.02, sh: 0 },
+    // … and turns all the way round while the next chapter comes up
+    { at: through(TURN, 0), fit: ".turn__spot", fs: 0.92, rx: 0.05, ry: TAU, rz: 0.01 },
+    // 2. "It isn't just popcorn": front on, nearly still, for the words
+    { at: through(TURN, 1), ry: TAU + 0.28, rz: -0.02 },
+    // 3. How it works: the front, the side, then the back ("turn the bag over")
+    { at: through(STEPS, 0.17), fit: ".steps__spot", fs: 0.9, rx: 0.02, ry: TAU + 0.36, rz: 0.03 },
+    { at: through(STEPS, 0.5), rx: 0.08, ry: TAU + 1.35, rz: 0.1 },
+    { at: through(STEPS, 0.83), rx: 0, ry: TAU + PI - 0.2, rz: 0.02 },
+    // 4. Box 01: it comes round to the front in the middle and waits …
+    { at: through(BOX, 0), fit: ".box__spot", fs: 0.84, rx: 0.05, ry: 2 * TAU - 0.06, rz: -0.01 },
+    { at: through(BOX, 0.12), ry: 2 * TAU - 0.03 },
+    // … then the strip tears off, the bag opens and the popcorn pops out
+    { at: through(BOX, 0.3), ry: 2 * TAU, tear: 1 },
+    { at: through(BOX, 0.42), rx: 0.18, open: 1 },
+    { at: through(BOX, 0.68), ry: 2 * TAU + 0.07, pop: 1 },
+    { at: through(BOX, 0.95), ry: 2 * TAU + 0.15, rz: 0.02 },
+    // The popcorn hangs in the air beside the packing list (wide screens),
+    // then it all rises and floats away before the cities.
+    ...(phone
+      ? [{ at: [".box-list", 0, 0.4], y: 0.8, rx: 0.1, ry: 2 * TAU + 0.45, drift: 1, o: 0 }]
+      : [
+          { at: [".box-list__body", 0.25, 0.5], fit: ".box-list__spot", y: -0.08, s: 0.46, ry: 2 * TAU + 0.3, rz: -0.02, fence: 1 },
+          { at: [".box-list__body", 0.85, 0.5], ry: 2 * TAU + 0.45, rz: 0.01 },
+          { at: ["#cities", 0, 0.62], y: 0.62, rx: 0.1, ry: 2 * TAU + 0.7, rz: 0.06, drift: 1, o: 0 }
+        ]),
+    // 6. The close: out of sight, the bag is put back together …
+    { at: [".closing", 0, 1.05], x: 0, y: -1.3, s: 0.5, rx: 0.04, ry: -1.5, rz: 0.04, tear: 0, open: 0, pop: 0, drift: 0, fence: 0, o: 0 },
+    // … and it rises into place in front of the wordmark
+    { at: [".closing", 0, 0.1], fit: ".closing__spot", fs: 0.9, ry: -0.42, o: 1 },
+    { at: [".site-footer", 1, 1], fit: ".closing__spot", fs: 0.9, ry: -0.2 }
+  ];
+}
+
+// Reduced motion: one still pose per chapter
+const STILLS = [
+  { at: [".hero__spot", 0.5, 0.5], pin: ".hero__spot", fs: 0.92, ...START },
+  { at: [".turn__spot", 0.5, 0.5], pin: ".turn__spot", fs: 0.92, rx: 0.05, ry: 0.08, rz: -0.02, sh: 0 },
+  { at: [".steps__spot", 0.5, 0.5], pin: ".steps__spot", fs: 0.9, rx: 0, ry: PI - 0.2, rz: 0.02 },
+  { at: [".box__spot", 0.5, 0.5], pin: ".box__spot", fs: 0.84, rx: 0.18, ry: 0.05, rz: 0, tear: 1, open: 1, pop: 1 },
+  { at: [".box-list__body", 0.5, 0.5], pin: ".box-list__spot", fs: 0.8, ry: 0.3, fence: 1 },
+  { at: [".closing__spot", 0.5, 0.5], pin: ".closing__spot", fs: 0.9, ...START, sh: 0 }
 ];
 
-const HERO_PIN = { pin: ".hero__photo img", x: 0.42, py: 0.02, ps: 0.78 };
-const STAGE_PIN = { pin: ".box__spot", x: 0, py: -0.05, ps: 0.6 };
-const PHONE = [
-  { at: 0, ...START, ...HERO_PIN },
-  // the bag scrolls away with the photo …
-  { at: [".hero__photo", 1, 0], ry: -0.15, still: false },
-  { at: [".hero__photo", 1, -0.25], o: 0 },
-  // … waits, hidden, below the Box 01 heading, and turns as it comes in
-  { at: [".box__stage", 0, 1.4], ...STAGE_PIN, rx: 0, ry: -1.5, rz: 0.04, sh: 0, still: false },
-  { at: [".box__stage", 0, 1.02], o: 1, still: false },
-  { at: [".box__stage", 0, 0.7], rx: 0.12, ry: -0.2, rz: 0.02 },
-  // the stage stops under the header (it is sticky) while the bag opens
-  { at: [".box__stage", 0, 0.22], ry: -0.16, still: false },
-  { at: [".box__stage", 0, 0.04], ry: -0.12, tear: 1, still: false },
-  { at: [".box__stage", 0, -0.1], open: 1, rx: 0.2, ry: -0.08, still: false },
-  { at: [".box__stage", 0, -0.3], pop: 1, ry: 0.06 },
-  { at: [".box__stage", 0, -0.52], ry: 0.16, rz: -0.02, still: false },
-  // then the stage scrolls on and the popcorn floats away
-  { at: [".box__stage", 1, -0.05], drift: 1, o: 0 }
-];
-
-const KEYS = ["x", "rx", "ry", "rz", "tear", "open", "pop", "drift", "o", "sh"];
+const KEYS = ["rx", "ry", "rz", "tear", "open", "pop", "drift", "fence", "o", "sh"];
 
 /* -------------------------------------------------------------------------
    2. Renderer, camera and lights
@@ -547,23 +569,27 @@ const to = new THREE.Vector3();
 const peak = new THREE.Vector3();
 
 // Past the bag's edges the fan is squeezed so the popcorn stays on screen
-// and clear of the Box 01 text. Returns the squeeze for each side (0 … 1).
-function fanSqueeze(unit) {
+// and, as `fence` goes to 1, clear of the packing list. Returns the squeeze
+// for each side (0 … 1).
+function fanSqueeze(unit, fence) {
   const unitPx = (unit / viewW) * canvasW; // one bag height in px
   const bagPx = (bag.position.x / viewW + 0.5) * canvasW;
   const room = (px) => clamp((px / unitPx - 0.06 - 0.4) / (FAN_X - 0.4), 0.1, 1);
-  return { left: room(bagPx - 10), right: room(Math.min(canvasW - 10, textLeft - 28) - bagPx) };
+  const right = lerp(canvasW - 10, Math.min(canvasW - 10, fenceLeft - 28), clamp(fence));
+  return { left: room(bagPx - 10), right: room(right - bagPx) };
 }
 
 // Places every kernel for this frame; returns true while any is in the air.
-function placeKernels(dt, time, pose, scale, idle) {
+// While the bag is out of sight (`snap`), kernels jump straight to where
+// they belong, so none is seen mid-flight when the bag comes back.
+function placeKernels(dt, time, pose, scale, idle, snap) {
   let flying = false;
   const unit = BAG_H * scale; // one bag height, in world units
-  const squeeze = fanSqueeze(unit);
+  const squeeze = fanSqueeze(unit, pose.fence);
   bag.updateMatrixWorld();
   for (const k of kernels) {
     const want = pose.pop > k.at ? 1 : 0;
-    if (reduceMotion) k.f = want;
+    if (reduceMotion || snap) k.f = want;
     else if (k.f !== want) {
       if (k.f === 0) kick(k.phase / TAU);
       // they go back into the bag a little faster than they come out
@@ -635,23 +661,46 @@ function anchorAt(at) {
   return r.top + window.scrollY + a * r.height - b * document.documentElement.clientHeight;
 }
 
-// Phones: measure an element the bag is pinned to. top(scrollY) gives its
-// top edge in the window for any scroll position, also while it is sticky.
-function measurePin(selector) {
+// Where an element is in the window: its size, its left edge and top(y),
+// its top edge at any scroll position y. An element on a pinned (sticky)
+// stage moves with the stage and stays put while the stage is pinned.
+function measureBox(selector) {
   const el = document.querySelector(selector);
   if (!el) return null;
   const y0 = window.scrollY;
   const r = el.getBoundingClientRect();
-  const style = getComputedStyle(el);
-  if (style.position === "sticky") {
-    const box = el.parentElement.getBoundingClientRect();
-    const start = box.top + y0;
-    const end = box.bottom + y0 - r.height;
-    const stick = parseFloat(style.top) || 0;
-    return { h: r.height, top: (y) => Math.min(Math.max(start - y, stick), end - y) };
+  if (!r.height || !r.width) return null;
+  let stage = el;
+  while (stage && getComputedStyle(stage).position !== "sticky") stage = stage.parentElement;
+  if (!stage) {
+    const top = r.top + y0;
+    return { w: r.width, h: r.height, left: r.left, top: (y) => top - y, pinnedTop: null };
   }
-  const top = r.top + y0;
-  return { h: r.height, top: (y) => top - y };
+  const box = stage.getBoundingClientRect();
+  const range = stage.parentElement.getBoundingClientRect();
+  const offset = r.top - box.top;
+  const start = range.top + y0;
+  const end = range.bottom + y0 - box.height;
+  const stick = parseFloat(getComputedStyle(stage).top) || 0;
+  return {
+    w: r.width,
+    h: r.height,
+    left: r.left,
+    top: (y) => Math.min(Math.max(start - y, stick), end - y) + offset,
+    pinnedTop: stick + offset
+  };
+}
+
+// The place and size that stand the bag in a spot, fs of its height tall
+function fitTo(selector, fs, pos) {
+  const box = measureBox(selector);
+  if (!box) return null;
+  const top = box.pinnedTop ?? box.top(pos);
+  return {
+    x: ((box.left + box.w / 2) / canvasW) * 2 - 1,
+    y: 1 - (2 * (top + box.h / 2)) / canvasH,
+    s: (fs * box.h) / canvasH
+  };
 }
 
 // Slopes for a monotone cubic curve through the points (Fritsch–Carlson).
@@ -673,31 +722,36 @@ function slopes(xs, ys) {
   return m;
 }
 
-function buildTimeline(frames, phone) {
+function buildTimeline(frames) {
   // carry each value forward, then measure where each keyframe is reached
+  const pinned = frames === STILLS;
   let values = {};
   const list = [];
   const pins = [];
   const pinIds = new Map();
-  for (const { at, still, ...changes } of frames) {
+  for (const { at, fit, fs, pin, ...changes } of frames) {
     values = { ...values, ...changes };
-    if (reduceMotion && still === false) continue;
     const pos = anchorAt(at);
     if (pos === null) continue;
-    let pin = -1;
-    if (phone) {
-      if (!pinIds.has(values.pin)) {
-        pinIds.set(values.pin, pins.length);
-        pins.push(measurePin(values.pin));
+    // a spot that isn't laid out (hidden at this screen size) leaves the
+    // place and size as they were
+    const place = fit && fitTo(fit, fs, pos);
+    if (place) for (const key of ["x", "y", "s"]) if (!(key in changes)) values[key] = place[key];
+    let id = -1;
+    if (pin) {
+      if (!pinIds.has(pin)) {
+        pinIds.set(pin, pins.length);
+        pins.push(measureBox(pin));
       }
-      pin = pinIds.get(values.pin);
-      if (!pins[pin]) continue;
+      id = pinIds.get(pin);
+      if (!pins[id]) continue;
+      values.fs = fs;
     }
-    list.push({ pos, pose: values, pin });
+    list.push({ pos, pose: values, pin: id });
   }
   // keep the written order even where the layout squeezes two anchors together
   for (let i = 1; i < list.length; i++) list[i].pos = Math.max(list[i].pos, list[i - 1].pos + 1);
-  const props = [...KEYS, ...(phone ? ["py", "ps"] : ["y", "s"])];
+  const props = [...KEYS, ...(pinned ? ["fs"] : ["x", "y", "s"])];
   const xs = list.map((k) => k.pos);
   const ys = {};
   const ms = {};
@@ -705,17 +759,16 @@ function buildTimeline(frames, phone) {
     ys[p] = list.map((k) => k.pose[p]);
     ms[p] = slopes(xs, ys[p]);
   }
-  // reduced motion: which neighbouring keyframes look the same apart from opacity
+  // still poses: which neighbouring keyframes look the same apart from opacity
   const same = list.map(
     (k, i) => i < list.length - 1 && k.pin === list[i + 1].pin && props.every((p) => p === "o" || k.pose[p] === list[i + 1].pose[p])
   );
-  return { xs, ys, ms, props, same, pins, pinOf: list.map((k) => k.pin), hold: reduceMotion };
+  return { xs, ys, ms, props, same, pins, pinOf: list.map((k) => k.pin), pinned, hold: pinned };
 }
 
 // The pose at a scroll position. With reduced motion there are no
-// in-between poses: the bag fades out and back in at the halfway point.
-// (Phones) The bag only changes the element it is pinned to while it is
-// hidden, so the pin simply switches halfway between two keyframes.
+// in-between poses: the bag fades out and back in at the halfway point,
+// where it also moves to the next chapter's spot.
 function sample(tl, pos, out) {
   const { xs, ys, ms, props } = tl;
   const n = xs.length;
@@ -796,7 +849,7 @@ let viewW = 1; // window size in world units at the bag's depth
 let viewH = 1;
 let canvasW = 1; // canvas size in px
 let canvasH = 1;
-let textLeft = Infinity; // left edge of the Box 01 text on wide screens, in px
+let fenceLeft = Infinity; // left edge of the packing list on wide screens, in px
 let sizeKey = "";
 
 // Resolution: start sharp, and step down if frames take too long
@@ -825,9 +878,9 @@ function adaptResolution(dt) {
 
 function measure() {
   phone = window.innerWidth < 900;
-  timeline = buildTimeline(phone ? PHONE : DESKTOP, phone);
-  const text = !phone && document.querySelector(".box__intro");
-  textLeft = text ? text.getBoundingClientRect().left : Infinity;
+  timeline = buildTimeline(reduceMotion ? STILLS : motionTimeline(phone));
+  const list = !phone && document.querySelector(".box-list__body");
+  fenceLeft = list ? list.getBoundingClientRect().left : Infinity;
   requestRender();
 }
 
@@ -892,24 +945,31 @@ function frame(now) {
   const settle = intro >= 1 ? 1 : (1 - (1 + 7 * intro) * Math.exp(-7 * intro)) / (1 - 8 * Math.exp(-7));
   const away = 1 - settle;
 
-  // A pinned bag (phones) takes its place from where its element is now,
-  // using the real scroll position, so it moves exactly with the page.
+  // A still pose (reduced motion) stands in its spot and scrolls with it,
+  // so it uses the real scroll position.
+  let x = pose.x;
   let y = pose.y;
   let size = pose.s;
-  if (phone) {
-    const pin = timeline.pins[pose.pin];
-    y = 1 - (2 * (pin.top(realY) + pin.h * (0.5 - pose.py))) / canvasH;
-    size = (pose.ps * pin.h) / canvasH;
+  if (timeline.pinned) {
+    const box = timeline.pins[pose.pin];
+    x = ((box.left + box.w / 2) / canvasW) * 2 - 1;
+    y = 1 - (2 * (box.top(realY) + box.h / 2)) / canvasH;
+    size = (pose.fs * box.h) / canvasH;
   }
   y -= away * 0.4;
   size *= 1 - 0.12 * away;
   const scale = (size * viewH) / BAG_H;
 
+  // opacity: whichever of the smoothed and real poses is fainter, so the bag
+  // is gone on time when someone scrolls quickly out of a chapter
+  const opacity = clamp(Math.min(pose.o, live.o)) * smooth(clamp(intro * 2.5));
+  const shown = opacity > 0.003 && Math.abs(y) < 2.4;
+
   follow(pointer.x, pointer.tx, dt);
   follow(pointer.y, pointer.ty, dt);
   stepWobble(dt);
 
-  bag.position.set(pose.x * (viewW / 2), y * (viewH / 2) + Math.sin(time * 1.1) * 0.05 * idle, 0);
+  bag.position.set(x * (viewW / 2), y * (viewH / 2) + Math.sin(time * 1.1) * 0.05 * idle, 0);
   bag.scale.setScalar(scale);
   bag.rotation.set(
     pose.rx + pointer.y.value * 0.1 * idle,
@@ -932,12 +992,8 @@ function frame(now) {
   shadow.scale.set(BAG_W * scale * 1.5, BAG_W * scale * 0.9, 1);
   shadow.material.opacity = clamp(pose.sh) * (1 - Math.abs(Math.sin(pose.rz)) * 0.8);
 
-  const flying = placeKernels(dt, time, pose, scale, idle);
+  const flying = placeKernels(dt, time, pose, scale, idle, !shown);
 
-  // opacity: whichever of the smoothed and real poses is fainter, so the bag
-  // is gone on time when someone scrolls quickly past the Box 01 band
-  const opacity = clamp(Math.min(pose.o, live.o)) * smooth(clamp(intro * 2.5));
-  const shown = opacity > 0.003 && Math.abs(y) < 2.4;
   const rounded = shown ? Math.round(opacity * 1000) / 1000 : 0;
   if (rounded !== shownOpacity) {
     shownOpacity = rounded;
