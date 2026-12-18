@@ -96,7 +96,7 @@
     right: 0;
     height: 2px;
     background: currentColor;
-    transition: transform 0.2s ease, top 0.2s ease;
+    @include motion { transition: transform 0.2s ease, top 0.2s ease; }
   }
   .bars::before { top: 0; }
   .bars::after { top: 8px; }

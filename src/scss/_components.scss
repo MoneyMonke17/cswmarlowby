@@ -227,7 +227,7 @@
       background:
         linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
         linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
-      transition: transform 0.2s ease;
+      @include motion { transition: transform 0.2s ease; }
     }
     &:hover { color: var(--postal); }
   }

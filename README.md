@@ -8,7 +8,7 @@ Marlowby, its makers, its customers and its reviews are fictional. They were mad
 
 | Page | File | What it shows |
 | --- | --- | --- |
-| Home | `index.html` | The launch box’s popcorn bag in 3D. It turns as you read how Marlowby works and pops open on the Box 01 packing list. Also the route map, makers, plans, where the money goes and questions. |
+| Home | `index.html` | The launch box’s popcorn bag in 3D. It turns as you read how Marlowby works, then tears open beside the Box 01 packing list and pops out a handful of popcorn. Also the route map, makers, plans, where the money goes and questions. |
 | City boxes | `boxes.html` | All twelve city boxes with a region filter, a search box and a full packing list for each city |
 | Makers | `makers.html` | The small business behind each box, and a form to suggest a maker |
 | Plans | `plans.html` | Prices with monthly and yearly billing, a comparison table, gift subscriptions and common questions |
@@ -24,7 +24,7 @@ Press <kbd>/</kbd> on any page to search the whole site.
 - **One content file.** Cities, makers, plans, the team and the search index live in `src/data/content.json`.
 - **A Python build script** (`tools/build.py`) puts each page in `src/pages/` together with the shared header and footer in `src/partials/`. It also writes the parts of pages that come from the content file (maker cards, plan cards, city cards, packing lists and tables). It writes `assets/js/data.js` for the scripts that run in the browser, plus `sitemap.xml` and `robots.txt`.
 - **Sass** (`src/scss/`) compiles to `assets/css/`. `main.scss` styles every page, `home.scss` the home page and `pages.scss` the other pages.
-- **three.js** (`vendor/three/`) draws the 3D bag (`assets/js/bag3d.js`). The label artwork, the kraft-paper texture and the popcorn shapes are our own.
+- **three.js** (`vendor/three/`) draws the 3D bag (`assets/js/bag3d.js`). The label artwork, the kraft-paper texture and the popcorn shapes are our own. The bag’s poses are keyframes tied to parts of the page. A monotone cubic curve (Fritsch and Carlson) joins them, and a critically damped spring (Lowe) smooths the scroll, so the motion never stops short or overshoots. With reduced motion on, the bag shows still views instead.
 - **The route map** is drawn by `tools/map.mjs` from U.S. Census Bureau state boundaries (the `us-atlas` package) with `d3-geo`.
 - **Fonts** (Archivo and Literata) are stored in `assets/fonts/`, so the site works without an internet connection.
 - **Accessibility:** a skip link, landmarks, real headings, labeled forms with clear error messages, keyboard support everywhere, visible focus, reduced motion and a still image when 3D can’t run. The goal is WCAG 2.2 AA.

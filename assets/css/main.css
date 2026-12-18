@@ -705,7 +705,11 @@ kbd {
   right: 0;
   height: 2px;
   background: currentColor;
-  transition: transform 0.2s ease, top 0.2s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-btn .bars::before, .menu-btn .bars::after {
+    transition: transform 0.2s ease, top 0.2s ease;
+  }
 }
 .menu-btn .bars::before {
   top: 0;
@@ -1407,7 +1411,11 @@ kbd {
   width: 14px;
   height: 14px;
   background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
-  transition: transform 0.2s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq summary::after {
+    transition: transform 0.2s ease;
+  }
 }
 .faq summary:hover {
   color: var(--postal);

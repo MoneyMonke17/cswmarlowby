@@ -6,7 +6,7 @@
 
 <canvas id="bag-canvas" aria-hidden="true"></canvas>
 
-<section class="hero" data-scene="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy">
     <h1 id="hero-title">Explore your city, one box at a time.</h1>
     <p class="lede">Every month, Marlowby sends you snacks, pantry goods and handmade things from small businesses in a different U.S. city. You get to know a new place, and the makers get paid fairly for every item.</p>
@@ -27,17 +27,17 @@
   <div class="wrap">
     <h2 id="how-title">How Marlowby works</h2>
     <ol class="steps">
-      <li class="step" data-scene="how1">
+      <li class="step">
         <span class="step__no" aria-hidden="true">1</span>
         <h3>Pick a plan</h3>
         <p>Choose Day Trip, Weekender or Local. Pay month to month, or pay for the year and save about 15%.</p>
       </li>
-      <li class="step" data-scene="how2">
+      <li class="step">
         <span class="step__no" aria-hidden="true">2</span>
         <h3>We spend a month in the next city</h3>
         <p>Our city team visits markets, kitchens and studios, tastes everything and picks the five best things to send you.</p>
       </li>
-      <li class="step" data-scene="how3">
+      <li class="step">
         <span class="step__no" aria-hidden="true">3</span>
         <h3>Your box arrives by the 15th</h3>
         <p>Every item comes with a note from the people who made it, and a map of where to find them if you ever visit. Turn the bag over and you’ll see.</p>
@@ -48,10 +48,12 @@
 
 <section class="box" id="box" aria-labelledby="box-title">
   <div class="wrap box__grid">
-    <div class="box__stage" data-scene="burst" aria-hidden="true"></div>
-    <div class="box__content" data-scene="box" data-anchor="enter">
+    <div class="box__intro">
       <h2 id="box-title">Inside Box 01: Ocean City, Maryland</h2>
       <p class="lede">Our launch box is a day on the boardwalk: caramel corn from a copper kettle, saltwater taffy, crab seasoning for the grill and two things to keep.</p>
+    </div>
+    <div class="box__stage" aria-hidden="true"><div class="box__spot"></div></div>
+    <div class="box__list">
       <div class="slip">
         <table>
           <caption><strong>Packing list</strong> Weekender box, June 2027</caption>
@@ -75,7 +77,7 @@
   </div>
 </section>
 
-<section class="section route" id="cities" data-scene="out" data-anchor="enter" aria-labelledby="route-title">
+<section class="section route" id="cities" aria-labelledby="route-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="route-title">Twelve cities, one each month</h2>

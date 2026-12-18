@@ -5,10 +5,12 @@
 // works" and Box 01 sections; the scroll position decides where it goes.
 #bag-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: 1;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100lvh; // keeps its size when a phone's toolbar slides away
   pointer-events: none;
 }
 
@@ -107,8 +109,9 @@
   padding-block: 2.5rem;
   h3 { font-size: var(--fs-xl); align-self: center; }
   p { grid-column: 2; margin-top: 0.75rem; color: var(--ink-2); font-size: var(--fs-md); line-height: 1.5; }
+  // tall steps give the bag time to turn between them
   @include up($bp-md) {
-    min-height: 72vh;
+    min-height: 88vh;
     padding-block: 4rem;
   }
 }
@@ -135,22 +138,52 @@
   :focus-visible { outline-color: var(--marigold); }
   h2 { font-size: var(--fs-2xl); color: var(--white); }
 }
+// Phones: heading, then the stage where the bag opens, then the list.
+// Wider screens: the bag opens in the left column beside the text.
 .box__grid {
   display: grid;
-  gap: 2rem;
+  row-gap: 2rem;
   @include up($bp-md) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
+    grid-template-areas:
+      "stage intro"
+      "stage list";
+    column-gap: clamp(2rem, 5vw, 5rem);
+    row-gap: 2.5rem;
   }
 }
-.box__stage {
-  min-height: 78vw;
-  @include up($bp-md) { min-height: 80vh; }
+// On wide screens the band starts with room for the bag to arrive and tear
+// open before the heading comes up, and ends with room for it to float away.
+.box {
+  @include up($bp-md) { padding-bottom: max(var(--section), 24vh); }
 }
-.box__content {
+.box__intro {
   .lede { margin-top: 1rem; }
-  .slip { margin-top: 2rem; color: var(--ink); }
+  @include up($bp-md) { grid-area: intro; padding-top: 30vh; }
+}
+// Empty on purpose: room for the bag to open and the popcorn to fly. On
+// phones the stage is taller than the spot inside it, and the spot is
+// sticky, so the bag holds still under the header while it opens.
+.box__stage {
+  --spot: clamp(21rem, 96vw, 34rem);
+  height: calc(var(--spot) + 65vh);
+  @include up($bp-md) { grid-area: stage; height: auto; }
+}
+.box__spot {
+  position: sticky;
+  top: calc(var(--header-h) + 1rem);
+  height: var(--spot);
+  @include up($bp-md) { display: none; }
+}
+.box__list {
+  .slip { color: var(--ink); }
+  @include up($bp-md) { grid-area: list; }
+}
+// without the 3D bag there is nothing to make room for
+.no-webgl {
+  .box { padding-bottom: var(--section); }
+  .box__intro { padding-top: 0; }
+  .box__stage { display: none; }
 }
 .box__more { margin-top: 1.5rem; color: #d6e2ea; }
 

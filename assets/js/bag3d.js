@@ -1,69 +1,128 @@
 /* ==========================================================================
    Marlowby — 3D popcorn bag (home page)
-   A Three.js scene drawn on a fixed canvas behind the page. The bag's
-   position, rotation and size are keyframed to page sections marked with
-   data-scene="…"; scrolling blends between them. In the "burst" scene the
-   bag pops open and kernels of popcorn fly out.
+   A Three.js scene drawn on one fixed canvas over the page. While you read
+   how Marlowby works, the bag turns to show its front, its side and its
+   back. In the Box 01 section the strip at the top tears off at the
+   "TEAR HERE" notches, the bag opens and the caramel corn pops out. The
+   popcorn hangs in the air while you read the packing list, then floats
+   away when you move on.
 
-   Build notes
-   - The pouch is two curved planes (front + back) that meet at their edges.
-     Both faces use our own label artwork for the fictional Wexley's Kettle
+   How the motion stays smooth
+   - A timeline lists poses ("keyframes") and the page element where each
+     one is reached, so the timing follows the layout at every screen size.
+   - Between keyframes every value follows a monotone cubic curve (PCHIP,
+     from Fritsch and Carlson, 1980; cited on the Works Cited page).
+     The bag keeps moving through a keyframe instead of stopping at it, and
+     no value overshoots (opacity always stays between 0 and 1).
+   - The scroll position that drives the timeline follows the real one
+     through a critically damped spring timed in seconds, not frames (from
+     Lowe, Game Programming Gems 4, 2004; also cited). The motion has
+     weight, and it looks the same on 60 Hz and 120 Hz screens.
+   - Scrolling decides how much of the popcorn has popped. Each kernel then
+     flies its own timed arc, so the popping stays lively at any speed.
+   - If frames start taking too long, the canvas drops to a lower
+     resolution, and it stops drawing when nothing on it is moving.
+   - With "reduce motion" turned on there is no turning or flying: the bag
+     shows one still pose per section and fades between them.
+
+   How the bag is built
+   - The pouch is two curved panels (front and back) that meet at their
+     edges. Each panel is split into a body and the strip above the
+     notches. Both use our own label art for the fictional Wexley's Kettle
      Corn, printed onto a generated kraft-paper texture.
    - A generated normal map adds paper tooth, creases, the zipper and the
-     crimped heat seals. A second map makes only the Marlowby sticker glossy;
-     the kraft itself stays matte.
-   - Each popcorn kernel is an icosphere pushed outward in a few random
-     directions, which gives the lumpy "cauliflower" shape of popped corn.
-   - Rendering pauses when the bag is off screen or the tab is hidden.
+     crimped seals; a second map makes only the Marlowby sticker glossy.
+   - Each kernel is a sphere pushed out into round puffs in random
+     directions, colored darker where caramel pools in the creases and
+     given a clear coat so it shines like a glaze.
    ========================================================================== */
 import * as THREE from "../../vendor/three/three.min.js";
 
-const { RoomEnvironment } = THREE;
-
 const canvas = document.getElementById("bag-canvas");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/* -------------------------------------------------------------------------
-   Keyframes: one per data-scene section. Units:
-   x, y  → fraction of half the viewport (−1 left/bottom … 1 right/top)
-   s     → bag height as a fraction of viewport height
-   rx, ry, rz → radians;  burst → 0 closed … 1 fully popped;  o → opacity
-   ------------------------------------------------------------------------- */
 const TAU = Math.PI * 2;
 const PI = Math.PI;
-// kx: how far kernels fly to the right (1 = same as to the left)
-const SCENES = {
-  hero:  { x: 0.6,  y: -0.08, s: 0.6,  rx: 0.05,  ry: -0.5,       rz: 0.05,  burst: 0,   o: 1, kx: 1,   sh: 0.9 },
-  how1:  { x: 0.5,  y: -0.02, s: 0.6,  rx: 0.02,  ry: 0.35,       rz: -0.04, burst: 0,   o: 1, kx: 1,   sh: 1 },
-  how2:  { x: 0.5,  y: 0.0,   s: 0.58, rx: 0.1,   ry: 1.25,       rz: 0.12,  burst: 0,   o: 1, kx: 1,   sh: 1 },
-  how3:  { x: 0.5,  y: -0.02, s: 0.62, rx: 0.0,   ry: PI - 0.22,  rz: 0.03,  burst: 0,   o: 1, kx: 1,   sh: 1 },
-  burst: { x: -0.5, y: -0.2,  s: 0.5,  rx: -0.22, ry: TAU,        rz: 0.0,   burst: 1,   o: 1, kx: 0.35, sh: 0 },
-  box:   { x: -0.5, y: -0.2,  s: 0.5,  rx: -0.22, ry: TAU,        rz: 0.0,   burst: 1,   o: 1, kx: 0.35, sh: 0 },
-  out:   { x: -0.5, y: 0.35,  s: 0.46, rx: 0.1,   ry: TAU + 0.6,  rz: 0.2,   burst: 1.6, o: 0, kx: 0.35, sh: 0 },
-  // used once to render assets/img/bag-still.webp, the picture shown when
-  // WebGL is unavailable
-  still: { x: 0,    y: 0.08,  s: 0.72, rx: 0.04,  ry: -0.42,      rz: 0.04,  burst: 0,   o: 1, kx: 1,   sh: 0.8 }
-};
-// On phones the text and the bag can't sit side by side. Instead the bag is
-// "pinned" to an element and scrolls with it like part of the page: it
-// stands on the hero photo, hides while you read the steps, then waits in
-// the Box 01 section and pops open there.
-//   pin → CSS selector;  py → offset from the element's middle, as a
-//   fraction of its height (+ is up);  ps → bag height ÷ element height
-const HERO_PIN = { pin: ".hero__photo img", x: 0.42, py: 0.02, ps: 0.78 };
-const STAGE_PIN = { pin: ".box__stage", x: 0, py: -0.08, ps: 0.62, kx: 0.9 };
-const MOBILE_SCENES = {
-  hero:  { ...HERO_PIN },
-  how1:  { ...HERO_PIN, o: 0 },
-  how2:  { o: 0 },
-  how3:  { ...STAGE_PIN, o: 0 },
-  burst: { ...STAGE_PIN },
-  box:   { ...STAGE_PIN },
-  out:   { ...STAGE_PIN, o: 0 }
-};
+const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => t * t * (3 - 2 * t);
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+// seeded random numbers, so the popcorn looks the same on every visit
+function seeded(seed) {
+  let s = seed;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
 
 /* -------------------------------------------------------------------------
-   Renderer, camera, lights
+   1. Timelines
+   One for wide screens, where the bag sits beside the text, and one for
+   phones, where it rides along with a picture or an empty "stage". A
+   keyframe lists only what changes; everything else carries over from the
+   keyframe before it.
+
+   at      → a scroll position in px, or [selector, a, b]: reached when the
+             point a of the element (0 top … 1 bottom) is at b of the
+             window's height (0 top … 1 bottom)
+   x, y    → position, as a fraction of half the window (−1 … 1, + is up)
+   s       → bag height ÷ window height
+   rx, ry, rz → turn, in radians
+   tear    → 0 sealed … 1 the top strip is torn off and gone
+   open    → 0 flat … 1 the mouth of the bag is open
+   pop     → share of the popcorn that has popped out (0 … 1)
+   drift   → 0 popcorn hanging in place … 1 floated away
+   o       → opacity;  sh → the shadow under the bag
+   pin     → (phones) a selector: the bag moves with this element, even
+             while it is sticky. py places it (+ is up, as a fraction of
+             the element's height) and ps sizes it (bag ÷ element height).
+   still   → false marks a keyframe that only exists for the motion; it is
+             skipped when the visitor asks for reduced motion
+   ------------------------------------------------------------------------- */
+const START = { x: 0.58, y: -0.06, s: 0.6, rx: 0.05, ry: -0.5, rz: 0.05, tear: 0, open: 0, pop: 0, drift: 0, o: 1, sh: 0.9 };
+
+const DESKTOP = [
+  { at: 0, ...START },
+  // How Marlowby works: the front, the side, then the back ("turn the bag over")
+  { at: [".step:nth-child(1)", 0.5, 0.5], x: 0.5, y: -0.02, rx: 0.02, ry: 0.16, rz: -0.04, sh: 1 },
+  { at: [".step:nth-child(2)", 0.5, 0.5], y: 0.02, s: 0.58, rx: 0.1, ry: 1.3, rz: 0.12 },
+  { at: [".step:nth-child(3)", 0.4, 0.5], y: -0.02, s: 0.62, rx: 0, ry: PI - 0.22, rz: 0.03 },
+  // it swings down into the Box 01 band, turning back to the front
+  { at: [".box", 0, 0.75], x: 0.02, y: -0.3, s: 0.56, rx: 0.08, ry: 4.6, rz: -0.08, sh: 0, still: false },
+  { at: [".box", 0, 0.4], x: -0.52, y: -0.18, s: 0.52, rx: 0.12, ry: TAU - 0.24, rz: 0.03 },
+  // the strip tears off, the bag opens and the popcorn pops out
+  { at: [".box", 0, 0.08], ry: TAU - 0.16, tear: 1, still: false },
+  { at: [".box__intro", 1, 0.6], open: 1, rx: 0.2, ry: TAU - 0.12, still: false },
+  { at: [".box__list", 0.3, 0.5], pop: 1, ry: TAU - 0.02, rz: -0.02 },
+  { at: [".box__list", 0.8, 0.5], ry: TAU + 0.1, rz: 0.02, still: false },
+  // then it rises and fades, and the popcorn floats away
+  { at: ["#cities", 0, 0.88], y: 0.45, s: 0.48, rx: 0.08, ry: TAU + 0.4, rz: 0.1, drift: 1, o: 0 }
+];
+
+const HERO_PIN = { pin: ".hero__photo img", x: 0.42, py: 0.02, ps: 0.78 };
+const STAGE_PIN = { pin: ".box__spot", x: 0, py: -0.05, ps: 0.6 };
+const PHONE = [
+  { at: 0, ...START, ...HERO_PIN },
+  // the bag scrolls away with the photo …
+  { at: [".hero__photo", 1, 0], ry: -0.15, still: false },
+  { at: [".hero__photo", 1, -0.25], o: 0 },
+  // … waits, hidden, below the Box 01 heading, and turns as it comes in
+  { at: [".box__stage", 0, 1.4], ...STAGE_PIN, rx: 0, ry: -1.5, rz: 0.04, sh: 0, still: false },
+  { at: [".box__stage", 0, 1.02], o: 1, still: false },
+  { at: [".box__stage", 0, 0.7], rx: 0.12, ry: -0.2, rz: 0.02 },
+  // the stage stops under the header (it is sticky) while the bag opens
+  { at: [".box__stage", 0, 0.22], ry: -0.16, still: false },
+  { at: [".box__stage", 0, 0.04], ry: -0.12, tear: 1, still: false },
+  { at: [".box__stage", 0, -0.1], open: 1, rx: 0.2, ry: -0.08, still: false },
+  { at: [".box__stage", 0, -0.3], pop: 1, ry: 0.06 },
+  { at: [".box__stage", 0, -0.52], ry: 0.16, rz: -0.02, still: false },
+  // then the stage scrolls on and the popcorn floats away
+  { at: [".box__stage", 1, -0.05], drift: 1, o: 0 }
+];
+
+const KEYS = ["x", "rx", "ry", "rz", "tear", "open", "pop", "drift", "o", "sh"];
+
+/* -------------------------------------------------------------------------
+   2. Renderer, camera and lights
    ------------------------------------------------------------------------- */
 let renderer;
 try {
@@ -73,16 +132,15 @@ try {
   throw err;
 }
 document.documentElement.classList.add("has-webgl");
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping; // keeps the print colors true
-renderer.toneMappingExposure = 1.0;
+canvas.style.opacity = "0"; // until the textures are in
 
 const scene = new THREE.Scene();
-// a soft studio room for ambient light and reflections. It is assigned to
-// each material (not scene.environment) so envMapIntensity is respected.
+// a soft studio room for ambient light and reflections. It is given to each
+// material (not scene.environment) so envMapIntensity is respected.
 const pmrem = new THREE.PMREMGenerator(renderer);
-const studio = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const studio = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
 camera.position.set(0, 0, 12);
 
@@ -90,69 +148,125 @@ camera.position.set(0, 0, 12);
 scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a7a68, 0.6));
 const key = new THREE.DirectionalLight(0xfff4e6, 2.2);
 key.position.set(-5, 6, 7);
-scene.add(key);
 const fill = new THREE.DirectionalLight(0xe6eefa, 0.5);
 fill.position.set(6, 1, 4);
-scene.add(fill);
 const rim = new THREE.DirectionalLight(0xffffff, 1.2);
 rim.position.set(3, 4, -6);
-scene.add(rim);
+scene.add(key, fill, rim);
 
 /* -------------------------------------------------------------------------
-   The bag
+   3. The bag
    ------------------------------------------------------------------------- */
 // The label art is 1024 × 1415 px with a thin transparent border (left,
-// right, top, bottom in px). The mesh covers only the printed area, so the
-// front and back panels meet exactly at their edges and no gap shows when
-// the bag is seen from the side.
+// right, top, bottom in px). The panels cover only the printed area, so the
+// front and back meet exactly at their edges.
 const ART = { w: 1024, h: 1415, l: 22, r: 22, t: 21, b: 16 };
+const TEAR_AT = 98; // the "TEAR HERE" notches, in px from the top of the art
 const BAG_W = 2.2;
 const BAG_H = BAG_W * ((ART.h - ART.t - ART.b) / (ART.w - ART.l - ART.r));
-const BULGE = 0.42;
+// heights on the bag run from v = 0 (bottom) to v = 1 (top)
+const V_TEAR = (ART.h - ART.b - TEAR_AT) / (ART.h - ART.t - ART.b);
+const RIM_Y = (V_TEAR - 0.5) * BAG_H; // height of the torn edge, in bag units
+const BULGE = 0.42; // how far each panel bows out when the bag is full
+const MOUTH = 0.36; // how far each panel stands off the middle at an open top
+const COLS = 64;
 
-function pouchGeometry() {
-  const g = new THREE.PlaneGeometry(BAG_W, BAG_H, 56, 72);
-  const pos = g.attributes.position;
-  const uv = g.attributes.uv;
-  const shade = [];
-  for (let i = 0; i < pos.count; i++) {
-    const u = uv.getX(i);
-    const v = uv.getY(i);
-    uv.setXY(
-      i,
-      (ART.l + u * (ART.w - ART.l - ART.r)) / ART.w,
-      (ART.b + v * (ART.h - ART.t - ART.b)) / ART.h
-    );
-    const across = Math.pow(Math.max(0, 1 - Math.pow(2 * u - 1, 2)), 0.65);
-    // flat heat seal across the top 7%, rounded bottom
-    const seal = v > 0.93 ? 0 : v > 0.82 ? (0.93 - v) / 0.11 : 1;
-    const bottom = 1 - Math.pow(Math.abs(2 * v - 1), 10);
-    const z = BULGE * across * smooth(seal) * bottom;
-    pos.setZ(i, z);
-    // the sides pull in a little where the bag is fullest
-    pos.setX(i, pos.getX(i) * (1 - 0.05 * (z / BULGE)));
-    // slightly darker where the bag pinches flat, like soft ambient shadow
-    const k = 0.8 + 0.2 * Math.sqrt(z / BULGE);
-    shade.push(k, k, k);
+// The torn edge is a little ragged, and meets the notch at each side.
+const tearEdge = (() => {
+  const rand = seeded(5);
+  const raw = Array.from({ length: COLS + 1 }, () => rand() * 2 - 1);
+  return raw.map((r, i) =>
+    i === 0 || i === COLS ? V_TEAR : V_TEAR + 0.005 * (0.5 * r + 0.25 * (raw[i - 1] + raw[i + 1]))
+  );
+})();
+
+// A grid for one panel, between the heights from(i) and to(i) of column i.
+// Each vertex remembers its place on the label (u across, v up) so the
+// panel can be bent into shape later.
+function panelGeometry(rows, from, to) {
+  const n = (COLS + 1) * (rows + 1);
+  const grid = new Float32Array(n * 2);
+  const uv = new Float32Array(n * 2);
+  let k = 0;
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= COLS; i++, k++) {
+      const u = i / COLS;
+      const v = lerp(from(i), to(i), j / rows);
+      grid[2 * k] = u;
+      grid[2 * k + 1] = v;
+      uv[2 * k] = (ART.l + u * (ART.w - ART.l - ART.r)) / ART.w;
+      uv[2 * k + 1] = (ART.b + v * (ART.h - ART.t - ART.b)) / ART.h;
+    }
   }
-  g.setAttribute("color", new THREE.Float32BufferAttribute(shade, 3));
-  g.computeVertexNormals();
+  const index = [];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < COLS; i++) {
+      const a = j * (COLS + 1) + i;
+      const c = a + COLS + 1;
+      index.push(a, a + 1, c, a + 1, c + 1, c);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setIndex(index);
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(n * 3).fill(0.8), 3));
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.userData.grid = grid;
   return g;
 }
-const smooth = (t) => t * t * (3 - 2 * t);
 
-const loader = new THREE.TextureLoader();
-function tex(url) {
-  const t = loader.load(url, () => requestRender());
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  return t;
+// Bends a body panel into a pillow that flattens into the heat seal at the
+// top. As `open` goes to 1 the seal lets go and the top rounds into a mouth.
+function shapeBody(g, open) {
+  const { grid } = g.userData;
+  const pos = g.attributes.position;
+  const col = g.attributes.color;
+  for (let k = 0; k < pos.count; k++) {
+    const u = grid[2 * k];
+    const v = grid[2 * k + 1];
+    const middle = 1 - (2 * u - 1) ** 2; // 0 at the side seams, 1 in the middle
+    const full = BULGE * Math.pow(middle, 0.65) * (v < 0.5 ? 1 - Math.pow(1 - 2 * v, 10) : 1);
+    const sealed = full * smooth(clamp((0.93 - v) / 0.11));
+    const mouth = lerp(full, MOUTH * Math.sqrt(middle), smooth(clamp((v - 0.7) / (V_TEAR - 0.7))));
+    const z = lerp(sealed, mouth, open);
+    // the sides pull in a little where the bag is fullest
+    pos.setXYZ(k, (u - 0.5) * BAG_W * (1 - 0.05 * (z / BULGE)), (v - 0.5) * BAG_H, z);
+    // slightly darker where the paper pinches flat, like soft ambient shadow
+    const shade = 0.8 + 0.2 * Math.sqrt(clamp(z / BULGE));
+    col.setXYZ(k, shade, shade, shade);
+  }
+  pos.needsUpdate = true;
+  col.needsUpdate = true;
+  g.computeVertexNormals();
 }
 
-const crinkles = loader.load("assets/img/bag-normal.webp", () => requestRender());
+// the strip above the notches is part of the flat heat seal
+function shapeStrip(g) {
+  const { grid } = g.userData;
+  const pos = g.attributes.position;
+  for (let k = 0; k < pos.count; k++) {
+    pos.setXYZ(k, (grid[2 * k] - 0.5) * BAG_W, (grid[2 * k + 1] - 0.5) * BAG_H, 0);
+  }
+  g.computeVertexNormals();
+}
+
+// Textures. The bag is shown once all of them have loaded.
+const manager = new THREE.LoadingManager();
+const loader = new THREE.TextureLoader(manager);
+const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+function texture(url, isColor = true) {
+  const t = loader.load(url);
+  if (isColor) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = anisotropy;
+  return t;
+}
+const frontArt = texture("assets/img/bag-front.webp");
+const backArt = texture("assets/img/bag-back.webp");
+const crinkles = texture("assets/img/bag-normal.webp", false);
 // R = clearcoat (only the sticker), G = roughness (matte kraft, glossy sticker)
-const finish = loader.load("assets/img/bag-front-rc.webp", () => requestRender());
-const bagMat = (map, glossMap) =>
+const finish = texture("assets/img/bag-front-rc.webp", false);
+
+const paper = (map, glossMap) =>
   new THREE.MeshPhysicalMaterial({
     map,
     normalMap: crinkles,
@@ -168,15 +282,76 @@ const bagMat = (map, glossMap) =>
     envMap: studio,
     envMapIntensity: 0.35
   });
+const frontMat = paper(frontArt, finish);
+const backMat = paper(backArt);
 
+// The inside of the bag: a pale paper liner that falls into shadow below
+// the opening. Only seen through the open mouth.
+function linerTexture() {
+  const c = document.createElement("canvas");
+  c.width = 4;
+  c.height = 256;
+  const g = c.getContext("2d");
+  const grd = g.createLinearGradient(0, 0, 0, 256); // top of the bag → bottom
+  grd.addColorStop(0, "#e8d9bb");
+  grd.addColorStop(0.07, "#dccaa6");
+  grd.addColorStop(0.15, "#8c765a");
+  grd.addColorStop(0.28, "#3f3328");
+  grd.addColorStop(1, "#2b231b");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const linerMat = new THREE.MeshStandardMaterial({
+  map: linerTexture(),
+  side: THREE.BackSide,
+  roughness: 0.85,
+  envMap: studio,
+  envMapIntensity: 0.25
+});
+
+const frontBody = panelGeometry(80, () => 0, (i) => tearEdge[i]);
+// the back panel is turned around, so its columns run the other way
+const backBody = panelGeometry(80, () => 0, (i) => tearEdge[COLS - i]);
+const frontStrip = panelGeometry(3, (i) => tearEdge[i], () => 1);
+const backStrip = panelGeometry(3, (i) => tearEdge[COLS - i], () => 1);
+shapeBody(frontBody, 0);
+shapeBody(backBody, 0);
+shapeStrip(frontStrip);
+shapeStrip(backStrip);
+
+function panel(geometry, material, turned) {
+  const m = new THREE.Mesh(geometry, material);
+  if (turned) m.rotation.y = PI;
+  return m;
+}
 const bag = new THREE.Group();
-const pivot = new THREE.Group(); // pivot lets the bag tilt from its center
-const front = new THREE.Mesh(pouchGeometry(), bagMat(tex("assets/img/bag-front.webp"), finish));
-const back = new THREE.Mesh(pouchGeometry(), bagMat(tex("assets/img/bag-back.webp")));
-back.rotation.y = Math.PI;
-pivot.add(front, back);
-bag.add(pivot);
+bag.add(
+  panel(frontBody, frontMat),
+  panel(frontBody, linerMat),
+  panel(backBody, backMat, true),
+  panel(backBody, linerMat, true)
+);
+// The strip hinges at the right-hand notch while it tears from the left.
+const HINGE = new THREE.Vector3(BAG_W / 2, RIM_Y, 0);
+const strip = new THREE.Group();
+const stripPanels = new THREE.Group();
+stripPanels.position.copy(HINGE).negate();
+stripPanels.add(panel(frontStrip, frontMat), panel(backStrip, backMat, true));
+strip.add(stripPanels);
+bag.add(strip);
 scene.add(bag);
+
+function placeStrip(tear) {
+  const peel = smooth(clamp(tear / 0.5)); // the tear runs from left to right
+  const fly = smooth(clamp((tear - 0.35) / 0.65)); // then the strip lifts away
+  strip.visible = fly < 0.999;
+  // up and away off the top right, clear of the text
+  strip.position.set(HINGE.x + fly * BAG_W * 1.2, HINGE.y + fly * BAG_H * 0.9, fly * 0.3);
+  strip.rotation.set(-0.5 * fly, 1.1 * fly, -0.42 * peel - 0.9 * fly);
+}
 
 // soft contact shadow that sits under the bag
 function shadowTexture() {
@@ -200,244 +375,587 @@ shadow.renderOrder = -1;
 scene.add(shadow);
 
 /* -------------------------------------------------------------------------
-   Popcorn kernels
+   4. Popcorn
    ------------------------------------------------------------------------- */
+// IcosahedronGeometry repeats each corner once per triangle. Joining the
+// repeats lets computeVertexNormals() shade the kernel smoothly.
+function joinVertices(source) {
+  const src = source.attributes.position;
+  const ids = new Map();
+  const pos = [];
+  const index = [];
+  for (let i = 0; i < src.count; i++) {
+    const keyStr = `${src.getX(i).toFixed(4)},${src.getY(i).toFixed(4)},${src.getZ(i).toFixed(4)}`;
+    let id = ids.get(keyStr);
+    if (id === undefined) {
+      id = pos.length / 3;
+      ids.set(keyStr, id);
+      pos.push(src.getX(i), src.getY(i), src.getZ(i));
+    }
+    index.push(id);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(index);
+  return g;
+}
+
+// A popped kernel of caramel corn: a small core with round "puffs" pushing
+// out of it in random directions.
 function kernelGeometry(seed) {
-  const g = new THREE.IcosahedronGeometry(1, 4);
+  const rand = seeded(seed);
+  const g = joinVertices(new THREE.IcosahedronGeometry(1, 10));
   const pos = g.attributes.position;
-  let s = seed;
-  const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const lumps = Array.from({ length: 11 }, () =>
-    new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1).normalize()
-  );
+  const puffs = Array.from({ length: 9 + Math.floor(rand() * 5) }, () => ({
+    dir: new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1).normalize(),
+    size: 0.3 + rand() * 0.3,
+    sharp: 1.8 + rand() * 2.4
+  }));
+  const hull = new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1).normalize();
+  const crease = new THREE.Color(0x6e2e0c);
+  const glaze = new THREE.Color(0xa6561a);
+  const tip = new THREE.Color(0xdc9a48);
+  const puffed = new THREE.Color(0xf0d6a8);
+  const husk = new THREE.Color(0x3a2210);
   const v = new THREE.Vector3();
-  const colors = [];
-  const caramel = new THREE.Color(0xa8551a);
-  const light = new THREE.Color(0xe2a153);
+  const c = new THREE.Color();
+  const colors = new Float32Array(pos.count * 3);
   for (let i = 0; i < pos.count; i++) {
     v.fromBufferAttribute(pos, i).normalize();
-    // a small core with many round "puffs" pushing out of it
-    let r = 0.55;
-    for (const l of lumps) r = Math.max(r, 0.55 + 0.5 * Math.pow(Math.max(0, v.dot(l)), 2.2));
-    r += (rand() - 0.5) * 0.03;
-    pos.setXYZ(i, v.x * r, v.y * r, v.z * r);
-    const c = caramel.clone().lerp(light, Math.min(1, Math.max(0, (r - 0.62) * 2.2)));
-    colors.push(c.r, c.g, c.b);
+    let r = 0.58;
+    for (const p of puffs) r = Math.max(r, 0.58 + p.size * Math.pow(Math.max(0, v.dot(p.dir)), p.sharp));
+    // fine ripples where the caramel set
+    r += 0.014 * Math.sin(13 * v.x + seed) * Math.sin(17 * v.y + 2 * seed) * Math.sin(15 * v.z);
+    pos.setXYZ(i, v.x * r, v.y * r * 0.9, v.z * r);
+    // caramel pools dark in the creases and runs thin over the puffs
+    const t = clamp((r - 0.6) / 0.4);
+    c.copy(crease).lerp(glaze, smooth(clamp(t * 2))).lerp(tip, smooth(clamp(t * 2 - 1)));
+    // here and there the white popcorn shows through
+    if (t > 0.75 && Math.sin(31 * v.x + 7 * seed) * Math.sin(29 * v.z + 3) > 0.55) c.lerp(puffed, 0.35);
+    // a flake of brown hull where the kernel split open
+    if (v.dot(hull) > 0.94) c.lerp(husk, 0.85);
+    colors.set([c.r, c.g, c.b], i * 3);
   }
-  g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   g.computeVertexNormals();
   return g;
 }
 
-const KERNELS_PER_MESH = reduceMotion ? 18 : 34;
-const kernelMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, envMap: studio, envMapIntensity: 0.45 });
-const kernelMeshes = [11, 23, 47].map((seed) => {
-  const m = new THREE.InstancedMesh(kernelGeometry(seed), kernelMat, KERNELS_PER_MESH);
+const kernelMat = new THREE.MeshPhysicalMaterial({
+  vertexColors: true,
+  roughness: 0.42,
+  metalness: 0,
+  clearcoat: 0.85,
+  clearcoatRoughness: 0.22,
+  envMap: studio,
+  envMapIntensity: 0.6
+});
+const SHAPES = [11, 23, 47, 71, 89].map(kernelGeometry);
+const FLYING = reduceMotion ? 10 : 13; // kernels of each shape that pop out
+const IN_BAG = 3; // kernels of each shape heaped in the open mouth
+
+function instanced(geometry, count, parent) {
+  const m = new THREE.InstancedMesh(geometry, kernelMat, count);
   m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   m.frustumCulled = false;
-  scene.add(m);
+  parent.add(m);
   return m;
-});
+}
+// flying kernels live in the scene; the heap moves with the bag
+const flyMeshes = SHAPES.map((g) => instanced(g, FLYING, scene));
+const heapMeshes = SHAPES.map((g) => instanced(g, IN_BAG, bag));
 
-// each kernel gets a flight direction, distance, size and spin
+const FAN_X = 0.72; // how far the popcorn reaches to each side, in bag heights
 const kernels = [];
+const heap = [];
 {
-  let s = 99;
-  const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  kernelMeshes.forEach((mesh) => {
-    for (let i = 0; i < KERNELS_PER_MESH; i++) {
-      const a = rand() * TAU;
-      const up = 0.3 + rand() * 0.6;
+  const rand = seeded(99);
+  const euler = () => new THREE.Euler(rand() * TAU, rand() * TAU, rand() * TAU);
+  // Where each kernel hangs in the air, measured from the bag's center in
+  // bag heights and not turned with the bag. Most make a fountain that
+  // widens as it rises out of the mouth; a few drop down beside the bag.
+  // A spot too close to one already taken is tried again, so no two
+  // kernels run into each other.
+  const rim = RIM_Y / BAG_H;
+  const spots = [];
+  const spot = () => {
+    if (rand() < 0.2) {
+      const side = rand() < 0.5 ? -1 : 1;
+      return new THREE.Vector3(side * (0.46 + rand() * 0.24), rim - 0.05 - rand() * 0.3, (rand() - 0.5) * 0.4 + 0.1);
+    }
+    const h = 0.05 + 0.42 * Math.pow(rand(), 0.85);
+    const r = rand() * 2 - 1;
+    return new THREE.Vector3(Math.sign(r) * Math.pow(Math.abs(r), 1.25) * (0.22 + 1.05 * h), rim + h, (rand() - 0.5) * 0.6 + 0.12);
+  };
+  flyMeshes.forEach((mesh) => {
+    for (let i = 0; i < FLYING; i++) {
+      let end = spot();
+      for (let tries = 0; tries < 16 && spots.some((o) => o.distanceTo(end) < 0.1); tries++) end = spot();
+      spots.push(end);
       kernels.push({
         mesh,
         i,
-        dir: new THREE.Vector3(Math.cos(a) * (0.9 + rand()), up + rand() * 0.5, Math.sin(a) * 0.7 + 0.35).normalize(),
-        dist: 0.7 + Math.pow(rand(), 0.9) * 1.8,
-        size: 0.05 + rand() * 0.04,
-        rot: new THREE.Euler(rand() * TAU, rand() * TAU, rand() * TAU),
-        spin: (rand() - 0.5) * 6,
-        delay: rand() * 0.35,
-        wobble: rand() * TAU
+        start: new THREE.Vector3((rand() - 0.5) * 1.2, RIM_Y - 0.28, (rand() - 0.5) * 0.3),
+        end,
+        lift: 0.08 + rand() * 0.18, // how high it shoots before settling
+        size: 0.068 + rand() * 0.05,
+        rot: euler(),
+        spin: new THREE.Vector3((rand() - 0.5) * 9, (rand() - 0.5) * 9, (rand() - 0.5) * 5),
+        time: 0.85 + rand() * 0.5, // seconds in the air
+        phase: rand() * TAU,
+        at: 0, // the share of `pop` at which it launches (set below)
+        f: 0 // 0 in the bag … 1 in its place in the air
+      });
+    }
+  });
+  // launch in a shuffled order, spread evenly over the pop
+  const order = kernels.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  order.forEach((ki, n) => (kernels[ki].at = 0.02 + (0.96 * (n + rand() * 0.8)) / kernels.length));
+
+  heapMeshes.forEach((mesh) => {
+    for (let i = 0; i < IN_BAG; i++) {
+      heap.push({
+        mesh,
+        i,
+        pos: new THREE.Vector3((rand() - 0.5) * 1.25, RIM_Y - 0.12 + rand() * 0.1, (rand() - 0.5) * 0.36),
+        rot: euler(),
+        size: 0.08 + rand() * 0.035
       });
     }
   });
 }
 
-/* -------------------------------------------------------------------------
-   Scroll → keyframe blending
-   ------------------------------------------------------------------------- */
-let anchors = [];
-function measure() {
-  anchors = [...document.querySelectorAll("[data-scene]")]
-    .map((el) => {
-      const r = el.getBoundingClientRect();
-      const top = r.top + window.scrollY;
-      // "enter": the pose is reached when the section's top edge is at the
-      // middle of the screen; otherwise when its middle is.
-      const center = el.dataset.anchor === "enter" ? top : top + r.height / 2;
-      const name = el.dataset.scene;
-      const state = SCENES[name] && (isMobile ? { ...SCENES[name], ...MOBILE_SCENES[name] } : SCENES[name]);
-      const pinEl = state && state.pin && document.querySelector(state.pin);
-      const pr = pinEl && pinEl.getBoundingClientRect();
-      const pin = pr ? { top: pr.top + window.scrollY, h: pr.height } : null;
-      return { center, state, pin };
-    })
-    .filter((a) => a.state)
-    .sort((a, b) => a.center - b.center);
+// the bag gives a little wobble each time a kernel pops out of it
+const wobble = { a: 0, v: 0 };
+function kick(rand) {
+  if (reduceMotion) return;
+  wobble.v = clamp(wobble.v + (rand > 0.5 ? 0.14 : -0.14), -0.45, 0.45);
+}
+function stepWobble(dt) {
+  // an underdamped spring: about 1.5 swings a second, dying out
+  wobble.v += (-90 * wobble.a - 7 * wobble.v) * dt;
+  wobble.a += wobble.v * dt;
 }
 
-const KEYS = ["x", "y", "s", "rx", "ry", "rz", "burst", "o", "kx", "sh"];
-const target = { ...SCENES.hero };
-const current = { ...SCENES.hero };
-let pinned = false; // true while the bag rides along with an element
-
-// a pinned pose takes its height and size from where its element is now
-function pose({ state, pin }) {
-  if (!pin) return state;
-  const y = pin.top + pin.h * (0.5 - (state.py || 0)) - window.scrollY;
-  return { ...state, y: 1 - (2 * y) / window.innerHeight, s: (state.ps * pin.h) / window.innerHeight };
-}
-
-function updateTarget() {
-  if (!anchors.length) return;
-  const mid = window.scrollY + window.innerHeight / 2;
-  let a = anchors[0];
-  let b = anchors[0];
-  for (let i = 0; i < anchors.length - 1; i++) {
-    if (mid >= anchors[i].center) {
-      a = anchors[i];
-      b = anchors[i + 1];
-    }
-  }
-  if (mid >= anchors[anchors.length - 1].center) a = b = anchors[anchors.length - 1];
-  const span = b.center - a.center || 1;
-  const t = smooth(Math.min(1, Math.max(0, (mid - a.center) / span)));
-  const from = pose(a);
-  const to = pose(b);
-  pinned = Boolean(a.pin && b.pin);
-  KEYS.forEach((k) => {
-    let tk = t;
-    // the bag only pops once it has turned back to the front
-    if (k === "burst" && to.burst > from.burst) tk = Math.pow(t, 2.2);
-    // when it leaves, it is gone before the next heading reaches it
-    if (k === "o" && to.o < from.o) tk = Math.min(1, t * 2);
-    target[k] = from[k] + (to[k] - from[k]) * tk;
-  });
-}
-
-/* -------------------------------------------------------------------------
-   Sizing
-   ------------------------------------------------------------------------- */
-let viewH = 1;
-let viewW = 1;
-let isMobile = false;
-function resize() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  isMobile = w < 900;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  viewH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
-  viewW = viewH * camera.aspect;
-  measure();
-  updateTarget();
-  requestRender();
-}
-
-/* -------------------------------------------------------------------------
-   Pointer parallax
-   ------------------------------------------------------------------------- */
-const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-window.addEventListener(
-  "pointermove",
-  (e) => {
-    pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
-    pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
-    requestRender();
-  },
-  { passive: true }
-);
-
-/* -------------------------------------------------------------------------
-   Frame
-   ------------------------------------------------------------------------- */
 const dummy = new THREE.Object3D();
-const origin = new THREE.Vector3();
-const startTime = performance.now();
-let running = false;
+const from = new THREE.Vector3();
+const to = new THREE.Vector3();
+const peak = new THREE.Vector3();
 
-function frame() {
-  running = false;
-  const t = (performance.now() - startTime) / 1000;
-  const ease = reduceMotion ? 1 : 0.085;
+// Past the bag's edges the fan is squeezed so the popcorn stays on screen
+// and clear of the Box 01 text. Returns the squeeze for each side (0 … 1).
+function fanSqueeze(unit) {
+  const unitPx = (unit / viewW) * canvasW; // one bag height in px
+  const bagPx = (bag.position.x / viewW + 0.5) * canvasW;
+  const room = (px) => clamp((px / unitPx - 0.06 - 0.4) / (FAN_X - 0.4), 0.1, 1);
+  return { left: room(bagPx - 10), right: room(Math.min(canvasW - 10, textLeft - 28) - bagPx) };
+}
 
-  let moving = false;
-  KEYS.forEach((k) => {
-    const d = target[k] - current[k];
-    if (Math.abs(d) > 0.0005) moving = true;
-    let step = ease;
-    // a pinned bag moves with the page, with no lag
-    if (pinned && (k === "y" || k === "s")) step = 1;
-    // opacity catches up faster than the pose, so a fast scroll past the
-    // box doesn't leave a faded bag over the next section
-    else if (k === "o") step = Math.max(ease, 0.2);
-    current[k] += d * step;
-  });
-  pointer.x += (pointer.tx - pointer.x) * 0.06;
-  pointer.y += (pointer.ty - pointer.y) * 0.06;
-
-  const scale = (current.s * viewH) / BAG_H;
-  const idle = reduceMotion ? 0 : 1;
-
-  bag.position.set(
-    current.x * (viewW / 2),
-    current.y * (viewH / 2) + Math.sin(t * 1.1) * 0.06 * idle,
-    0
-  );
-  bag.scale.setScalar(scale);
-  bag.rotation.set(
-    current.rx + pointer.y * 0.12 * idle,
-    current.ry + pointer.x * 0.22 * idle + Math.sin(t * 0.6) * 0.05 * idle,
-    current.rz + Math.sin(t * 0.8) * 0.02 * idle
-  );
-  canvas.style.opacity = current.o.toFixed(3);
-
-  // shadow follows the bag; it fades as the bag pops open or flies away
-  const hover = 0.12 + Math.sin(t * 1.1) * 0.06 * idle;
-  shadow.position.set(bag.position.x, bag.position.y - (BAG_H / 2) * scale - hover - 0.15, -0.4);
-  shadow.scale.set(BAG_W * scale * 1.5, BAG_W * scale * 0.9, 1);
-  shadow.material.opacity = current.sh * (1 - Math.abs(Math.sin(current.rz)) * 0.8);
-
-  // kernels fly from the top of the bag
+// Places every kernel for this frame; returns true while any is in the air.
+function placeKernels(dt, time, pose, scale, idle) {
+  let flying = false;
+  const unit = BAG_H * scale; // one bag height, in world units
+  const squeeze = fanSqueeze(unit);
   bag.updateMatrixWorld();
-  origin.set(0, BAG_H * 0.42, 0.1).applyMatrix4(bag.matrixWorld);
-  const burst = current.burst;
   for (const k of kernels) {
-    const local = Math.max(0, Math.min(1.8, (burst - k.delay) / (1 - k.delay)));
-    if (local <= 0) {
+    const want = pose.pop > k.at ? 1 : 0;
+    if (reduceMotion) k.f = want;
+    else if (k.f !== want) {
+      if (k.f === 0) kick(k.phase / TAU);
+      // they go back into the bag a little faster than they come out
+      k.f = clamp(k.f + ((want ? 1 : -1.6) * dt) / k.time);
+      flying = true;
+    }
+    if (k.f <= 0) {
       dummy.scale.setScalar(0);
     } else {
-      const p = Math.min(1, local);
-      const e = 1 - Math.pow(1 - p, 3);
-      const drift = Math.max(0, local - 1);
-      const d = k.dist * scale * 1.15 * (e + drift * 0.8);
-      dummy.position.copy(origin).addScaledVector(k.dir, d);
-      if (k.dir.x > 0) dummy.position.x -= k.dir.x * d * (1 - current.kx);
-      dummy.position.y += Math.sin(t * 0.9 + k.wobble) * 0.05 * idle - drift * 0.6;
-      dummy.rotation.set(k.rot.x + k.spin * p + t * 0.2 * idle, k.rot.y + k.spin * p, k.rot.z);
-      dummy.scale.setScalar(k.size * scale * Math.min(1, p * 3) * 1.25);
+      const e = easeOut(k.f);
+      // from inside the mouth (carried by the bag) …
+      from.copy(k.start).applyMatrix4(bag.matrixWorld);
+      // … to its place in the air
+      const ax = Math.abs(k.end.x);
+      const x = ax > 0.4 ? Math.sign(k.end.x) * (0.4 + (ax - 0.4) * (k.end.x < 0 ? squeeze.left : squeeze.right)) : k.end.x;
+      to.set(bag.position.x + x * unit, bag.position.y + k.end.y * unit, k.end.z * unit);
+      if (pose.drift > 0) {
+        const d = pose.drift * pose.drift;
+        to.x += x * unit * 0.25 * d;
+        to.y += (0.6 + k.lift) * unit * d;
+      }
+      // the arc rises steeply out of the bag, then settles
+      peak.set(lerp(from.x, to.x, 0.3), Math.max(from.y, to.y) + k.lift * unit, lerp(from.z, to.z, 0.5));
+      const u = 1 - e;
+      dummy.position.set(
+        u * u * from.x + 2 * u * e * peak.x + e * e * to.x,
+        u * u * from.y + 2 * u * e * peak.y + e * e * to.y,
+        u * u * from.z + 2 * u * e * peak.z + e * e * to.z
+      );
+      // once in place it bobs and turns slowly
+      const hover = smooth(clamp((k.f - 0.75) / 0.25)) * idle;
+      dummy.position.y += Math.sin(time * 1.3 + k.phase) * 0.012 * unit * hover;
+      dummy.rotation.set(
+        k.rot.x + k.spin.x * e + time * 0.3 * hover,
+        k.rot.y + k.spin.y * e + pose.drift * 2,
+        k.rot.z + k.spin.z * e
+      );
+      dummy.scale.setScalar(k.size * scale * 1.25);
     }
     dummy.updateMatrix();
     k.mesh.setMatrixAt(k.i, dummy.matrix);
   }
-  kernelMeshes.forEach((m) => (m.instanceMatrix.needsUpdate = true));
+  // the heap in the mouth (in the bag's own units)
+  const show = smooth(clamp(pose.open * 1.4 - 0.2));
+  for (const h of heap) {
+    dummy.position.set(h.pos.x, h.pos.y + 0.04 * show, h.pos.z * pose.open);
+    dummy.rotation.copy(h.rot);
+    dummy.scale.setScalar(h.size * 1.25 * show);
+    dummy.updateMatrix();
+    h.mesh.setMatrixAt(h.i, dummy.matrix);
+  }
+  flyMeshes.forEach((m) => (m.instanceMatrix.needsUpdate = true));
+  heapMeshes.forEach((m) => (m.instanceMatrix.needsUpdate = true));
+  return flying;
+}
 
-  renderer.render(scene, camera);
+/* -------------------------------------------------------------------------
+   5. The timeline: measuring and sampling
+   ------------------------------------------------------------------------- */
+// Scroll position (px) where a keyframe is reached. The window height used
+// here (the root's clientHeight) stays put when a phone's toolbar slides
+// in and out, so the timeline doesn't shift under the reader.
+function anchorAt(at) {
+  if (typeof at === "number") return at;
+  const [selector, a, b] = at;
+  const el = document.querySelector(selector);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  return r.top + window.scrollY + a * r.height - b * document.documentElement.clientHeight;
+}
 
-  // keep animating while anything is still settling (or idling on screen)
-  const visible = current.o > 0.01;
-  if ((moving || (visible && !reduceMotion)) && !document.hidden) requestRender();
+// Phones: measure an element the bag is pinned to. top(scrollY) gives its
+// top edge in the window for any scroll position, also while it is sticky.
+function measurePin(selector) {
+  const el = document.querySelector(selector);
+  if (!el) return null;
+  const y0 = window.scrollY;
+  const r = el.getBoundingClientRect();
+  const style = getComputedStyle(el);
+  if (style.position === "sticky") {
+    const box = el.parentElement.getBoundingClientRect();
+    const start = box.top + y0;
+    const end = box.bottom + y0 - r.height;
+    const stick = parseFloat(style.top) || 0;
+    return { h: r.height, top: (y) => Math.min(Math.max(start - y, stick), end - y) };
+  }
+  const top = r.top + y0;
+  return { h: r.height, top: (y) => top - y };
+}
+
+// Slopes for a monotone cubic curve through the points (Fritsch–Carlson).
+// Where the curve turns, or at the ends, the slope is 0, so values ease in
+// and out instead of overshooting.
+function slopes(xs, ys) {
+  const n = xs.length;
+  const m = new Array(n).fill(0);
+  for (let i = 1; i < n - 1; i++) {
+    const h0 = xs[i] - xs[i - 1];
+    const h1 = xs[i + 1] - xs[i];
+    const d0 = (ys[i] - ys[i - 1]) / h0;
+    const d1 = (ys[i + 1] - ys[i]) / h1;
+    if (d0 * d1 <= 0) continue;
+    const w1 = 2 * h1 + h0;
+    const w2 = h1 + 2 * h0;
+    m[i] = (w1 + w2) / (w1 / d0 + w2 / d1);
+  }
+  return m;
+}
+
+function buildTimeline(frames, phone) {
+  // carry each value forward, then measure where each keyframe is reached
+  let values = {};
+  const list = [];
+  const pins = [];
+  const pinIds = new Map();
+  for (const { at, still, ...changes } of frames) {
+    values = { ...values, ...changes };
+    if (reduceMotion && still === false) continue;
+    const pos = anchorAt(at);
+    if (pos === null) continue;
+    let pin = -1;
+    if (phone) {
+      if (!pinIds.has(values.pin)) {
+        pinIds.set(values.pin, pins.length);
+        pins.push(measurePin(values.pin));
+      }
+      pin = pinIds.get(values.pin);
+      if (!pins[pin]) continue;
+    }
+    list.push({ pos, pose: values, pin });
+  }
+  // keep the written order even where the layout squeezes two anchors together
+  for (let i = 1; i < list.length; i++) list[i].pos = Math.max(list[i].pos, list[i - 1].pos + 1);
+  const props = [...KEYS, ...(phone ? ["py", "ps"] : ["y", "s"])];
+  const xs = list.map((k) => k.pos);
+  const ys = {};
+  const ms = {};
+  for (const p of props) {
+    ys[p] = list.map((k) => k.pose[p]);
+    ms[p] = slopes(xs, ys[p]);
+  }
+  // reduced motion: which neighbouring keyframes look the same apart from opacity
+  const same = list.map(
+    (k, i) => i < list.length - 1 && k.pin === list[i + 1].pin && props.every((p) => p === "o" || k.pose[p] === list[i + 1].pose[p])
+  );
+  return { xs, ys, ms, props, same, pins, pinOf: list.map((k) => k.pin), hold: reduceMotion };
+}
+
+// The pose at a scroll position. With reduced motion there are no
+// in-between poses: the bag fades out and back in at the halfway point.
+// (Phones) The bag only changes the element it is pinned to while it is
+// hidden, so the pin simply switches halfway between two keyframes.
+function sample(tl, pos, out) {
+  const { xs, ys, ms, props } = tl;
+  const n = xs.length;
+  if (pos <= xs[0] || n === 1 || pos >= xs[n - 1]) {
+    const i = pos <= xs[0] || n === 1 ? 0 : n - 1;
+    for (const p of props) out[p] = ys[p][i];
+    out.pin = tl.pinOf[i];
+    return out;
+  }
+  let lo = 0;
+  let hi = n - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (xs[mid] <= pos) lo = mid;
+    else hi = mid;
+  }
+  const h = xs[hi] - xs[lo];
+  const t = (pos - xs[lo]) / h;
+  out.pin = tl.pinOf[t < 0.5 ? lo : hi];
+  if (tl.hold) {
+    for (const p of props) out[p] = ys[p][t < 0.5 ? lo : hi];
+    out.o = lerp(ys.o[lo], ys.o[hi], smooth(t)) * (tl.same[lo] ? 1 : clamp(Math.abs(t - 0.5) / 0.15));
+    return out;
+  }
+  // cubic Hermite curve between the two keyframes
+  const t2 = t * t;
+  const t3 = t2 * t;
+  const a = 2 * t3 - 3 * t2 + 1;
+  const b = (t3 - 2 * t2 + t) * h;
+  const c = -2 * t3 + 3 * t2;
+  const d = (t3 - t2) * h;
+  for (const p of props) out[p] = a * ys[p][lo] + b * ms[p][lo] + c * ys[p][hi] + d * ms[p][hi];
+  return out;
+}
+
+/* -------------------------------------------------------------------------
+   6. Springs, sizing and input
+   ------------------------------------------------------------------------- */
+// A critically damped spring (the "SmoothDamp" used in games): it follows a
+// moving target without overshooting, and its speed changes smoothly. The
+// smoothing time is in seconds, so frame rate doesn't change the feel.
+function spring(value, time) {
+  return { value, velocity: 0, time };
+}
+function follow(sp, target, dt) {
+  if (sp.time <= 0) {
+    sp.value = target;
+    sp.velocity = 0;
+    return sp.value;
+  }
+  const omega = 2 / sp.time;
+  const x = omega * dt;
+  const decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+  const change = sp.value - target;
+  const temp = (sp.velocity + omega * change) * dt;
+  sp.velocity = (sp.velocity - omega * temp) * decay;
+  sp.value = target + (change + temp) * decay;
+  return sp.value;
+}
+
+const scroll = spring(window.scrollY, reduceMotion ? 0 : 0.3);
+const pointer = { x: spring(0, 0.6), y: spring(0, 0.6), tx: 0, ty: 0 };
+if (finePointer && !reduceMotion) {
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
+      requestRender();
+    },
+    { passive: true }
+  );
+}
+
+let timeline = null;
+let phone = false;
+let viewW = 1; // window size in world units at the bag's depth
+let viewH = 1;
+let canvasW = 1; // canvas size in px
+let canvasH = 1;
+let textLeft = Infinity; // left edge of the Box 01 text on wide screens, in px
+let sizeKey = "";
+
+// Resolution: start sharp, and step down if frames take too long
+const MAX_DPR = Math.min(window.devicePixelRatio || 1, 2);
+let dpr = MAX_DPR;
+let slowFrames = 0;
+let quickFrames = 0;
+function adaptResolution(dt) {
+  if (dt > 0.026) {
+    slowFrames++;
+    quickFrames = 0;
+  } else {
+    slowFrames = Math.max(0, slowFrames - 1);
+    if (dt < 0.019) quickFrames++;
+  }
+  if (slowFrames > 40 && dpr > 1) {
+    dpr = Math.max(1, dpr - 0.25);
+    slowFrames = 0;
+    resize();
+  } else if (quickFrames > 900 && dpr < MAX_DPR) {
+    dpr = Math.min(MAX_DPR, dpr + 0.25);
+    quickFrames = 0;
+    resize();
+  }
+}
+
+function measure() {
+  phone = window.innerWidth < 900;
+  timeline = buildTimeline(phone ? PHONE : DESKTOP, phone);
+  const text = !phone && document.querySelector(".box__intro");
+  textLeft = text ? text.getBoundingClientRect().left : Infinity;
+  requestRender();
+}
+
+function resize() {
+  const w = canvas.clientWidth || window.innerWidth;
+  const h = canvas.clientHeight || window.innerHeight;
+  // a phone's toolbar sliding away fires "resize" without changing the
+  // canvas (it is 100lvh tall), so only reallocate when something changed
+  const next = `${w}x${h}@${dpr}`;
+  if (next !== sizeKey) {
+    sizeKey = next;
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    viewH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+    viewW = viewH * camera.aspect;
+    canvasW = w;
+    canvasH = h;
+  }
+  measure();
+}
+
+/* -------------------------------------------------------------------------
+   7. Each frame
+   ------------------------------------------------------------------------- */
+const pose = {};
+const live = {}; // the pose at the real scroll position (for opacity)
+let ready = false;
+let running = false;
+let last = 0;
+let shownOpacity = -1;
+let openShape = 0;
+// the bag rises into the hero when the page first loads at the top
+let intro = reduceMotion || window.scrollY > window.innerHeight * 0.3 ? 1 : 0;
+let introStart = -1;
+
+function frame(now) {
+  running = false;
+  if (!ready || !timeline || !timeline.xs.length) return;
+  const dt = last ? Math.min(0.05, Math.max(0.001, (now - last) / 1000)) : 1 / 60;
+  last = now;
+  const time = now / 1000;
+  const idle = reduceMotion ? 0 : 1;
+  if (intro < 1) adaptResolution(1 / 60);
+  else adaptResolution(dt);
+
+  // smoothed scroll → pose. The spring never trails by more than most of a
+  // window, so a jump (a link, the End key) doesn't replay the whole show.
+  const realY = window.scrollY;
+  const lag = window.innerHeight * 0.75;
+  follow(scroll, realY, dt);
+  if (Math.abs(scroll.value - realY) > lag) scroll.value = realY + Math.sign(scroll.value - realY) * lag;
+  sample(timeline, scroll.value, pose);
+  sample(timeline, realY, live);
+
+  // the load-in: a critically damped rise, 1.7 s long
+  if (intro < 1) {
+    if (introStart < 0) introStart = now;
+    intro = clamp((now - introStart) / 1700);
+  }
+  const settle = intro >= 1 ? 1 : (1 - (1 + 7 * intro) * Math.exp(-7 * intro)) / (1 - 8 * Math.exp(-7));
+  const away = 1 - settle;
+
+  // A pinned bag (phones) takes its place from where its element is now,
+  // using the real scroll position, so it moves exactly with the page.
+  let y = pose.y;
+  let size = pose.s;
+  if (phone) {
+    const pin = timeline.pins[pose.pin];
+    y = 1 - (2 * (pin.top(realY) + pin.h * (0.5 - pose.py))) / canvasH;
+    size = (pose.ps * pin.h) / canvasH;
+  }
+  y -= away * 0.4;
+  size *= 1 - 0.12 * away;
+  const scale = (size * viewH) / BAG_H;
+
+  follow(pointer.x, pointer.tx, dt);
+  follow(pointer.y, pointer.ty, dt);
+  stepWobble(dt);
+
+  bag.position.set(pose.x * (viewW / 2), y * (viewH / 2) + Math.sin(time * 1.1) * 0.05 * idle, 0);
+  bag.scale.setScalar(scale);
+  bag.rotation.set(
+    pose.rx + pointer.y.value * 0.1 * idle,
+    pose.ry - away * 2.2 + pointer.x.value * 0.18 * idle + Math.sin(time * 0.6) * 0.05 * idle,
+    pose.rz + away * 0.15 + Math.sin(time * 0.8) * 0.02 * idle + wobble.a
+  );
+
+  // the top: torn strip, and the shape of the opening
+  placeStrip(clamp(pose.tear));
+  const open = clamp(pose.open);
+  if (Math.abs(open - openShape) > 0.001) {
+    openShape = open;
+    shapeBody(frontBody, open);
+    shapeBody(backBody, open);
+  }
+
+  // the shadow follows the bag and fades when the bag tips over
+  const hover = 0.12 + Math.sin(time * 1.1) * 0.05 * idle;
+  shadow.position.set(bag.position.x, bag.position.y - (BAG_H / 2) * scale - hover - 0.15, -0.4);
+  shadow.scale.set(BAG_W * scale * 1.5, BAG_W * scale * 0.9, 1);
+  shadow.material.opacity = clamp(pose.sh) * (1 - Math.abs(Math.sin(pose.rz)) * 0.8);
+
+  const flying = placeKernels(dt, time, pose, scale, idle);
+
+  // opacity: whichever of the smoothed and real poses is fainter, so the bag
+  // is gone on time when someone scrolls quickly past the Box 01 band
+  const opacity = clamp(Math.min(pose.o, live.o)) * smooth(clamp(intro * 2.5));
+  const shown = opacity > 0.003 && Math.abs(y) < 2.4;
+  const rounded = shown ? Math.round(opacity * 1000) / 1000 : 0;
+  if (rounded !== shownOpacity) {
+    shownOpacity = rounded;
+    canvas.style.opacity = String(rounded);
+  }
+  if (shown) renderer.render(scene, camera);
+
+  // keep going while anything is still moving, or idling on screen
+  const settled =
+    intro >= 1 &&
+    !flying &&
+    Math.abs(scroll.value - realY) < 0.5 &&
+    Math.abs(pointer.x.value - pointer.tx) < 0.001 &&
+    Math.abs(pointer.y.value - pointer.ty) < 0.001 &&
+    Math.abs(wobble.a) < 0.0005 &&
+    Math.abs(wobble.v) < 0.002;
+  if (!document.hidden && (!settled || (shown && idle))) requestRender();
+  else last = 0; // the next frame after a pause starts fresh
 }
 
 function requestRender() {
@@ -446,25 +964,33 @@ function requestRender() {
   requestAnimationFrame(frame);
 }
 
-window.addEventListener(
-  "scroll",
-  () => {
-    updateTarget();
-    requestRender();
-  },
-  { passive: true }
-);
+window.addEventListener("scroll", requestRender, { passive: true });
 window.addEventListener("resize", resize);
-document.addEventListener("visibilitychange", () => !document.hidden && requestRender());
-// fonts and images change section heights, so re-measure when they load
-window.addEventListener("load", () => {
-  measure();
-  updateTarget();
-  requestRender();
+document.addEventListener("visibilitychange", () => {
+  last = 0;
+  if (!document.hidden) requestRender();
 });
+// fonts and images change section heights, so measure again when they load
+window.addEventListener("load", measure);
 if (document.fonts) document.fonts.ready.then(measure);
 new ResizeObserver(() => measure()).observe(document.body);
 
+// Show the bag once its textures are loaded and its shaders are compiled,
+// so the load-in doesn't stutter. If something fails, show it anyway.
+async function start() {
+  if (ready) return;
+  try {
+    [frontArt, backArt, crinkles, finish].forEach((t) => renderer.initTexture(t));
+    if (renderer.extensions.has("KHR_parallel_shader_compile")) await renderer.compileAsync(scene, camera);
+    else renderer.compile(scene, camera);
+  } catch (err) {
+    // drawing the first frame compiles the shaders instead
+  }
+  ready = true;
+  last = 0;
+  requestRender();
+}
+manager.onLoad = start;
+setTimeout(start, 6000);
+
 resize();
-Object.assign(current, target);
-requestRender();
