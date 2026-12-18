@@ -63,8 +63,9 @@
 </section>
 
 <!-- LOCALS ============================================================== -->
-<section class="locals" data-scene="locals" aria-labelledby="locals-title">
+<section class="locals" data-scene="locals" data-glow aria-labelledby="locals-title">
   <div class="sticky">
+    <span class="locals__glow" aria-hidden="true"></span>
     <h2 id="locals-title" class="locals__title" data-reveal>
       <span class="split-line"><span>Made by locals<sup>*</sup></span></span>
     </h2>
@@ -73,7 +74,30 @@
       Every item comes from a small business in or near the featured city.
       We meet the makers, taste everything and tell their story in the box.
     </p>
+    <p class="locals__hint mono caps" aria-hidden="true"><span class="locals__hint-icon"></span>Move around to warm it up</p>
     <p class="footnote mono caps">* Real people. No warehouses, no algorithms.</p>
+  </div>
+</section>
+
+<!-- GIFTABLE (big word + photo gallery) ================================ -->
+<section class="gift" data-scene="gift" data-progress aria-labelledby="gift-title">
+  <div class="sticky gift__stage">
+    <div class="gift__frame" aria-hidden="true"><i></i></div>
+    <h2 id="gift-title" class="gift__title">
+      <span class="gift__small mono caps">So snackable,</span>
+      <span class="gift__word title-display">it’s giftable</span>
+    </h2>
+  </div>
+</section>
+
+<section class="reel" data-scene="reel" data-progress aria-labelledby="reel-title">
+  <div class="sticky reel__stage">
+    <div class="reel__label">
+      <p class="mono caps text-orange">So snackable,</p>
+      <h2 id="reel-title" class="title-serif">it’s giftable</h2>
+      <p class="reel__hint">Twelve cities you can send to anyone. Scroll through a few of them.</p>
+    </div>
+    <ul class="reel__track" data-reel></ul>
   </div>
 </section>
 
@@ -165,6 +189,65 @@
   </div>
 </section>
 
+<!-- GIFT NOTE (interactive) =========================================== -->
+<section class="note section" data-scene="out" aria-labelledby="note-title">
+  <div class="wrap note__wrap">
+    <div class="note__copy">
+      <p class="eyebrow eyebrow--accent reveal">Gift-ready, every month</p>
+      <h2 id="note-title" class="title-serif note__title" data-reveal>
+        <span class="split-line"><span>Handwritten</span></span>
+        <span class="split-line"><span style="--d:.08s">tag technology.</span></span>
+      </h2>
+      <p class="reveal">Type a message and we tuck it into the box on a hand-lettered tag. Flip it over to see the back. (It’s a tag. It flips. That’s the technology.)</p>
+      <form class="note__form reveal" data-note action="#" novalidate>
+        <label for="note-input" class="mono caps">Your gift message</label>
+        <div class="note__row">
+          <input id="note-input" name="note" type="text" maxlength="70" autocomplete="off" placeholder="Happy birthday! Tastes like summer.">
+          <button class="btn btn--orange" type="submit">Flip the tag</button>
+        </div>
+        <p class="note__count mono" aria-live="polite"><span data-note-count>0</span> / 70</p>
+      </form>
+    </div>
+    <div class="note__scene" aria-hidden="true">
+      <div class="gtag" data-tag>
+        <div class="gtag__face gtag__front">
+          <span class="gtag__hole"></span>
+          <span class="mono caps">Marlowby · Box No. 01</span>
+          <strong class="title-serif">A little something from Ocean City</strong>
+          <span class="gtag__from mono caps">Flip me →</span>
+        </div>
+        <div class="gtag__face gtag__back">
+          <span class="gtag__hole"></span>
+          <p class="gtag__msg" data-tag-msg>Happy birthday! Tastes like summer.</p>
+          <span class="gtag__from mono caps">— with love, via Marlowby</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOK CLOSER (magnifier) ============================================= -->
+<section class="lens section" aria-labelledby="lens-title">
+  <div class="wrap">
+    <div class="lens__head">
+      <p class="eyebrow eyebrow--accent reveal">Precision sourcing, zero drama</p>
+      <h2 id="lens-title" class="title-serif lens__title" data-reveal>
+        <span class="split-line"><span>Look closer.</span></span>
+      </h2>
+      <p class="reveal">Every maker in a box is within 50 miles of the featured city. Move over the boardwalk to see where Box No. 01 comes from.</p>
+    </div>
+    <figure class="lens__figure reveal" data-lens>
+      <img src="assets/img/photos/ocean-city.webp" width="1000" height="607" loading="lazy" alt="Shops along the Ocean City boardwalk, where several Box No. 01 makers sell their goods">
+      <span class="lens__glass" aria-hidden="true"></span>
+      <span class="lens__pin" style="--x:22%;--y:58%"><b>Fisher’s Popcorn</b> caramel corn</span>
+      <span class="lens__pin" style="--x:58%;--y:40%"><b>Boardwalk Pull Co.</b> saltwater taffy</span>
+      <span class="lens__pin" style="--x:80%;--y:70%"><b>Tideline Studio</b> sea-glass coaster</span>
+      <figcaption>Photo: David, CC BY 2.0, via Wikimedia Commons</figcaption>
+    </figure>
+    <p class="lens__hint mono caps" aria-hidden="true">Move your cursor or finger over the photo</p>
+  </div>
+</section>
+
 <!-- CITIES ============================================================== -->
 <section class="cities" data-scene="out" aria-labelledby="cities-title">
   <div class="marquee" aria-hidden="true">
@@ -193,12 +276,13 @@
 <!-- PLANS =============================================================== -->
 <section class="section plans-teaser" aria-labelledby="plans-title">
   <div class="wrap">
-    <div class="plans-teaser__head">
-      <p class="eyebrow eyebrow--accent reveal">Plans</p>
-      <h2 id="plans-title" class="title-serif plans-teaser__title" data-reveal>
-        <span class="split-line"><span>Choose how far</span></span>
-        <span class="split-line"><span style="--d:.08s">you want to go.</span></span>
+    <div class="choose">
+      <div class="choose__ring" aria-hidden="true"></div>
+      <h2 id="plans-title" class="choose__title">
+        <span class="mono caps">Choose your</span>
+        <span class="title-display">Marlowby</span>
       </h2>
+      <p class="choose__sub reveal">Three plans. Every one ships a whole city. Pick how far you want to go.</p>
     </div>
     <div class="picker" data-plan-picker>
       <div class="picker__tabs" role="tablist" aria-label="Subscription plans"></div>
@@ -245,18 +329,33 @@
   </div>
 </section>
 
-<!-- MISSION ============================================================= -->
-<section class="section mission" aria-labelledby="mission-title">
-  <div class="wrap mission__wrap">
-    <h2 id="mission-title" class="title-serif mission__title" data-reveal>
-      <span class="split-line"><span>Every box keeps</span></span>
-      <span class="split-line"><span style="--d:.08s">a main street open.</span></span>
-    </h2>
-    <dl class="stats">
+<!-- LOCAL (big word, dark) ========================================== -->
+<section class="local" data-progress aria-labelledby="local-title">
+  <div class="local__stage">
+    <p class="mono caps local__pre">100% small business</p>
+    <h2 id="local-title" class="local__word title-display"><span class="local__small mono caps">Main-street</span>local</h2>
+    <p class="local__copy">Every box keeps a main street open. No warehouses, no knock-offs, no “inspired by.” Just people who make things, paid fairly for making them.</p>
+  </div>
+  <div class="wrap">
+    <dl class="stats stats--dark">
       <div class="reveal"><dt class="mono caps">Of each box price goes straight to makers</dt><dd><span data-count="60">60</span>%</dd></div>
       <div class="reveal" style="--d:.1s"><dt class="mono caps">Small businesses in our first year</dt><dd><span data-count="60">60</span>+</dd></div>
       <div class="reveal" style="--d:.2s"><dt class="mono caps">Miles from the city, max, for any item</dt><dd><span data-count="50">50</span></dd></div>
     </dl>
-    <a class="btn btn--ghost reveal" href="about.html">Read our mission</a>
+    <a class="btn btn--orange reveal" href="about.html">Read our mission</a>
   </div>
 </section>
+
+<!-- PAGE CHROME: progress rail + preloader ============================== -->
+<nav class="rail" aria-label="Homepage sections">
+  <ol>
+    <li><a href="#hero-title" data-rail="hero">Intro</a></li>
+    <li><a href="#reel-title" data-rail="reel">Gifts</a></li>
+    <li><a href="#how" data-rail="how">How</a></li>
+    <li><a href="#inside-title" data-rail="inside">The box</a></li>
+    <li><a href="#cities-title" data-rail="cities">Cities</a></li>
+    <li><a href="#plans-title" data-rail="plans">Plans</a></li>
+  </ol>
+  <span class="rail__bar" aria-hidden="true"><span class="rail__fill"></span></span>
+</nav>
+<div class="preloader" aria-hidden="true"><span class="preloader__n mono">00</span><span class="preloader__word title-display">Marlowby</span></div>

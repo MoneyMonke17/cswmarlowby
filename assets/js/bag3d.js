@@ -32,6 +32,8 @@ const SCENES = {
   hero:      { x: -0.13, y: -0.15, s: 0.54, rx: 0.06,  ry: -0.38,       rz: 0.05,  burst: 0,   o: 1 },
   statement: { x: 0.0,  y: 0.0,   s: 0.74, rx: -0.12, ry: 2.75,        rz: -0.32, burst: 0,   o: 1 },
   locals:    { x: 0.0,  y: -0.36, s: 0.44, rx: 0.05,  ry: TAU - 0.15,  rz: 0.12,  burst: 0,   o: 1 },
+  gift:      { x: 0.0,  y: -0.04, s: 0.3,  rx: 0.0,   ry: TAU,         rz: 0.0,   burst: 0,   o: 1 },
+  reel:      { x: 0.0,  y: -0.04, s: 0.24, rx: 0.0,   ry: TAU,         rz: 0.0,   burst: 0,   o: 0 },
   how:       { x: 0.52, y: -0.02, s: 0.6,  rx: 0.04,  ry: TAU + 0.45,  rz: -0.1,  burst: 0,   o: 1 },
   burst:     { x: 0.0,  y: -0.74, s: 0.4,  rx: -0.3,  ry: TAU,         rz: 0.0,   burst: 1,   o: 1 },
   inside:    { x: -0.55, y: -0.1, s: 0.46, rx: 0.0,   ry: TAU + 0.55,  rz: 0.08,  burst: 1.35, o: 1 },
@@ -43,6 +45,7 @@ const MOBILE_SCENES = {
   hero:   { x: 0, y: 0.12,  s: 0.42 },
   statement: { s: 0.56 },
   locals: { y: 0.0,   s: 0.36 },
+  gift:   { s: 0.28 },
   how:    { y: 0.62,  s: 0.36 },
   inside: { y: 0.55,  s: 0.36 }
 };

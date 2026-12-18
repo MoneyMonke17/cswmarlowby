@@ -152,3 +152,189 @@ if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
   });
   counters.forEach((c) => io.observe(c));
 }
+
+/* 5 — Scroll progress ---------------------------------------------------
+   Sections marked data-progress get a CSS variable --p that runs from 0
+   (section top reaches the top of the screen) to 1 (section bottom reaches
+   the bottom). CSS uses it for the zooming words and glows. */
+const progressEls = [...document.querySelectorAll("[data-progress]")];
+const reel = document.querySelector("[data-reel]");
+const reelSection = document.querySelector(".reel");
+const rail = document.querySelector(".rail");
+const railLinks = rail ? [...rail.querySelectorAll("a")] : [];
+
+function sectionProgress(el) {
+  const r = el.getBoundingClientRect();
+  const total = Math.max(1, r.height - window.innerHeight);
+  return Math.min(1, Math.max(0, -r.top / total));
+}
+
+/* 6 — Photo reel (built from our credited photos) ------------------------ */
+const REEL = [
+  ["taffy", "For the friend with a sweet tooth", "Box 01 · Ocean City, MD"],
+  ["new-orleans", "For the one who’s always up for music", "Box 02 · New Orleans, LA"],
+  ["letterpress", "For the pen-pal who still sends cards", "Makers · Letterpress studio"],
+  ["nashville", "For the road-trip planner", "Box 05 · Nashville, TN"],
+  ["santa-fe", "For the grandparent who’s been everywhere", "Box 03 · Santa Fe, NM"],
+  ["seattle", "For the coffee snob", "Box 08 · Seattle, WA"]
+];
+if (reel) {
+  const credit = (p) => `Photo: ${p.author}, ${p.license}, via Wikimedia Commons`;
+  reel.innerHTML =
+    REEL.filter(([k]) => PHOTOS[k])
+      .map(([k, title, sub]) => {
+        const p = PHOTOS[k];
+        return `<li class="reel__item"><figure>
+          <img src="${p.src}" width="${p.w}" height="${p.h}" alt="${p.alt}" loading="lazy" decoding="async">
+          <figcaption><b>${title}</b><span>${sub}</span><small>${credit(p)}</small></figcaption>
+        </figure></li>`;
+      })
+      .join("") +
+    (PHOTOS.hero
+      ? `<li class="reel__item"><div class="mag" role="img" aria-label="A Marlowby magazine cover for Box No. 01: We put a whole boardwalk in a box">
+          <img src="${PHOTOS.hero.src}" width="${PHOTOS.hero.w}" height="${PHOTOS.hero.h}" alt="" loading="lazy">
+          <div class="mag__top"><span>The Marlowby Monthly</span><span>June 2027</span></div>
+          <p class="mag__name">LOCAL</p>
+          <span class="mag__issue">Nº1</span>
+          <div><div class="mag__head"><b>We Put a Whole Boardwalk in a Box</b><span>Caramel corn, taffy &amp; the people who make them</span></div>
+          <div class="mag__bar"><span>${credit(PHOTOS.hero)}</span><span class="mag__code"></span></div></div>
+        </div></li>`
+      : "");
+}
+const reelHorizontal = () => !reduceMotion && window.matchMedia("(min-width: 768px)").matches;
+
+function onScroll() {
+  progressEls.forEach((el) => el.style.setProperty("--p", sectionProgress(el).toFixed(3)));
+
+  if (reel) {
+    if (reelHorizontal()) {
+      const p = sectionProgress(reelSection);
+      const distance = Math.max(0, reel.scrollWidth - window.innerWidth + 40);
+      reel.style.transform = `translate3d(${(-p * distance).toFixed(1)}px,0,0)`;
+      // the card nearest the middle of the screen comes forward
+      const mid = window.innerWidth * 0.55;
+      for (const item of reel.children) {
+        const r = item.getBoundingClientRect();
+        const f = 1 - Math.min(1, Math.abs(r.left + r.width / 2 - mid) / (window.innerWidth * 0.5));
+        item.style.setProperty("--f", f.toFixed(3));
+      }
+    } else {
+      reel.style.transform = "";
+    }
+  }
+
+  if (rail) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    rail.style.setProperty("--page", (window.scrollY / Math.max(1, max)).toFixed(3));
+    let active = railLinks[0];
+    for (const a of railLinks) {
+      const target = document.querySelector(a.getAttribute("href"));
+      const sec = target && target.closest("section");
+      if (sec && sec.getBoundingClientRect().top < window.innerHeight * 0.5) active = a;
+    }
+    railLinks.forEach((a) => a.classList.toggle("is-active", a === active));
+    const local = document.querySelector(".local");
+    if (local) {
+      const r = local.getBoundingClientRect();
+      rail.classList.toggle("is-dark", r.top < window.innerHeight / 2 && r.bottom > window.innerHeight / 2);
+    }
+  }
+}
+let scrollQueued = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      onScroll();
+    });
+  },
+  { passive: true }
+);
+window.addEventListener("resize", onScroll);
+window.addEventListener("load", onScroll);
+onScroll();
+
+/* 7 — Warm glow that follows the pointer in "Made by locals" ------------- */
+const glowSection = document.querySelector("[data-glow]");
+if (glowSection && !reduceMotion) {
+  const glow = glowSection.querySelector(".locals__glow");
+  glowSection.addEventListener("pointermove", (e) => {
+    const r = glow.getBoundingClientRect();
+    glow.style.setProperty("--gx", `${e.clientX - r.left}px`);
+    glow.style.setProperty("--gy", `${e.clientY - r.top}px`);
+    glow.style.setProperty("--gl", "1");
+  });
+  glowSection.addEventListener("pointerleave", () => glow.style.setProperty("--gl", "0"));
+}
+
+/* 8 — Gift tag: type a message, flip the tag ----------------------------- */
+const noteForm = document.querySelector("[data-note]");
+if (noteForm) {
+  const input = noteForm.querySelector("input");
+  const count = noteForm.querySelector("[data-note-count]");
+  const tag = document.querySelector("[data-tag]");
+  const msg = document.querySelector("[data-tag-msg]");
+  const fallback = msg.textContent;
+  input.addEventListener("input", () => {
+    count.textContent = input.value.length;
+    msg.textContent = input.value.trim() || fallback;
+  });
+  noteForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    msg.textContent = input.value.trim() || fallback;
+    tag.classList.toggle("is-flipped");
+  });
+  tag.addEventListener("click", () => tag.classList.toggle("is-flipped"));
+}
+
+/* 9 — Magnifying glass over the boardwalk photo -------------------------- */
+const lens = document.querySelector("[data-lens]");
+if (lens) {
+  const img = lens.querySelector("img");
+  const glass = lens.querySelector(".lens__glass");
+  const ZOOM = 2.4;
+  glass.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+  const move = (e) => {
+    const r = img.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) return lens.classList.remove("is-on");
+    lens.classList.add("is-on");
+    // the photo is shown with object-fit: cover, so work out the drawn size
+    const scale = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight) * ZOOM;
+    const dw = img.naturalWidth * scale;
+    const dh = img.naturalHeight * scale;
+    const ox = (r.width * ZOOM - dw) / 2;
+    const oy = (r.height * ZOOM - dh) / 2;
+    const size = glass.offsetWidth;
+    glass.style.setProperty("--lx", `${x}px`);
+    glass.style.setProperty("--ly", `${y}px`);
+    glass.style.backgroundSize = `${dw}px ${dh}px`;
+    glass.style.backgroundPosition = `${size / 2 - x * ZOOM + ox}px ${size / 2 - y * ZOOM + oy}px`;
+  };
+  lens.addEventListener("pointermove", move);
+  lens.addEventListener("pointerdown", move);
+  lens.addEventListener("pointerleave", () => lens.classList.remove("is-on"));
+}
+
+/* 10 — Preloader: count up, shown once per visit ------------------------- */
+const pre = document.querySelector(".preloader");
+if (pre) {
+  if (sessionStorage.getItem("marlowby-seen")) {
+    pre.remove();
+  } else {
+    sessionStorage.setItem("marlowby-seen", "1");
+    const n = pre.querySelector(".preloader__n");
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / 1100);
+      n.textContent = String(Math.round(p * 100)).padStart(2, "0");
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    pre.addEventListener("animationend", (e) => e.animationName === "preloader-out" && pre.remove());
+  }
+}

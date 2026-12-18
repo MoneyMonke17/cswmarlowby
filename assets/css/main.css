@@ -747,7 +747,7 @@ a { color: inherit; }
   color: var(--fg-dim);
   padding: 0;
 }
-.field input,
+.field input, .note__row input,
 .field select,
 .field textarea {
   width: 100%;
@@ -760,7 +760,7 @@ a { color: inherit; }
   transition: border-color 0.3s, background 0.3s;
 }
 .field select option { background: var(--surface); }
-.field input:focus,
+.field input:focus, .note__row input:focus,
 .field select:focus,
 .field textarea:focus { outline: none; border-color: var(--orange); background: #fff; box-shadow: 0 0 0 3px rgba(242, 112, 42, 0.18); }
 .field input[aria-invalid="true"],
