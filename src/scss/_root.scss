@@ -1,0 +1,46 @@
+@use "tokens" as *;
+
+// CSS custom properties shared by every page
+:root {
+  // color
+  --paper: #fcfbf7;      // page background
+  --white: #ffffff;      // raised surfaces: forms, slips, dialogs
+  --ink: #1f242c;        // text
+  --ink-2: #4a5160;      // secondary text
+  --line: #e4e0d6;       // hairlines
+  --line-2: #c9c2b2;     // field borders
+  --kraft: #d9bc92;      // kraft paper band
+  --kraft-2: #c7a676;    // kraft, one shade down
+  --on-kraft-2: #3d4350; // secondary text on kraft
+  --marigold: #f2b035;   // the sticker: primary actions
+  --marigold-2: #e3a020;
+  --postal: #285f86;     // links and focus
+  --postal-2: #1b4867;
+  --red: #a8322a;        // errors
+  --green: #2c6a4c;      // confirmations
+
+  // type
+  --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-voice: "Literata", Georgia, "Times New Roman", serif;
+  --fs-sm: 0.9375rem;                                   // 15
+  --fs-base: 1.0625rem;                                 // 17 → 18
+  --fs-md: clamp(1.1875rem, 1.1rem + 0.35vw, 1.3125rem); // 19 → 21
+  --fs-lg: 1.5rem;                                      // 24
+  --fs-xl: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem);     // 28 → 36
+  --fs-2xl: clamp(2.125rem, 1.5rem + 2.2vw, 3rem);      // 34 → 48
+  --fs-3xl: clamp(2.5rem, 1.6rem + 3.4vw, 3.75rem);     // 40 → 60
+  --fs-4xl: clamp(2.625rem, 1.4rem + 4.6vw, 4.5rem);    // 42 → 72
+
+  // layout
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 72px;
+  --section: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --shadow-paper: 0 1px 2px rgb(31 36 44 / 0.08), 0 12px 28px -16px rgb(31 36 44 / 0.35);
+
+  @include up($bp-md) {
+    --fs-base: 1.125rem;
+  }
+}

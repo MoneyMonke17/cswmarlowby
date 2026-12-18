@@ -1,133 +1,182 @@
 <!-- title: Subscribe -->
-<!-- description: Join Marlowby. Choose your plan, tell us where to ship and get a curated box from a different U.S. city every month. -->
+<!-- description: Start a Marlowby subscription or send one as a gift. Choose a plan, tell us where to ship and get a box from a different U.S. city every month. -->
 <!-- nav: subscribe -->
 <!-- css: pages -->
 <!-- js: subscribe -->
 
-<section class="page-hero wrap" aria-labelledby="page-title" style="padding-bottom:2rem">
-  <p class="eyebrow eyebrow--accent reveal">Join the launch list</p>
-  <h1 id="page-title" data-reveal>
-    <span class="split-line"><span>Your city</span></span>
-    <span class="split-line"><span style="--d:.08s">is <em>waiting.</em></span></span>
-  </h1>
-</section>
+<div class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><span aria-current="page">Subscribe</span></li>
+    </ol>
+  </nav>
+  <h1>Start your subscription</h1>
+  <p class="lede">Three short steps. Your first box ships from Ocean City, Maryland, on June 10, 2027.</p>
+</div>
 
-<section class="wrap section--tight" aria-label="Sign-up form">
+<section class="section--tight wrap" aria-label="Sign-up form">
   <div class="signup">
     <div>
-      <ol class="steps-nav" aria-label="Sign-up steps">
-        <li data-step-label="1" aria-current="step">1 · Plan</li>
-        <li data-step-label="2">2 · Details</li>
-        <li data-step-label="3">3 · Review</li>
+      <ol class="progress" aria-label="Sign-up steps" data-progress>
+        <li aria-current="step">Plan</li>
+        <li>Shipping</li>
+        <li>Review</li>
       </ol>
 
-      <form class="signup-form" novalidate data-signup>
-        <fieldset class="form-step" data-step="1">
-          <legend>Choose your plan</legend>
-          <div class="choice-grid" role="radiogroup" aria-label="Plan" data-plan-choices></div>
-          <div class="field">
-            <span class="visually-hidden" id="billing-label">Billing</span>
-            <div class="toggle" role="group" aria-labelledby="billing-label">
-              <button type="button" aria-pressed="true" data-billing="monthly">Pay monthly</button>
-              <button type="button" aria-pressed="false" data-billing="yearly">Pay yearly · save 15%</button>
+      <form class="form-card" novalidate data-signup>
+        <fieldset class="step-panel" data-step tabindex="-1">
+          <legend>Choose a plan</legend>
+          <fieldset class="choices">
+            <legend class="visually-hidden">Plan</legend>
+            <!-- render: plan-choices -->
+          </fieldset>
+          <fieldset class="segmented" data-billing>
+            <legend class="visually-hidden">Billing</legend>
+            <input type="radio" name="billing" id="bill-monthly" value="monthly" checked>
+            <label for="bill-monthly">Pay monthly</label>
+            <input type="radio" name="billing" id="bill-yearly" value="yearly">
+            <label for="bill-yearly">Pay yearly <span class="save">save 15%</span></label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="gift" data-gift> <span>This is a gift for someone else</span></label>
+          <div class="gift-fields" data-gift-fields hidden>
+            <div class="form-row">
+              <div class="field">
+                <label for="gift-name">Their name</label>
+                <input class="input" id="gift-name" name="giftName" type="text" autocomplete="off" aria-describedby="gift-name-error">
+                <p class="field__error" id="gift-name-error"></p>
+              </div>
+              <div class="field">
+                <label for="gift-months">How long</label>
+                <select class="select" id="gift-months" name="giftMonths">
+                  <option value="3">3 months</option>
+                  <option value="6">6 months</option>
+                  <option value="12">12 months</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="gift-note">Your note <span class="muted">(optional)</span></label>
+              <textarea class="textarea" id="gift-note" name="giftNote" rows="3" maxlength="240" aria-describedby="gift-note-hint"></textarea>
+              <p class="field__hint" id="gift-note-hint">We print it on a card in the first box. <span data-note-left>240</span> characters left.</p>
+            </div>
+            <div class="note-preview" aria-hidden="true">
+              <p data-note-preview>Your note will look like this.</p>
+              <span>Printed on the card in the first box</span>
             </div>
           </div>
-          <label class="check"><input type="checkbox" name="gift" data-gift> <span>This is a gift. I’ll add a note and the recipient’s address.</span></label>
-          <div class="field" data-gift-note hidden>
-            <label for="gift-note">Gift note (optional)</label>
-            <textarea id="gift-note" name="giftNote" rows="3" maxlength="200" placeholder="Happy birthday! Enjoy a new city every month."></textarea>
+          <div class="step-actions">
+            <button class="btn btn--primary" type="button" data-next>Continue to shipping</button>
           </div>
-          <div class="form-actions"><span></span><button class="btn btn--orange" type="button" data-next>Continue</button></div>
         </fieldset>
 
-        <fieldset class="form-step" data-step="2" hidden>
-          <legend>Where should we ship?</legend>
+        <fieldset class="step-panel" data-step tabindex="-1" hidden>
+          <legend>Where should we send it?</legend>
+          <fieldset class="subgroup">
+          <legend>About you</legend>
           <div class="form-row">
             <div class="field">
               <label for="first">First name</label>
-              <input id="first" type="text" name="first" autocomplete="given-name" required aria-describedby="first-err">
-              <span class="error" id="first-err"></span>
+              <input class="input" id="first" name="first" type="text" autocomplete="given-name" aria-describedby="first-error">
+              <p class="field__error" id="first-error"></p>
             </div>
             <div class="field">
               <label for="last">Last name</label>
-              <input id="last" type="text" name="last" autocomplete="family-name" required aria-describedby="last-err">
-              <span class="error" id="last-err"></span>
+              <input class="input" id="last" name="last" type="text" autocomplete="family-name" aria-describedby="last-error">
+              <p class="field__error" id="last-error"></p>
             </div>
           </div>
           <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-err">
-            <span class="hint" id="email-hint">We’ll send your city reveal and tracking here.</span>
-            <span class="error" id="email-err"></span>
+            <label for="email">Your email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-hint email-error">
+            <p class="field__hint" id="email-hint">We’ll send tracking here, and a note when each new city is announced.</p>
+            <p class="field__error" id="email-error"></p>
           </div>
+          </fieldset>
+          <fieldset class="subgroup">
+          <legend data-ship-legend>Shipping address</legend>
           <div class="field">
             <label for="street">Street address</label>
-            <input id="street" type="text" name="street" autocomplete="address-line1" required aria-describedby="street-err">
-            <span class="error" id="street-err"></span>
+            <input class="input" id="street" name="street" type="text" autocomplete="address-line1" aria-describedby="street-error">
+            <p class="field__error" id="street-error"></p>
           </div>
           <div class="form-row form-row--3">
             <div class="field">
               <label for="city">City</label>
-              <input id="city" type="text" name="city" autocomplete="address-level2" required aria-describedby="city-err">
-              <span class="error" id="city-err"></span>
+              <input class="input" id="city" name="city" type="text" autocomplete="address-level2" aria-describedby="city-error">
+              <p class="field__error" id="city-error"></p>
             </div>
             <div class="field">
               <label for="state">State</label>
-              <select id="state" name="state" autocomplete="address-level1" required aria-describedby="state-err" data-states>
-                <option value="">Select</option>
+              <select class="select" id="state" name="state" autocomplete="address-level1" aria-describedby="state-error">
+                <option value="">Choose</option>
+                <!-- render: state-options -->
               </select>
-              <span class="error" id="state-err"></span>
+              <p class="field__error" id="state-error"></p>
             </div>
             <div class="field">
               <label for="zip">ZIP code</label>
-              <input id="zip" type="text" name="zip" inputmode="numeric" autocomplete="postal-code" required pattern="\d{5}" maxlength="5" aria-describedby="zip-err">
-              <span class="error" id="zip-err"></span>
+              <input class="input" id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="zip-error">
+              <p class="field__error" id="zip-error"></p>
             </div>
           </div>
           <div class="field">
-            <label for="diet">Allergies or dietary needs (optional)</label>
-            <select id="diet" name="diet">
-              <option value="none">No restrictions</option>
-              <option value="nut-free">Nut-free box</option>
-              <option value="gluten-free">Gluten-free box</option>
+            <label for="diet">Food allergies</label>
+            <select class="select" id="diet" name="diet" aria-describedby="diet-hint">
+              <option value="none">No allergies</option>
+              <option value="nuts">No peanuts or tree nuts</option>
+              <option value="gluten">No gluten</option>
+              <option value="dairy">No dairy</option>
               <option value="vegetarian">Vegetarian</option>
             </select>
+            <p class="field__hint" id="diet-hint">We swap any item that isn’t safe, at no cost.</p>
           </div>
-          <div class="form-actions">
-            <button class="btn btn--ghost" type="button" data-back>Back</button>
-            <button class="btn btn--orange" type="button" data-next>Review order</button>
+          </fieldset>
+          <div class="step-actions">
+            <button class="btn btn--secondary" type="button" data-back>Back</button>
+            <button class="btn btn--primary" type="button" data-next>Review order</button>
           </div>
         </fieldset>
 
-        <fieldset class="form-step" data-step="3" hidden>
-          <legend>Review &amp; join</legend>
-          <ul class="spec" data-review></ul>
-          <label class="check"><input type="checkbox" name="news" checked> <span>Email me when each new city is revealed.</span></label>
-          <label class="check"><input type="checkbox" name="terms" required aria-describedby="terms-err" data-terms> <span>I understand I can skip or cancel any month before the 1st.</span></label>
-          <span class="error" id="terms-err" style="color:#ffab9f"></span>
-          <p class="note"><strong>Demo site:</strong> Marlowby is a student project. This form does not collect payment or send your information anywhere.</p>
-          <div class="form-actions">
-            <button class="btn btn--ghost" type="button" data-back>Back</button>
-            <button class="btn btn--orange btn--lg" type="submit">Join Marlowby</button>
+        <fieldset class="step-panel" data-step tabindex="-1" hidden>
+          <legend>Review your order</legend>
+          <dl class="review-list" data-review></dl>
+          <label class="check"><input type="checkbox" name="news" checked> <span>Email me when each new city is announced.</span></label>
+          <p class="form-note">This website is a student project, so we don’t ask for payment details and nothing you type is sent anywhere.</p>
+          <div class="step-actions">
+            <button class="btn btn--secondary" type="button" data-back>Back</button>
+            <button class="btn btn--primary" type="submit">Place order</button>
           </div>
         </fieldset>
       </form>
 
-      <div class="success" tabindex="-1" hidden data-success>
-        <p class="eyebrow eyebrow--accent">You’re in</p>
-        <h2>Welcome<br>aboard.</h2>
-        <p data-success-text>Your first box, Ocean City, Maryland, ships in June.</p>
-        <a class="btn btn--ghost" href="boxes.html">Explore the 2027 cities</a>
+      <div class="confirm" tabindex="-1" data-confirm hidden>
+        <h2>Order placed</h2>
+        <p class="lede" data-confirm-text></p>
+        <p class="form-note">This was a demo, so no order was actually made and nothing was charged.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="boxes.html#ocean-city">See what’s in Box 01</a>
+          <a class="btn btn--secondary" href="makers.html">Meet the makers</a>
+        </div>
       </div>
     </div>
 
-    <aside class="summary glass" aria-labelledby="summary-title">
-      <h2 id="summary-title">Your first box</h2>
-      <img src="assets/img/bag-front.webp" width="810" height="1119" alt="Caramel popcorn bag, the star of Box No. 01">
-      <p class="title-caps" style="margin:0;font-size:1.2rem">Box No. 01 · Ocean City, MD</p>
-      <ul class="spec" data-summary></ul>
-      <div class="total"><span class="mono caps" style="font-size:.75rem">Due today</span><b data-total>$49</b></div>
-      <small data-total-note>Billed monthly. Free U.S. shipping. Cancel any time.</small>
+    <aside class="summary" aria-labelledby="summary-title">
+      <div class="slip">
+        <h2 id="summary-title">Order summary</h2>
+        <dl data-summary>
+          <div><dt>Plan</dt><dd>Weekender</dd></div>
+          <div><dt>Billing</dt><dd>Monthly</dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+        </dl>
+        <p class="summary__total"><span>Due today</span> <strong data-total>$49</strong></p>
+        <p class="summary__note" data-total-note>Then $49 on the 1st of each month until you cancel.</p>
+      </div>
+      <div class="summary__first">
+        <img src="assets/img/bag-still.webp" width="600" height="656" alt="">
+        <p><strong>First box: Ocean City, Maryland.</strong> It ships June 10, 2027, with caramel kettle corn from Wexley’s.</p>
+      </div>
     </aside>
   </div>
 </section>

@@ -1,0 +1,243 @@
+// Marlowby home page
+@use "tokens" as *;
+
+// The 3D bag is drawn on one fixed canvas. It sits above the hero, "how it
+// works" and Box 01 sections; the scroll position decides where it goes.
+#bag-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+// Hero ---------------------------------------------------------------------
+.hero {
+  display: grid;
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(36rem, calc(100svh - var(--header-h)), 58rem);
+  }
+}
+.hero__copy {
+  align-self: center;
+  padding: 2.25rem var(--gutter) 3rem;
+  h1 {
+    font-size: clamp(2.625rem, 1.5rem + 3.4vw, 4.25rem);
+    font-stretch: 114%;
+    max-width: 11ch;
+  }
+  .lede { margin-top: 1.5rem; max-width: 31rem; }
+  .btn-row { margin-top: 2rem; }
+  @include up($bp-md) {
+    // line the text up with the page container on wide screens
+    padding: 3rem clamp(2rem, 5vw, 5rem) 4rem max(var(--gutter), (100vw - #{$max}) / 2);
+  }
+}
+.hero__note { margin-top: 1rem; font-size: var(--fs-sm); color: var(--ink-2); }
+
+.hero__photo {
+  position: relative;
+  order: -1;
+  img:first-child {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 10% 50%;
+  }
+  figcaption {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    max-width: calc(100% - 1.5rem);
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    background: rgb(31 36 44 / 0.78);
+    color: var(--white);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .credit { opacity: 0.75; margin-left: 0.25rem; }
+  @include down($bp-md) {
+    figcaption {
+      position: static;
+      max-width: none;
+      padding: 0.6rem var(--gutter) 0;
+      background: none;
+      color: var(--ink-2);
+    }
+    .credit { opacity: 1; }
+  }
+  @include up($bp-md) {
+    order: 0;
+    img:first-child { aspect-ratio: auto; position: absolute; inset: 0; height: 100%; }
+    figcaption { left: 1.25rem; bottom: 1.25rem; }
+  }
+}
+// A still picture of the bag, shown only when the 3D view can't run
+.hero__bag-still {
+  position: absolute;
+  left: 4%;
+  bottom: -6%;
+  width: 40%;
+  max-width: 300px;
+  filter: drop-shadow(0 18px 24px rgb(31 36 44 / 0.35));
+  @include up($bp-md) { left: -12%; bottom: 10%; width: 42%; max-width: 340px; }
+  .has-webgl & { display: none; }
+}
+
+// How it works -------------------------------------------------------------
+.how {
+  padding-top: var(--section);
+  h2 { font-size: var(--fs-2xl); }
+}
+.steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 1.25rem;
+  align-content: center;
+  max-width: 34rem;
+  padding-block: 2.5rem;
+  h3 { font-size: var(--fs-xl); align-self: center; }
+  p { grid-column: 2; margin-top: 0.75rem; color: var(--ink-2); font-size: var(--fs-md); line-height: 1.5; }
+  @include up($bp-md) {
+    min-height: 72vh;
+    padding-block: 4rem;
+  }
+}
+.step__no {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+// Box 01 -------------------------------------------------------------------
+.box {
+  --band: #1d4b6b;
+  padding-block: var(--section);
+  background: var(--band);
+  color: var(--paper);
+  .lede { color: #d6e2ea; }
+  a { color: #ffd27a; }
+  a:hover { color: var(--white); }
+  :focus-visible { outline-color: var(--marigold); }
+  h2 { font-size: var(--fs-2xl); color: var(--white); }
+}
+.box__grid {
+  display: grid;
+  gap: 2rem;
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+}
+.box__stage {
+  min-height: 78vw;
+  @include up($bp-md) { min-height: 80vh; }
+}
+.box__content {
+  .lede { margin-top: 1rem; }
+  .slip { margin-top: 2rem; color: var(--ink); }
+}
+.box__more { margin-top: 1.5rem; color: #d6e2ea; }
+
+// Route --------------------------------------------------------------------
+.route__grid {
+  display: grid;
+  gap: 2.5rem;
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+.route__list {
+  padding: 0;
+  list-style: none;
+  counter-reset: city;
+  border-top: 1px solid var(--line);
+  @include up($bp-sm) { columns: 2; column-gap: 2rem; border-top: 0; }
+  @include up($bp-lg) { columns: 1; border-top: 1px solid var(--line); }
+  li { counter-increment: city; break-inside: avoid; border-bottom: 1px solid var(--line); }
+  a {
+    display: grid;
+    grid-template-columns: 1.6rem auto 1fr auto;
+    grid-template-areas: "no city theme when";
+    column-gap: 0.7rem;
+    align-items: center;
+    padding: 0.5rem 0.25rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 6px;
+    &::before {
+      content: counter(city);
+      grid-area: no;
+      align-self: center;
+      display: grid;
+      place-items: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    &:hover, &.is-active { background: #f3eee3; }
+    &:hover::before, &.is-active::before { background: var(--marigold); color: var(--ink); }
+  }
+}
+.route__city { grid-area: city; font-weight: 600; }
+.route__theme {
+  grid-area: theme;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  @include down($bp-sm) { visibility: hidden; }
+}
+.route__when { grid-area: when; font-size: 0.875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+// Makers -------------------------------------------------------------------
+.makers-home .maker { gap: 1.5rem; }
+
+// Plans --------------------------------------------------------------------
+.plans-home__more { margin-top: 2rem; color: var(--ink-2); }
+
+// Reviews ------------------------------------------------------------------
+.reviews .review {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+
+// Money --------------------------------------------------------------------
+.money__more { margin-top: 2rem; }
+.money a { color: var(--ink); }
+
+// Questions ----------------------------------------------------------------
+.faq-home__grid {
+  display: grid;
+  gap: 2rem;
+  @include up($bp-md) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; }
+  h2 { font-size: var(--fs-2xl); }
+  .muted { margin-top: 0.75rem; }
+}
+
+// Closing ------------------------------------------------------------------
+.closing-home {
+  border-top: 1px solid var(--line);
+}

@@ -7,9 +7,11 @@
 
    Build notes
    - The pouch is two curved planes (front + back) that meet at their edges.
-     The front uses the product photo; the back is our own Marlowby label.
-   - A soft "studio" environment map gives the foil real reflections, and a
-     generated normal map adds crinkles and the ridged heat seals.
+     Both faces use our own label artwork for the fictional Wexley's Kettle
+     Corn, printed onto a generated kraft-paper texture.
+   - A generated normal map adds paper tooth, creases, the zipper and the
+     crimped heat seals. A second map makes only the Marlowby sticker glossy;
+     the kraft itself stays matte.
    - Each popcorn kernel is an icosphere pushed outward in a few random
      directions, which gives the lumpy "cauliflower" shape of popped corn.
    - Rendering pauses when the bag is off screen or the tab is hidden.
@@ -28,34 +30,36 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
    rx, ry, rz → radians;  burst → 0 closed … 1 fully popped;  o → opacity
    ------------------------------------------------------------------------- */
 const TAU = Math.PI * 2;
+const PI = Math.PI;
+// kx: how far kernels fly to the right (1 = same as to the left)
 const SCENES = {
-  hero:      { x: -0.13, y: -0.15, s: 0.54, rx: 0.06,  ry: -0.38,       rz: 0.05,  burst: 0,   o: 1 },
-  statement: { x: 0.0,  y: 0.0,   s: 0.74, rx: -0.12, ry: 2.75,        rz: -0.32, burst: 0,   o: 1 },
-  locals:    { x: 0.0,  y: -0.36, s: 0.44, rx: 0.05,  ry: TAU - 0.15,  rz: 0.12,  burst: 0,   o: 1 },
-  gift:      { x: 0.0,  y: -0.04, s: 0.3,  rx: 0.0,   ry: TAU,         rz: 0.0,   burst: 0,   o: 1 },
-  reel:      { x: 0.0,  y: -0.04, s: 0.24, rx: 0.0,   ry: TAU,         rz: 0.0,   burst: 0,   o: 0 },
-  how1:      { x: 0.2,  y: -0.12, s: 0.5,  rx: 0.04,  ry: TAU + 0.35,  rz: -0.06, burst: 0,   o: 1 },
-  how2:      { x: 0.3,  y: -0.08, s: 0.46, rx: 0.08,  ry: TAU + 0.95,  rz: 0.08,  burst: 0,   o: 1 },
-  how3:      { x: 0.2,  y: -0.12, s: 0.52, rx: 0.0,   ry: TAU + 0.05,  rz: 0.0,   burst: 0,   o: 1 },
-  how4:      { x: 0.3,  y: -0.08, s: 0.46, rx: 0.06,  ry: TAU + 0.6,   rz: -0.05, burst: 0,   o: 1 },
-  burst:     { x: 0.0,  y: -0.74, s: 0.4,  rx: -0.3,  ry: TAU,         rz: 0.0,   burst: 1,   o: 1 },
-  inside:    { x: -0.55, y: -0.1, s: 0.46, rx: 0.0,   ry: TAU + 0.55,  rz: 0.08,  burst: 1.35, o: 1 },
-  reviews:   { x: 0.0,  y: -0.06, s: 0.4,  rx: 0.35,  ry: TAU + 0.5,   rz: -0.5,  burst: 0,   o: 1 },
-  out:       { x: -0.55, y: 1.6,  s: 0.4,  rx: 0.3,   ry: TAU + 1.2,   rz: 0.3,   burst: 1.8, o: 0 }
+  hero:  { x: 0.6,  y: -0.08, s: 0.6,  rx: 0.05,  ry: -0.5,       rz: 0.05,  burst: 0,   o: 1, kx: 1,   sh: 0.9 },
+  how1:  { x: 0.5,  y: -0.02, s: 0.6,  rx: 0.02,  ry: 0.35,       rz: -0.04, burst: 0,   o: 1, kx: 1,   sh: 1 },
+  how2:  { x: 0.5,  y: 0.0,   s: 0.58, rx: 0.1,   ry: 1.25,       rz: 0.12,  burst: 0,   o: 1, kx: 1,   sh: 1 },
+  how3:  { x: 0.5,  y: -0.02, s: 0.62, rx: 0.0,   ry: PI - 0.22,  rz: 0.03,  burst: 0,   o: 1, kx: 1,   sh: 1 },
+  burst: { x: -0.5, y: -0.2,  s: 0.5,  rx: -0.22, ry: TAU,        rz: 0.0,   burst: 1,   o: 1, kx: 0.35, sh: 0 },
+  box:   { x: -0.5, y: -0.2,  s: 0.5,  rx: -0.22, ry: TAU,        rz: 0.0,   burst: 1,   o: 1, kx: 0.35, sh: 0 },
+  out:   { x: -0.5, y: 0.35,  s: 0.46, rx: 0.1,   ry: TAU + 0.6,  rz: 0.2,   burst: 1.6, o: 0, kx: 0.35, sh: 0 },
+  // used once to render assets/img/bag-still.webp, the picture shown when
+  // WebGL is unavailable
+  still: { x: 0,    y: 0.08,  s: 0.72, rx: 0.04,  ry: -0.42,      rz: 0.04,  burst: 0,   o: 1, kx: 1,   sh: 0.8 }
 };
-const MOBILE = { xScale: 0.15, sScale: 0.82 };
-// on phones some scenes move the bag so it doesn't cover the text
+// On phones the text and the bag can't sit side by side. Instead the bag is
+// "pinned" to an element and scrolls with it like part of the page: it
+// stands on the hero photo, hides while you read the steps, then waits in
+// the Box 01 section and pops open there.
+//   pin → CSS selector;  py → offset from the element's middle, as a
+//   fraction of its height (+ is up);  ps → bag height ÷ element height
+const HERO_PIN = { pin: ".hero__photo img", x: 0.42, py: 0.02, ps: 0.78 };
+const STAGE_PIN = { pin: ".box__stage", x: 0, py: -0.08, ps: 0.62, kx: 0.9 };
 const MOBILE_SCENES = {
-  hero:   { x: 0, y: 0.12,  s: 0.42 },
-  statement: { s: 0.56 },
-  locals: { y: 0.0,   s: 0.36 },
-  gift:   { s: 0.28 },
-  how1:   { y: 0.42,  s: 0.3 },
-  how2:   { y: 0.42,  s: 0.3 },
-  how3:   { y: 0.42,  s: 0.3 },
-  how4:   { y: 0.42,  s: 0.3 },
-  inside: { y: 0.55,  s: 0.36 },
-  reviews: { s: 0.3, o: 0 }
+  hero:  { ...HERO_PIN },
+  how1:  { ...HERO_PIN, o: 0 },
+  how2:  { o: 0 },
+  how3:  { ...STAGE_PIN, o: 0 },
+  burst: { ...STAGE_PIN },
+  box:   { ...STAGE_PIN },
+  out:   { ...STAGE_PIN, o: 0 }
 };
 
 /* -------------------------------------------------------------------------
@@ -71,32 +75,39 @@ try {
 document.documentElement.classList.add("has-webgl");
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.95;
+renderer.toneMapping = THREE.NeutralToneMapping; // keeps the print colors true
+renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
-// studio lighting for reflections on the foil
+// a soft studio room for ambient light and reflections. It is assigned to
+// each material (not scene.environment) so envMapIntensity is respected.
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const studio = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
 camera.position.set(0, 0, 12);
 
-scene.add(new THREE.HemisphereLight(0xfff1e0, 0x8a6a4a, 0.55));
-const key = new THREE.DirectionalLight(0xfff1de, 1.9);
-key.position.set(-4, 5, 7);
+// soft window light from the upper left, a cool bounce from the right
+scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a7a68, 0.6));
+const key = new THREE.DirectionalLight(0xfff4e6, 2.2);
+key.position.set(-5, 6, 7);
 scene.add(key);
-const rim = new THREE.PointLight(0xff9a50, 35, 30, 1.6);
-rim.position.set(5, -2, -3);
-scene.add(rim);
-const fill = new THREE.PointLight(0xffd2a0, 12, 30, 1.6);
-fill.position.set(4, 3, 5);
+const fill = new THREE.DirectionalLight(0xe6eefa, 0.5);
+fill.position.set(6, 1, 4);
 scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.2);
+rim.position.set(3, 4, -6);
+scene.add(rim);
 
 /* -------------------------------------------------------------------------
    The bag
    ------------------------------------------------------------------------- */
+// The label art is 1024 × 1415 px with a thin transparent border (left,
+// right, top, bottom in px). The mesh covers only the printed area, so the
+// front and back panels meet exactly at their edges and no gap shows when
+// the bag is seen from the side.
+const ART = { w: 1024, h: 1415, l: 22, r: 22, t: 21, b: 16 };
 const BAG_W = 2.2;
-const BAG_H = BAG_W * (1119 / 810); // texture aspect ratio
+const BAG_H = BAG_W * ((ART.h - ART.t - ART.b) / (ART.w - ART.l - ART.r));
 const BULGE = 0.42;
 
 function pouchGeometry() {
@@ -107,6 +118,11 @@ function pouchGeometry() {
   for (let i = 0; i < pos.count; i++) {
     const u = uv.getX(i);
     const v = uv.getY(i);
+    uv.setXY(
+      i,
+      (ART.l + u * (ART.w - ART.l - ART.r)) / ART.w,
+      (ART.b + v * (ART.h - ART.t - ART.b)) / ART.h
+    );
     const across = Math.pow(Math.max(0, 1 - Math.pow(2 * u - 1, 2)), 0.65);
     // flat heat seal across the top 7%, rounded bottom
     const seal = v > 0.93 ? 0 : v > 0.82 ? (0.93 - v) / 0.11 : 1;
@@ -134,23 +150,28 @@ function tex(url) {
 }
 
 const crinkles = loader.load("assets/img/bag-normal.webp", () => requestRender());
-const bagMat = (map) =>
+// R = clearcoat (only the sticker), G = roughness (matte kraft, glossy sticker)
+const finish = loader.load("assets/img/bag-front-rc.webp", () => requestRender());
+const bagMat = (map, glossMap) =>
   new THREE.MeshPhysicalMaterial({
     map,
     normalMap: crinkles,
-    normalScale: new THREE.Vector2(0.6, 0.6),
+    normalScale: new THREE.Vector2(1.5, 1.5),
     vertexColors: true,
     alphaTest: 0.5,
-    roughness: 0.3,
-    metalness: 0.12,
-    clearcoat: 0.35,          // glossy laminate on top of the print
-    clearcoatRoughness: 0.18,
-    envMapIntensity: 0.55
+    roughness: glossMap ? 1 : 0.88,
+    roughnessMap: glossMap || null,
+    metalness: 0,
+    clearcoat: glossMap ? 1 : 0,
+    clearcoatMap: glossMap || null,
+    clearcoatRoughness: 0.28,
+    envMap: studio,
+    envMapIntensity: 0.35
   });
 
 const bag = new THREE.Group();
 const pivot = new THREE.Group(); // pivot lets the bag tilt from its center
-const front = new THREE.Mesh(pouchGeometry(), bagMat(tex("assets/img/bag-front.webp")));
+const front = new THREE.Mesh(pouchGeometry(), bagMat(tex("assets/img/bag-front.webp"), finish));
 const back = new THREE.Mesh(pouchGeometry(), bagMat(tex("assets/img/bag-back.webp")));
 back.rotation.y = Math.PI;
 pivot.add(front, back);
@@ -208,8 +229,8 @@ function kernelGeometry(seed) {
   return g;
 }
 
-const KERNELS_PER_MESH = reduceMotion ? 30 : 70;
-const kernelMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.02, envMapIntensity: 0.6 });
+const KERNELS_PER_MESH = reduceMotion ? 18 : 34;
+const kernelMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, envMap: studio, envMapIntensity: 0.45 });
 const kernelMeshes = [11, 23, 47].map((seed) => {
   const m = new THREE.InstancedMesh(kernelGeometry(seed), kernelMat, KERNELS_PER_MESH);
   m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -226,13 +247,13 @@ const kernels = [];
   kernelMeshes.forEach((mesh) => {
     for (let i = 0; i < KERNELS_PER_MESH; i++) {
       const a = rand() * TAU;
-      const up = 0.35 + rand() * 0.9;
+      const up = 0.3 + rand() * 0.6;
       kernels.push({
         mesh,
         i,
         dir: new THREE.Vector3(Math.cos(a) * (0.9 + rand()), up + rand() * 0.5, Math.sin(a) * 0.7 + 0.35).normalize(),
-        dist: 0.9 + Math.pow(rand(), 0.8) * 2.9,
-        size: 0.07 + rand() * 0.06,
+        dist: 0.7 + Math.pow(rand(), 0.9) * 1.8,
+        size: 0.05 + rand() * 0.04,
         rot: new THREE.Euler(rand() * TAU, rand() * TAU, rand() * TAU),
         spin: (rand() - 0.5) * 6,
         delay: rand() * 0.35,
@@ -251,18 +272,31 @@ function measure() {
     .map((el) => {
       const r = el.getBoundingClientRect();
       const top = r.top + window.scrollY;
-      const center = el.dataset.anchor === "top" ? top + window.innerHeight * 0.5 : top + r.height / 2;
+      // "enter": the pose is reached when the section's top edge is at the
+      // middle of the screen; otherwise when its middle is.
+      const center = el.dataset.anchor === "enter" ? top : top + r.height / 2;
       const name = el.dataset.scene;
       const state = SCENES[name] && (isMobile ? { ...SCENES[name], ...MOBILE_SCENES[name] } : SCENES[name]);
-      return { center, state };
+      const pinEl = state && state.pin && document.querySelector(state.pin);
+      const pr = pinEl && pinEl.getBoundingClientRect();
+      const pin = pr ? { top: pr.top + window.scrollY, h: pr.height } : null;
+      return { center, state, pin };
     })
     .filter((a) => a.state)
     .sort((a, b) => a.center - b.center);
 }
 
-const KEYS = ["x", "y", "s", "rx", "ry", "rz", "burst", "o"];
+const KEYS = ["x", "y", "s", "rx", "ry", "rz", "burst", "o", "kx", "sh"];
 const target = { ...SCENES.hero };
 const current = { ...SCENES.hero };
+let pinned = false; // true while the bag rides along with an element
+
+// a pinned pose takes its height and size from where its element is now
+function pose({ state, pin }) {
+  if (!pin) return state;
+  const y = pin.top + pin.h * (0.5 - (state.py || 0)) - window.scrollY;
+  return { ...state, y: 1 - (2 * y) / window.innerHeight, s: (state.ps * pin.h) / window.innerHeight };
+}
 
 function updateTarget() {
   if (!anchors.length) return;
@@ -278,7 +312,17 @@ function updateTarget() {
   if (mid >= anchors[anchors.length - 1].center) a = b = anchors[anchors.length - 1];
   const span = b.center - a.center || 1;
   const t = smooth(Math.min(1, Math.max(0, (mid - a.center) / span)));
-  KEYS.forEach((k) => (target[k] = a.state[k] + (b.state[k] - a.state[k]) * t));
+  const from = pose(a);
+  const to = pose(b);
+  pinned = Boolean(a.pin && b.pin);
+  KEYS.forEach((k) => {
+    let tk = t;
+    // the bag only pops once it has turned back to the front
+    if (k === "burst" && to.burst > from.burst) tk = Math.pow(t, 2.2);
+    // when it leaves, it is gone before the next heading reaches it
+    if (k === "o" && to.o < from.o) tk = Math.min(1, t * 2);
+    target[k] = from[k] + (to[k] - from[k]) * tk;
+  });
 }
 
 /* -------------------------------------------------------------------------
@@ -290,7 +334,7 @@ let isMobile = false;
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
-  isMobile = w < 768;
+  isMobile = w < 900;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -332,18 +376,22 @@ function frame() {
   KEYS.forEach((k) => {
     const d = target[k] - current[k];
     if (Math.abs(d) > 0.0005) moving = true;
-    current[k] += d * ease;
+    let step = ease;
+    // a pinned bag moves with the page, with no lag
+    if (pinned && (k === "y" || k === "s")) step = 1;
+    // opacity catches up faster than the pose, so a fast scroll past the
+    // box doesn't leave a faded bag over the next section
+    else if (k === "o") step = Math.max(ease, 0.2);
+    current[k] += d * step;
   });
   pointer.x += (pointer.tx - pointer.x) * 0.06;
   pointer.y += (pointer.ty - pointer.y) * 0.06;
 
-  const xs = isMobile ? MOBILE.xScale : 1;
-  const ss = isMobile ? MOBILE.sScale : 1;
-  const scale = (current.s * ss * viewH) / BAG_H;
+  const scale = (current.s * viewH) / BAG_H;
   const idle = reduceMotion ? 0 : 1;
 
   bag.position.set(
-    current.x * xs * (viewW / 2),
+    current.x * (viewW / 2),
     current.y * (viewH / 2) + Math.sin(t * 1.1) * 0.06 * idle,
     0
   );
@@ -359,7 +407,7 @@ function frame() {
   const hover = 0.12 + Math.sin(t * 1.1) * 0.06 * idle;
   shadow.position.set(bag.position.x, bag.position.y - (BAG_H / 2) * scale - hover - 0.15, -0.4);
   shadow.scale.set(BAG_W * scale * 1.5, BAG_W * scale * 0.9, 1);
-  shadow.material.opacity = Math.max(0, 1 - Math.min(1, current.burst) * 0.85) * (1 - Math.abs(Math.sin(current.rz)) * 0.8);
+  shadow.material.opacity = current.sh * (1 - Math.abs(Math.sin(current.rz)) * 0.8);
 
   // kernels fly from the top of the bag
   bag.updateMatrixWorld();
@@ -375,6 +423,7 @@ function frame() {
       const drift = Math.max(0, local - 1);
       const d = k.dist * scale * 1.15 * (e + drift * 0.8);
       dummy.position.copy(origin).addScaledVector(k.dir, d);
+      if (k.dir.x > 0) dummy.position.x -= k.dir.x * d * (1 - current.kx);
       dummy.position.y += Math.sin(t * 0.9 + k.wobble) * 0.05 * idle - drift * 0.6;
       dummy.rotation.set(k.rot.x + k.spin * p + t * 0.2 * idle, k.rot.y + k.spin * p, k.rot.z);
       dummy.scale.setScalar(k.size * scale * Math.min(1, p * 3) * 1.25);

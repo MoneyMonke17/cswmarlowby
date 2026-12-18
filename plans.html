@@ -3,205 +3,393 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plans &amp; Pricing · Marlowby</title>
-  <meta name="description" content="Compare Marlowby subscription plans: Day Trip, Weekender and Local. Pay monthly or yearly, gift a box, skip or cancel any time.">
-  <meta name="theme-color" content="#fbf3e6">
-  <meta property="og:title" content="Plans &amp; Pricing · Marlowby">
-  <meta property="og:description" content="Compare Marlowby subscription plans: Day Trip, Weekender and Local. Pay monthly or yearly, gift a box, skip or cancel any time.">
+  <title>Plans and prices | Marlowby</title>
+  <meta name="description" content="Compare Marlowby’s Day Trip, Weekender and Local plans. Boxes from $24 a month with free shipping in the U.S. Skip a month or cancel anytime, or give a box as a gift.">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="canonical" href="https://moneymonke17.github.io/cswmarlowby/plans.html">
+  <meta property="og:site_name" content="Marlowby">
+  <meta property="og:title" content="Plans and prices | Marlowby">
+  <meta property="og:description" content="Compare Marlowby’s Day Trip, Weekender and Local plans. Boxes from $24 a month with free shipping in the U.S. Skip a month or cancel anytime, or give a box as a gift.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moneymonke17.github.io/cswmarlowby/plans.html">
+  <meta property="og:image" content="https://moneymonke17.github.io/cswmarlowby/assets/img/og-image.jpg">
+  <meta property="og:image:alt" content="The Marlowby logo and the words “Explore your city, one box at a time,” next to a bag of Wexley’s caramel kettle corn on the Ocean City boardwalk">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script type="module" src="assets/js/site.js"></script>
   <script type="module" src="assets/js/plans.js"></script>
 </head>
 <body class="page-plans">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-  <a class="logo" href="index.html" aria-label="Marlowby home">
-    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 10 16 4l12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="10" r="2.2" fill="#ff6a1f"/></svg>
-    Marlowby
-  </a>
-  <nav class="nav" aria-label="Main">
-    <ul class="nav-list" id="nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="boxes.html">City Boxes</a></li>
-      <li><a href="makers.html">Makers</a></li>
-      <li><a href="plans.html" aria-current="page">Plans</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="subscribe.html">Subscribe</a></li>
-    </ul>
-    <button class="nav-search-btn" type="button" data-open-search aria-label="Search the site (press /)">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
-      <span class="label">Search</span>
-    </button>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span>Menu</span></button>
-  </nav>
+  <div class="wrap site-header__inner">
+    <a class="logo" href="index.html" aria-label="Marlowby, home page">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f2b035"/><circle cx="16" cy="16" r="11.6" fill="none" stroke="#1f242c" stroke-width="1.3"/><path d="M10.6 20.6v-9.2l5.4 6.1 5.4-6.1v9.2" fill="none" stroke="#1f242c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Marlowby
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="boxes.html">City boxes</a></li>
+        <li><a href="makers.html">Makers</a></li>
+        <li><a href="plans.html" aria-current="page">Plans</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-list__cta"><a class="btn btn--primary btn--block" href="subscribe.html">Subscribe</a></li>
+      </ul>
+      <button class="search-btn" type="button" data-open-search aria-label="Search the site">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="label">Search</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="btn btn--primary btn--sm nav-subscribe" href="subscribe.html">Subscribe</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span class="bars" aria-hidden="true"></span><span class="menu-btn__label">Menu</span></button>
+    </nav>
+  </div>
 </header>
 
 <dialog class="search-dialog" aria-label="Search Marlowby">
   <form role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <label class="visually-hidden" for="site-search">Search cities, makers, plans and pages</label>
-    <input id="site-search" type="search" placeholder="Search cities, makers, foods…" autocomplete="off">
-    <button class="visually-hidden" type="submit">Go to first result</button>
-    <button class="close" type="button">Esc</button>
+    <input id="site-search" type="search" placeholder="Search a city, a maker or a food" autocomplete="off">
+    <button class="visually-hidden" type="submit">Go to the first result</button>
+    <button class="close" type="button">Close</button>
   </form>
   <p class="visually-hidden" role="status" aria-live="polite"></p>
   <ul class="search-results"></ul>
 </dialog>
 
 <main id="main">
-<section class="page-hero wrap" aria-labelledby="page-title">
-  <span class="page-hero__no" aria-hidden="true">$29</span>
-  <p class="eyebrow eyebrow--accent reveal">Plans &amp; pricing</p>
-  <h1 id="page-title" data-reveal>
-    <span class="split-line"><span>Pick how far</span></span>
-    <span class="split-line"><span style="--d:.08s">you <em>travel.</em></span></span>
-  </h1>
-  <p class="lede reveal">Three ways to explore. Every plan includes free U.S. shipping, a new city each month and the freedom to skip or cancel whenever you want.</p>
-</section>
+<div class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><span aria-current="page">Plans</span></li>
+    </ol>
+  </nav>
+  <h1>Plans and prices</h1>
+  <p class="lede">Three sizes of the same box. Every plan ships free in the U.S., and you can skip a month or cancel anytime.</p>
+</div>
 
-<section class="wrap section--tight" aria-labelledby="plans-title">
+<section class="section--tight wrap" aria-label="Plans">
   <div class="plans-bar">
-    <h2 id="plans-title" class="title-caps" style="font-size:var(--step-2)">Choose a plan</h2>
-    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
-      <span class="save-note">Save up to 15% yearly</span>
-      <div class="toggle" role="group" aria-label="Billing period">
-        <button type="button" aria-pressed="true" data-billing="monthly">Monthly</button>
-        <button type="button" aria-pressed="false" data-billing="yearly">Yearly</button>
-      </div>
-    </div>
+    <fieldset class="segmented" data-billing>
+      <legend class="visually-hidden">Billing</legend>
+      <input type="radio" name="billing" id="bill-monthly" value="monthly" checked>
+      <label for="bill-monthly">Monthly</label>
+      <input type="radio" name="billing" id="bill-yearly" value="yearly">
+      <label for="bill-yearly">Yearly <span class="save">save 15%</span></label>
+    </fieldset>
+    <p>Yearly plans are paid once a year. If you cancel, we refund every box that hasn’t shipped.</p>
   </div>
-  <div class="plans" data-plans></div>
+  <div class="plans-grid">
+    <article class="plan" id="plan-day-trip" data-plan="day-trip" data-monthly="29" data-yearly="24" aria-labelledby="plan-day-trip-name">
+  <h2 id="plan-day-trip-name">Day Trip</h2>
+  <p class="plan__desc">A taste of each city: three snacks and pantry favorites with a fold-out city map.</p>
+  <p class="price"><span class="price__num">$29</span><span class="price__per">a month</span></p>
+  <p class="price__note">Billed monthly</p>
+  <ul>
+    <li>3 snacks and pantry goods</li>
+    <li>A note from each maker and a fold-out city map</li>
+    <li>Free shipping in the U.S.</li>
+  </ul>
+  <a class="btn btn--secondary btn--block" href="subscribe.html?plan=day-trip">Choose Day Trip</a>
+</article>
+<article class="plan plan--featured" id="plan-weekender" data-plan="weekender" data-monthly="49" data-yearly="42" aria-labelledby="plan-weekender-name">
+  <h2 id="plan-weekender-name">Weekender</h2>
+  <p class="plan__badge">Most popular</p>
+  <p class="plan__desc">The full box: food, drink and a handmade piece, with the story of everyone who made them.</p>
+  <p class="price"><span class="price__num">$49</span><span class="price__per">a month</span></p>
+  <p class="price__note">Billed monthly</p>
+  <ul>
+    <li>5 items, including a handmade piece</li>
+    <li>The maker zine, with recipes and stories</li>
+    <li>Free shipping in the U.S.</li>
+  </ul>
+  <a class="btn btn--primary btn--block" href="subscribe.html?plan=weekender">Choose Weekender</a>
+</article>
+<article class="plan" id="plan-local" data-plan="local" data-monthly="79" data-yearly="68" aria-labelledby="plan-local-name">
+  <h2 id="plan-local-name">Local</h2>
+  <p class="plan__desc">Everything in the Weekender, plus a premium handmade piece and a live video tour with a maker.</p>
+  <p class="price"><span class="price__num">$79</span><span class="price__per">a month</span></p>
+  <p class="price__note">Billed monthly</p>
+  <ul>
+    <li>Everything in the Weekender</li>
+    <li>A premium handmade piece</li>
+    <li>Live video tour with a maker each month</li>
+  </ul>
+  <a class="btn btn--secondary btn--block" href="subscribe.html?plan=local">Choose Local</a>
+</article>
+  </div>
 </section>
 
-<section class="section wrap" aria-labelledby="compare-title">
-  <h2 id="compare-title" class="title-caps reveal" style="font-size:var(--step-3);margin-bottom:2rem">Compare everything</h2>
-  <div class="compare-wrap reveal" tabindex="0" role="region" aria-label="Plan comparison table, scrolls sideways on small screens">
+<section class="section wrap" id="compare" aria-labelledby="compare-title">
+  <div class="section-head">
+    <h2 id="compare-title">Compare plans</h2>
+    <p class="table-hint">Scroll the table sideways to see every plan.</p>
+  </div>
+  <div class="table-scroll" role="region" aria-labelledby="compare-caption" tabindex="0">
     <table class="compare">
-      <caption>What’s included in each plan</caption>
+      <caption class="visually-hidden" id="compare-caption">What each plan includes</caption>
       <thead>
-        <tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Day Trip</th><th scope="col">Weekender</th><th scope="col">Local</th></tr>
+        <tr>
+          <td></td>
+          <th scope="col">Day Trip</th>
+          <th scope="col" class="compare__featured">Weekender</th>
+          <th scope="col">Local</th>
+        </tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Items per box</th><td>3–4</td><td>6–8</td><td>10+</td></tr>
-        <tr><th scope="row">Fold-out city map</th><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-        <tr><th scope="row">Maker zine</th><td class="no">—</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-        <tr><th scope="row">Recipe cards</th><td class="no">—</td><td class="no">—</td><td class="yes">Included</td></tr>
-        <tr><th scope="row">Premium handmade piece</th><td class="no">—</td><td class="no">—</td><td class="yes">Every box</td></tr>
-        <tr><th scope="row">Live virtual maker tour</th><td class="no">—</td><td class="no">—</td><td class="yes">Monthly</td></tr>
-        <tr><th scope="row">Vote on next city</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">Free U.S. shipping</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">Skip or cancel any time</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Paid monthly</th><td>$29 a month</td><td class="compare__featured">$49 a month</td><td>$79 a month</td></tr>
+        <tr><th scope="row">Paid yearly</th><td>$288 a year ($24 a month)</td><td class="compare__featured">$504 a year ($42 a month)</td><td>$816 a year ($68 a month)</td></tr>
+        <tr><th scope="row">Items in each box</th><td>3</td><td class="compare__featured">5</td><td>6</td></tr>
+        <tr><th scope="row">Snacks and pantry goods</th><td class="is-yes">Yes</td><td class="is-yes compare__featured">Yes</td><td class="is-yes">Yes</td></tr>
+        <tr><th scope="row">Handmade piece</th><td class="is-no">No</td><td class="is-yes compare__featured">Yes</td><td class="is-yes">Yes, plus a premium piece</td></tr>
+        <tr><th scope="row">A note from each maker</th><td class="is-yes">Yes</td><td class="is-yes compare__featured">Yes</td><td class="is-yes">Yes</td></tr>
+        <tr><th scope="row">Fold-out city map</th><td class="is-yes">Yes</td><td class="is-yes compare__featured">Yes</td><td class="is-yes">Yes</td></tr>
+        <tr><th scope="row">Maker zine with recipes</th><td class="is-no">No</td><td class="is-yes compare__featured">Yes</td><td class="is-yes">Yes</td></tr>
+        <tr><th scope="row">Live video tour with a maker</th><td class="is-no">No</td><td class="is-no compare__featured">No</td><td class="is-yes">Yes, once a month</td></tr>
+        <tr><th scope="row">Free shipping in the U.S.</th><td class="is-yes">Yes</td><td class="is-yes compare__featured">Yes</td><td class="is-yes">Yes</td></tr>
+        <tr><th scope="row">Skip a month or cancel anytime</th><td class="is-yes">Yes</td><td class="is-yes compare__featured">Yes</td><td class="is-yes">Yes</td></tr>
+        <tr><th scope="row">Best for</th><td>First-time subscribers and snack lovers</td><td class="compare__featured">Curious cooks, families and gifts</td><td>Classrooms and serious explorers</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="wrap section--tight" aria-labelledby="gift-title">
-  <div class="gift reveal">
-    <div class="stack-md">
-      <p class="eyebrow eyebrow--accent">Gifting</p>
-      <h2 id="gift-title">Give someone a whole city.</h2>
-      <p>Send 3, 6 or 12 months of Marlowby to anyone in the U.S. We include a handwritten note and you choose the start month. No renewal surprises: gift plans end on their own.</p>
-      <a class="btn btn--orange" href="subscribe.html?gift=1">Send a gift</a>
+<section class="section kraft" id="gift" aria-labelledby="gift-title">
+  <div class="wrap gift">
+    <div>
+      <h2 id="gift-title">Give Marlowby as a gift</h2>
+      <p class="lede">A gift subscription is paid up front and ends on its own. It never renews, so there are no surprise charges.</p>
+      <ol class="gift__steps">
+        <li>Choose a plan and how many months to give.</li>
+        <li>Write a note. We print it on a card and tuck it into the first box.</li>
+        <li>We ship the first box on the 10th, or email the recipient a card on the day you pick.</li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn--dark" href="subscribe.html?gift=1">Send a gift</a>
+      </div>
     </div>
-    <div class="gift__tag" aria-hidden="true">
-      <span>To: a curious friend</span>
-      <b>Box<br>No. 01<br>Ocean<br>City</b>
-      <span>From: Marlowby</span>
+    <div>
+      <div class="table-scroll" role="region" aria-labelledby="gift-caption" tabindex="0">
+        <table class="price-table">
+          <caption id="gift-caption">Gift prices, shipping included</caption>
+          <thead>
+            <tr><th scope="col">Plan</th><th scope="col">3 months</th><th scope="col">6 months</th><th scope="col">12 months</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Day Trip</th><td>$87</td><td>$174</td><td>$288</td></tr>
+<tr><th scope="row">Weekender</th><td>$147</td><td>$294</td><td>$504</td></tr>
+<tr><th scope="row">Local</th><td>$237</td><td>$474</td><td>$816</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="price-table__note">Twelve-month gifts are charged at the yearly price, so they cost about 15% less per box.</p>
     </div>
   </div>
 </section>
 
 <section class="section wrap" id="faq" aria-labelledby="faq-title">
-  <div class="two-col">
-    <h2 id="faq-title" class="reveal">Questions, answered.</h2>
-    <div class="faq reveal">
+  <div class="faq-page">
+    <div>
+      <h2 id="faq-title">Questions and answers</h2>
+      <p class="muted">Can’t find your answer? Use the search at the top of any page.</p>
+    </div>
+    <div class="faq">
       <details>
         <summary>When will my box arrive?</summary>
-        <p>Boxes ship on the 8th of every month and usually arrive around the 15th. Sign up by the 1st to get that month’s city.</p>
+        <div class="faq__a"><p>Boxes ship on the 10th of each month and arrive by the 15th almost everywhere in the U.S. Order by the 1st to get that month’s box.</p></div>
       </details>
       <details>
         <summary>Can I skip a month or cancel?</summary>
-        <p>Yes. Skip any month or cancel from your account before the 1st and you won’t be charged for the next box. No phone calls, no fees.</p>
+        <div class="faq__a"><p>Yes. Skip or cancel from your account before the 1st and you won’t be charged for that month. If you cancel a yearly plan, we refund every box that hasn’t shipped.</p></div>
       </details>
       <details>
-        <summary>What if I have food allergies?</summary>
-        <p>Tell us during sign-up. Every item lists its ingredients in the zine, and Weekender and Local subscribers can choose a nut-free or gluten-free box.</p>
+        <summary>Can I change my plan?</summary>
+        <div class="faq__a"><p>Yes, anytime before the 1st of the month. Your new plan starts with the next box.</p></div>
       </details>
       <details>
-        <summary>Do you ship outside the United States?</summary>
-        <p>Not yet. We currently ship to all 50 states, including Alaska and Hawaii, for free.</p>
+        <summary>Where do you ship?</summary>
+        <div class="faq__a"><p>Everywhere in the U.S., including Alaska, Hawaiʻi and military APO and FPO addresses. Shipping is always free. We don’t ship outside the U.S. yet.</p></div>
       </details>
       <details>
-        <summary>How do makers get paid?</summary>
-        <p>We buy every item up front at a fair wholesale price. About 60% of your box price goes directly to the small businesses inside it.</p>
+        <summary>What if someone in my home has a food allergy?</summary>
+        <div class="faq__a"><p>Every item’s ingredients and allergens are posted on the <a href="boxes.html">City boxes</a> page before the box ships. Tell us about allergies when you sign up and we’ll swap any item that isn’t safe for you, at no cost.</p></div>
       </details>
       <details>
-        <summary>Can my classroom use Marlowby?</summary>
-        <p>Yes! The Local plan includes a monthly live video tour with a maker, which teachers use for geography and social studies lessons.</p>
+        <summary>How do gift subscriptions work?</summary>
+        <div class="faq__a"><p>You pay for 3, 6 or 12 months up front, and the gift ends on its own without renewing. We print your note on a card in the first box. <a href="#gift">See gift prices</a>.</p></div>
+      </details>
+      <details>
+        <summary>Do you have a plan for classrooms?</summary>
+        <div class="faq__a"><p>Teachers can use the Local plan with a free classroom guide for each city, with lesson ideas on geography, local history and small business. Schools can pay by purchase order.</p></div>
+      </details>
+      <details>
+        <summary>Are the makers paid fairly?</summary>
+        <div class="faq__a"><p>Yes. We pay makers their full wholesale price when we place the order, not after the box sells. About half of every box price goes straight to them. <a href="about.html#money">See where your money goes</a>.</p></div>
+      </details>
+      <details>
+        <summary>What can I do with the packaging?</summary>
+        <div class="faq__a"><p>The box is recycled cardboard and the filler is shredded paper, so both go in your recycling bin. The bags inside are paper too.</p></div>
       </details>
     </div>
   </div>
 </section>
+
+<section class="section page-closing" aria-labelledby="closing-title">
+  <div class="wrap closing">
+    <h2 id="closing-title">Start with one box.</h2>
+    <p class="lede">Go month to month first. You can switch plans or cancel before any box ships.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="subscribe.html">Start my subscription</a>
+      <a class="btn btn--secondary" href="boxes.html">See this season’s cities</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "When will my box arrive?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Boxes ship on the 10th of each month and arrive by the 15th almost everywhere in the U.S. Order by the 1st to get that month’s box."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I skip a month or cancel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Skip or cancel from your account before the 1st and you won’t be charged for that month. If you cancel a yearly plan, we refund every box that hasn’t shipped."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I change my plan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, anytime before the 1st of the month. Your new plan starts with the next box."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do you ship?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Everywhere in the U.S., including Alaska, Hawaiʻi and military APO and FPO addresses. Shipping is always free. We don’t ship outside the U.S. yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if someone in my home has a food allergy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every item’s ingredients and allergens are posted on the City boxes page before the box ships. Tell us about allergies when you sign up and we’ll swap any item that isn’t safe for you, at no cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do gift subscriptions work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You pay for 3, 6 or 12 months up front, and the gift ends on its own without renewing. We print your note on a card in the first box. See gift prices."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you have a plan for classrooms?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Teachers can use the Local plan with a free classroom guide for each city, with lesson ideas on geography, local history and small business. Schools can pay by purchase order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are the makers paid fairly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. We pay makers their full wholesale price when we place the order, not after the box sells. About half of every box price goes straight to them. See where your money goes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What can I do with the packaging?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The box is recycled cardboard and the filler is shredded paper, so both go in your recycling bin. The bags inside are paper too."
+   }
+  }
+ ]
+}
+</script>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
-      <div class="footer-cta reveal" style="--d:.1s">
-        <a class="btn btn--orange btn--lg" href="subscribe.html">Start my subscription</a>
-        <form class="footer-news" data-news action="#" novalidate>
-          <label for="news-email" class="caps">Get the next city first</label>
-          <div class="footer-news__row">
-            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="footer-news__btn" type="submit" aria-label="Join the list">→</button>
-          </div>
-          <p class="footer-news__msg" role="status" aria-live="polite"></p>
-        </form>
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Marlowby, home page">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f2b035"/><circle cx="16" cy="16" r="11.6" fill="none" stroke="#1f242c" stroke-width="1.3"/><path d="M10.6 20.6v-9.2l5.4 6.1 5.4-6.1v9.2" fill="none" stroke="#1f242c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Marlowby
+        </a>
+        <p>Explore your city, one box at a time. Every month we send snacks, pantry goods and handmade things from small businesses in a different U.S. city.</p>
       </div>
+      <form class="news" data-news action="#" novalidate>
+        <label for="news-email">Hear about the next city first</label>
+        <div class="news__row">
+          <input class="input" id="news-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="news-note">
+          <button class="btn btn--primary" type="submit">Sign up</button>
+        </div>
+        <p class="news__note" id="news-note">One email a month. Unsubscribe anytime.</p>
+        <p class="news__msg" role="status" aria-live="polite"></p>
+      </form>
     </div>
     <div class="footer-cols">
       <div>
         <h2>Explore</h2>
         <ul>
           <li><a href="boxes.html">City boxes</a></li>
-          <li><a href="makers.html">Meet the makers</a></li>
+          <li><a href="makers.html">The makers</a></li>
           <li><a href="index.html#how">How it works</a></li>
         </ul>
       </div>
       <div>
         <h2>Subscribe</h2>
         <ul>
-          <li><a href="plans.html">Plans &amp; pricing</a></li>
-          <li><a href="plans.html#faq">FAQ</a></li>
-          <li><a href="subscribe.html">Sign up</a></li>
+          <li><a href="plans.html">Plans and prices</a></li>
+          <li><a href="plans.html#gift">Give a box</a></li>
+          <li><a href="subscribe.html">Start a subscription</a></li>
         </ul>
       </div>
       <div>
         <h2>Company</h2>
         <ul>
-          <li><a href="about.html">About &amp; mission</a></li>
-          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="about.html">About and mission</a></li>
+          <li><a href="about.html#team">The team</a></li>
           <li><a href="works-cited.html">Works cited</a></li>
         </ul>
       </div>
       <div>
-        <h2>Say hello</h2>
+        <h2>Help</h2>
         <ul>
-          <li><a href="mailto:hello@marlowby.example">hello@marlowby.example</a></li>
+          <li><a href="plans.html#faq">Questions and answers</a></li>
+          <li><a href="works-cited.html#accessibility">Accessibility</a></li>
           <li><button class="linklike" type="button" data-open-search>Search the site</button></li>
         </ul>
       </div>
     </div>
-    <div class="footer-word" aria-hidden="true">Marlowby</div>
     <div class="footer-legal">
-      <span>© <span data-year>2027</span> Marlowby · Explore your city, one box at a time.</span>
-      <span>Marlowby is a fictional company created for the BPA Website Design &amp; Development Team event.</span>
+      <p>© <span data-year>2027</span> Marlowby</p>
+      <p>Marlowby is a fictional company created for the BPA 365 Website Design and Development Team event. The businesses, people and reviews on this site are made up.</p>
     </div>
   </div>
 </footer>

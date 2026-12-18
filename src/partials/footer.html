@@ -1,56 +1,60 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
-      <div class="footer-cta reveal" style="--d:.1s">
-        <a class="btn btn--orange btn--lg" href="subscribe.html">Start my subscription</a>
-        <form class="footer-news" data-news action="#" novalidate>
-          <label for="news-email" class="caps">Get the next city first</label>
-          <div class="footer-news__row">
-            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="footer-news__btn" type="submit" aria-label="Join the list">→</button>
-          </div>
-          <p class="footer-news__msg" role="status" aria-live="polite"></p>
-        </form>
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Marlowby, home page">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f2b035"/><circle cx="16" cy="16" r="11.6" fill="none" stroke="#1f242c" stroke-width="1.3"/><path d="M10.6 20.6v-9.2l5.4 6.1 5.4-6.1v9.2" fill="none" stroke="#1f242c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Marlowby
+        </a>
+        <p>Explore your city, one box at a time. Every month we send snacks, pantry goods and handmade things from small businesses in a different U.S. city.</p>
       </div>
+      <form class="news" data-news action="#" novalidate>
+        <label for="news-email">Hear about the next city first</label>
+        <div class="news__row">
+          <input class="input" id="news-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="news-note">
+          <button class="btn btn--primary" type="submit">Sign up</button>
+        </div>
+        <p class="news__note" id="news-note">One email a month. Unsubscribe anytime.</p>
+        <p class="news__msg" role="status" aria-live="polite"></p>
+      </form>
     </div>
     <div class="footer-cols">
       <div>
         <h2>Explore</h2>
         <ul>
           <li><a href="boxes.html">City boxes</a></li>
-          <li><a href="makers.html">Meet the makers</a></li>
+          <li><a href="makers.html">The makers</a></li>
           <li><a href="index.html#how">How it works</a></li>
         </ul>
       </div>
       <div>
         <h2>Subscribe</h2>
         <ul>
-          <li><a href="plans.html">Plans &amp; pricing</a></li>
-          <li><a href="plans.html#faq">FAQ</a></li>
-          <li><a href="subscribe.html">Sign up</a></li>
+          <li><a href="plans.html">Plans and prices</a></li>
+          <li><a href="plans.html#gift">Give a box</a></li>
+          <li><a href="subscribe.html">Start a subscription</a></li>
         </ul>
       </div>
       <div>
         <h2>Company</h2>
         <ul>
-          <li><a href="about.html">About &amp; mission</a></li>
-          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="about.html">About and mission</a></li>
+          <li><a href="about.html#team">The team</a></li>
           <li><a href="works-cited.html">Works cited</a></li>
         </ul>
       </div>
       <div>
-        <h2>Say hello</h2>
+        <h2>Help</h2>
         <ul>
-          <li><a href="mailto:hello@marlowby.example">hello@marlowby.example</a></li>
+          <li><a href="plans.html#faq">Questions and answers</a></li>
+          <li><a href="works-cited.html#accessibility">Accessibility</a></li>
           <li><button class="linklike" type="button" data-open-search>Search the site</button></li>
         </ul>
       </div>
     </div>
-    <div class="footer-word" aria-hidden="true">Marlowby</div>
     <div class="footer-legal">
-      <span>© <span data-year>2027</span> Marlowby · Explore your city, one box at a time.</span>
-      <span>Marlowby is a fictional company created for the BPA Website Design &amp; Development Team event.</span>
+      <p>© <span data-year>2027</span> Marlowby</p>
+      <p>Marlowby is a fictional company created for the BPA 365 Website Design and Development Team event. The businesses, people and reviews on this site are made up.</p>
     </div>
   </div>
 </footer>

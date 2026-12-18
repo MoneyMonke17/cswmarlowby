@@ -1,0 +1,67 @@
+@use "tokens" as *;
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  background: var(--ink);
+  color: #e8e5de;
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 2rem;
+  a { color: #e8e5de; text-decoration-color: rgb(232 229 222 / 0.4); }
+  a:hover { color: var(--white); text-decoration-color: currentColor; }
+  :focus-visible { outline-color: var(--marigold); }
+}
+
+.footer-top {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  @include up($bp-md) { grid-template-columns: 1.1fr 1fr; align-items: end; }
+}
+.footer-brand {
+  .logo { color: var(--white); }
+  p { margin-top: 1rem; max-width: 30rem; color: #c9c6bf; }
+}
+
+.news {
+  label { display: block; font-weight: 650; font-stretch: 108%; font-size: 1.25rem; color: var(--white); }
+  .news__row { display: flex; gap: 0.5rem; margin-top: 0.85rem; }
+  .input { background: #2b313b; border-color: #4a515d; color: var(--white); }
+  .input::placeholder { color: #a9adb5; }
+  .input:hover { border-color: #6a7180; }
+  .input:focus { border-color: var(--marigold); outline-color: rgb(242 176 53 / 0.35); }
+  .input[aria-invalid="true"] { border-color: #f08a7e; }
+  .news__note { margin-top: 0.6rem; font-size: 0.875rem; color: #b5b2ab; }
+  .news__msg { margin-top: 0.6rem; font-size: 0.9375rem; font-weight: 600; color: var(--marigold); }
+  .news__msg:empty { display: none; }
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1.5rem;
+  padding-block: 2.5rem;
+  @include up($bp-md) { grid-template-columns: repeat(4, 1fr); }
+  h2 {
+    font-size: 1rem;
+    font-weight: 650;
+    font-stretch: 108%;
+    letter-spacing: 0;
+    color: var(--white);
+    margin-bottom: 0.9rem;
+  }
+  ul { padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+  a, .linklike { color: #d2cfc8; text-decoration: none; font-size: var(--fs-sm); }
+  a:hover, .linklike:hover { color: var(--white); text-decoration: underline; }
+}
+
+.footer-legal {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  font-size: 0.875rem;
+  color: #aeaba4;
+  p + p { margin-top: 0; }
+  @include up($bp-md) { grid-template-columns: auto 1fr; gap: 2rem; p:last-child { text-align: right; } }
+}

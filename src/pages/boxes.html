@@ -1,40 +1,102 @@
-<!-- title: City Boxes -->
-<!-- description: Browse every Marlowby city box, from Ocean City, Maryland to Honolulu, Hawaii, and see the local products and makers inside each one. -->
+<!-- title: City boxes -->
+<!-- description: See all twelve Marlowby city boxes for the 2027–28 season, from Ocean City, Maryland, to Minneapolis, with every item, maker and plan. -->
 <!-- nav: boxes -->
 <!-- css: pages -->
 <!-- js: boxes -->
 
-<section class="page-hero wrap" aria-labelledby="page-title">
-  <span class="page-hero__no" aria-hidden="true">12</span>
-  <p class="eyebrow eyebrow--accent reveal">City boxes · 2027 season</p>
-  <h1 id="page-title" data-reveal>
-    <span class="split-line"><span>Twelve cities,</span></span>
-    <span class="split-line"><span style="--d:.08s"><em>one</em> at a time.</span></span>
-  </h1>
-  <p class="lede reveal">Each month our team moves into a new American city, tastes everything and packs the best of it into one box. Here’s the full 2027 route.</p>
-  <div class="hero-meta reveal">
-    <div class="meta-item"><b>12</b><span>Cities a year</span></div>
-    <div class="meta-item"><b>5</b><span>Regions</span></div>
-    <div class="meta-item"><b>60+</b><span>Local makers</span></div>
-  </div>
-</section>
-
-<section class="wrap section--tight" aria-labelledby="browse-title">
-  <h2 id="browse-title" class="visually-hidden">Browse boxes</h2>
-  <div class="toolbar">
-    <div class="search-field">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
-      <label class="visually-hidden" for="box-search">Search boxes by city, state, month or product</label>
-      <input id="box-search" type="search" placeholder="Search a city, state or food…" autocomplete="off">
+<div class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><span aria-current="page">City boxes</span></li>
+    </ol>
+  </nav>
+  <div class="boxes-head">
+    <div class="boxes-head__text">
+      <h1>Twelve cities, one box a month</h1>
+      <p class="lede">The 2027–28 season starts on the boardwalk in Ocean City in June and ends by the lakes of Minneapolis in May. Every item is made within 50 miles of that month’s city.</p>
+      <p class="boxes-head__note">Pick a city on the map or in the list below to see its packing list.</p>
     </div>
-    <div class="chips" role="group" aria-label="Filter by region" data-regions></div>
-    <p class="result-count" role="status" aria-live="polite" data-count></p>
+    <div class="boxes-head__map">
+      <!-- include: route-map.svg -->
+    </div>
   </div>
-  <div class="box-grid" data-box-grid></div>
-  <noscript><p class="text-muted">Turn on JavaScript to browse the city boxes.</p></noscript>
+</div>
+
+<section class="section--tight wrap" aria-labelledby="all-title">
+  <h2 class="visually-hidden" id="all-title">All twelve boxes</h2>
+  <form class="finder" role="search" data-finder>
+    <fieldset class="chips">
+      <legend class="visually-hidden">Region</legend>
+      <input type="radio" name="region" id="region-all" value="" checked>
+      <label for="region-all">All regions</label>
+      <input type="radio" name="region" id="region-northeast" value="northeast">
+      <label for="region-northeast">Northeast</label>
+      <input type="radio" name="region" id="region-south" value="south">
+      <label for="region-south">South</label>
+      <input type="radio" name="region" id="region-southwest" value="southwest">
+      <label for="region-southwest">Southwest</label>
+      <input type="radio" name="region" id="region-midwest" value="midwest">
+      <label for="region-midwest">Midwest</label>
+      <input type="radio" name="region" id="region-west" value="west">
+      <label for="region-west">West</label>
+    </fieldset>
+    <div class="finder__search">
+      <label class="visually-hidden" for="box-filter">Find a city, maker or food</label>
+      <div class="finder__field">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="input" id="box-filter" type="search" name="q" placeholder="Find a city, maker or food" autocomplete="off">
+      </div>
+      <button class="btn btn--secondary" type="submit">Search</button>
+    </div>
+  </form>
+  <p class="finder__count" role="status" data-count>Showing all 12 boxes.</p>
+
+  <ol class="city-grid" data-cities>
+    <!-- render: city-cards -->
+  </ol>
+  <div class="finder__empty" data-empty hidden>
+    <p>No boxes match your search. Try a city, a food like “coffee” or a maker’s name.</p>
+    <button class="btn btn--secondary btn--sm" type="button" data-reset>Show all boxes</button>
+  </div>
 </section>
 
-<dialog class="city-dialog" aria-label="City box details">
-  <button class="city-dialog__close" type="button" aria-label="Close">✕</button>
-  <div class="city-dialog__inner" data-dialog-body></div>
-</dialog>
+<section class="section kraft" aria-labelledby="every-title">
+  <div class="wrap every">
+    <div class="every__head">
+      <h2 id="every-title">What comes in every box</h2>
+      <p class="lede">The city changes each month. These things don’t.</p>
+    </div>
+    <dl class="every__list">
+      <div>
+        <dt>Food from the city</dt>
+        <dd>Snacks, pantry goods and drinks from local kitchens. Ingredients and allergens are posted here before the box ships.</dd>
+      </div>
+      <div>
+        <dt>Something to keep</dt>
+        <dd>A handmade piece in the Weekender and Local plans: a mug, a print, a pair of mittens.</dd>
+      </div>
+      <div>
+        <dt>A note from each maker</dt>
+        <dd>Who made it, how they make it and where to find them if you ever visit.</dd>
+      </div>
+      <div>
+        <dt>A map of the city</dt>
+        <dd>A fold-out map with every maker in the box, plus the places they told us to go.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section page-closing" aria-labelledby="closing-title">
+  <div class="wrap closing">
+  <h2 id="closing-title">Your first box ships June 10, 2027.</h2>
+  <p class="lede">Subscribe by June 1 to start in Ocean City. You can skip a month or cancel anytime.</p>
+  <div class="btn-row">
+    <a class="btn btn--primary" href="subscribe.html">Start my subscription</a>
+    <a class="btn btn--secondary" href="plans.html">See plans and prices</a>
+  </div>
+  </div>
+</section>
+
+<!-- render: city-sheets -->

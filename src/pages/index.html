@@ -1,425 +1,215 @@
-<!-- title: Marlowby — Explore Your City, One Box at a Time -->
-<!-- description: Marlowby is a monthly subscription box featuring the best local products, small businesses and cultural experiences from a different U.S. city every month. -->
+<!-- title: Marlowby: Explore your city, one box at a time -->
+<!-- description: Marlowby is a monthly subscription box with snacks, pantry goods and handmade things from small businesses in a different U.S. city every month. Plans start at $24 a month. -->
 <!-- nav: home -->
 <!-- css: home -->
-<!-- js: home, bag3d -->
+<!-- js: home -->
 
 <canvas id="bag-canvas" aria-hidden="true"></canvas>
 
-<!-- HERO ================================================================ -->
-<section class="hero" data-scene="hero" data-anchor="top" data-dark aria-labelledby="hero-title">
-  <div class="hero-scene" aria-hidden="true">
-    <img src="assets/img/photos/hero.webp" width="1400" height="849" alt="" fetchpriority="high">
-  </div>
-  <p class="hero-tagline caps">Made for curious people. Built by small businesses.</p>
-
-  <h1 id="hero-title" class="hero-word title-display">
-    <span class="split-line is-in"><span>Marlowby</span></span>
-    <span class="visually-hidden">: explore your city, one box at a time</span>
-  </h1>
-
-  <img class="hero-fallback" src="assets/img/bag-front.webp" width="810" height="1119"
-       alt="A bag of caramel popcorn from Ocean City, Maryland, the first item in Marlowby Box No. 01">
-
-  <div class="hero-copy reveal" style="--d:.3s">
-    <p>A curated box from a different U.S. city, every month. Snacks, goods and stories from the people who make them.</p>
-    <a class="btn btn--orange" href="subscribe.html">Get the launch box</a>
-  </div>
-
-  <aside class="hero-card reveal" style="--d:.45s" aria-label="This month">
-    <p class="hero-card__big title-caps">Box No. 01,<br>Ocean City,<br>Maryland.</p>
-    <hr>
-    <p class="hero-card__small">The world’s most unnecessarily well-traveled bag of caramel corn. Ships in June.</p>
-  </aside>
-
-  <a class="hero-post reveal" style="--d:.6s" href="boxes.html#ocean-city">
-    <img src="assets/img/photos/ocean-city.webp" width="1000" height="607" alt="" loading="lazy">
-    <span class="hero-post__label title-caps">See Box 01</span>
-    <span class="visually-hidden">: the Ocean City, Maryland box</span>
-  </a>
-
-
-  <p class="hero-credit mono">Photo: David, CC BY 2.0, via Wikimedia Commons</p>
-  <a class="hero-tab caps" href="boxes.html#ocean-city"><span class="hero-tab__dot"></span>Box 01 · Ocean City</a>
-</section>
-
-<!-- STATEMENT =========================================================== -->
-<section class="statement" data-scene="statement" aria-labelledby="statement-title">
-  <div class="sticky">
-    <h2 id="statement-title" class="statement__title title-caps" data-reveal>
-      <span class="split-line"><span>Isn’t just</span></span>
-      <span class="split-line"><span style="--d:.1s">a snack.</span></span>
-    </h2>
-    <p class="statement__copy" data-reveal>
-      <span class="split-line"><span>Marlowby isn’t just a</span></span>
-      <span class="split-line"><span style="--d:.08s">subscription box. It’s a</span></span>
-      <span class="split-line"><span style="--d:.16s">whole American city,</span></span>
-      <span class="split-line"><span style="--d:.24s">folded flat and mailed*</span></span>
-      <span class="split-line"><span style="--d:.32s">to your door.</span></span>
-    </p>
-    <p class="footnote mono caps">* Popcorn included.</p>
-  </div>
-</section>
-
-<!-- LOCALS ============================================================== -->
-<section class="locals" data-scene="locals" data-glow aria-labelledby="locals-title">
-  <div class="sticky">
-    <span class="locals__glow" aria-hidden="true"></span>
-    <h2 id="locals-title" class="locals__title" data-reveal>
-      <span class="split-line"><span>Made by locals<sup>*</sup></span></span>
-    </h2>
-    <p class="locals__sub mono caps text-orange reveal">Box No. 01 · Ocean City, Maryland</p>
-    <p class="locals__aside reveal">
-      Every item comes from a small business in or near the featured city.
-      We meet the makers, taste everything and tell their story in the box.
-    </p>
-    <p class="locals__hint mono caps" aria-hidden="true"><span class="locals__hint-icon"></span>Move around to warm it up</p>
-    <p class="footnote mono caps">* Real people. No warehouses, no algorithms.</p>
-  </div>
-</section>
-
-<!-- GIFTABLE (big word + photo gallery) ================================ -->
-<section class="gift" data-scene="gift" data-progress aria-labelledby="gift-title">
-  <div class="sticky gift__stage">
-    <div class="gift__frame" aria-hidden="true"><i></i></div>
-    <h2 id="gift-title" class="gift__title">
-      <span class="gift__small mono caps">So snackable,</span>
-      <span class="gift__word title-display">it’s giftable</span>
-    </h2>
-  </div>
-</section>
-
-<section class="reel" data-scene="reel" data-progress aria-labelledby="reel-title">
-  <div class="sticky reel__stage">
-    <div class="reel__label">
-      <p class="mono caps text-orange">So snackable,</p>
-      <h2 id="reel-title" class="title-caps">it’s giftable</h2>
-      <p class="reel__hint">Twelve cities you can send to anyone. Scroll through a few of them.</p>
+<section class="hero" data-scene="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <h1 id="hero-title">Explore your city, one box at a time.</h1>
+    <p class="lede">Every month, Marlowby sends you snacks, pantry goods and handmade things from small businesses in a different U.S. city. You get to know a new place, and the makers get paid fairly for every item.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="plans.html">See plans and prices</a>
+      <a class="btn btn--secondary" href="#box">Look inside Box 01</a>
     </div>
-    <ul class="reel__track" data-reel></ul>
+    <p class="hero__note">From $24 a month. Skip a month or cancel anytime.</p>
+  </div>
+  <figure class="hero__photo">
+    <img src="assets/img/photos/hero.webp" width="1400" height="849" fetchpriority="high" alt="The Ocean City boardwalk on a summer evening, with a Ferris wheel in the distance and shops along the boards">
+    <img class="hero__bag-still" src="assets/img/bag-still.webp" width="600" height="656" alt="">
+    <figcaption>Box 01 comes from the boardwalk in Ocean City, Maryland. <span class="credit">Photo: David, CC BY 2.0</span></figcaption>
+  </figure>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">How Marlowby works</h2>
+    <ol class="steps">
+      <li class="step" data-scene="how1">
+        <span class="step__no" aria-hidden="true">1</span>
+        <h3>Pick a plan</h3>
+        <p>Choose Day Trip, Weekender or Local. Pay month to month, or pay for the year and save about 15%.</p>
+      </li>
+      <li class="step" data-scene="how2">
+        <span class="step__no" aria-hidden="true">2</span>
+        <h3>We spend a month in the next city</h3>
+        <p>Our city team visits markets, kitchens and studios, tastes everything and picks the five best things to send you.</p>
+      </li>
+      <li class="step" data-scene="how3">
+        <span class="step__no" aria-hidden="true">3</span>
+        <h3>Your box arrives by the 15th</h3>
+        <p>Every item comes with a note from the people who made it, and a map of where to find them if you ever visit. Turn the bag over and you’ll see.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- HOW IT WORKS (feature panels) ====================================== -->
-<section class="feat" id="how" data-dark aria-labelledby="how-title">
-  <div class="feat__pin">
-    <span class="feat__mark" style="--i:0" data-scene="how1" data-anchor="top" aria-hidden="true"></span><span class="feat__mark" style="--i:1" data-scene="how2" data-anchor="top" aria-hidden="true"></span><span class="feat__mark" style="--i:2" data-scene="how3" data-anchor="top" aria-hidden="true"></span><span class="feat__mark" style="--i:3" data-scene="how4" data-anchor="top" aria-hidden="true"></span>
-    <div class="feat__stage">
-      <div class="feat__bg is-active" data-feat-bg><img src="assets/img/photos/san-antonio.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="feat__bg" data-feat-bg><img src="assets/img/photos/chicago.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="feat__bg feat__bg--thermal" data-feat-bg><img src="assets/img/photos/ocean-city.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="feat__bg" data-feat-bg><img src="assets/img/photos/seattle.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="feat__panel" aria-hidden="true"></div>
-      <h2 id="how-title" class="feat__title caps">How it works</h2>
-      <ol class="feat__steps">
-        <li class="feat__step is-active" data-feat-step>
-          <div class="feat__text">
-            <span class="feat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 8 12 4l8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-            <h3 class="feat__small caps">One box, one city</h3>
-            <p>Choose Day Trip, Weekender or Local. Pay monthly or save with a yearly plan, and skip or cancel any time. Every plan ships a whole city.</p>
-          </div>
-          <p class="feat__big title-caps">Pick your plan</p>
-          <p class="feat__eq"><span class="feat__eq-cap">Monthly delight via logistics</span><span class="feat__eq-math">Δcity ≈ month</span></p>
-        </li>
-        <li class="feat__step" data-feat-step>
-          <div class="feat__text">
-            <span class="feat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg></span>
-            <h3 class="feat__small caps">We do the legwork</h3>
-            <p>Our team spends weeks in a new U.S. city, tasting, shopping and meeting the people behind its best small businesses. Nobody picks from a catalog.</p>
-          </div>
-          <p class="feat__big title-caps">We pick a city</p>
-          <p class="feat__eq"><span class="feat__eq-cap">Distance to the maker, kept small</span><span class="feat__eq-math">d ≤ 50 mi</span></p>
-        </li>
-        <li class="feat__step" data-feat-step data-thermal>
-          <div class="feat__text">
-            <span class="feat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="16.5" r="1.8" fill="currentColor"/><path d="M12 8v7" stroke="currentColor" stroke-width="1.6"/></svg></span>
-            <h3 class="feat__small caps">Kettle-hot to doorstep</h3>
-            <p>Around the 15th your box arrives with snacks, pantry goods and handmade pieces, packed the same week they were made. Your pantry was never this fresh.</p>
-          </div>
-          <p class="feat__big title-caps">Unbox the city</p>
-          <p class="feat__eq"><span class="feat__eq-cap">Freshness diffusion model (FDM). A visualization, not a warranty</span><span class="feat__eq-math">f(t) = e<sup>−t/τ</sup></span></p>
-        </li>
-        <li class="feat__step" data-feat-step>
-          <div class="feat__text">
-            <span class="feat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 12c2-3 4-4 6-4l4 1M5 15l4 4h6l4-4-3-2-3 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="5" r="1.6" fill="currentColor"/></svg></span>
-            <h3 class="feat__small caps">People, not pallets</h3>
-            <p>Read each maker’s story, reorder favorites straight from their shop and vote on which city we visit next. Your money goes to a person, not a warehouse.</p>
-          </div>
-          <p class="feat__big title-caps">Meet the makers</p>
-          <p class="feat__eq"><span class="feat__eq-cap">Reorders straight from the source</span><span class="feat__eq-math">you → maker</span></p>
-        </li>
+<section class="box" id="box" aria-labelledby="box-title">
+  <div class="wrap box__grid">
+    <div class="box__stage" data-scene="burst" aria-hidden="true"></div>
+    <div class="box__content" data-scene="box" data-anchor="enter">
+      <h2 id="box-title">Inside Box 01: Ocean City, Maryland</h2>
+      <p class="lede">Our launch box is a day on the boardwalk: caramel corn from a copper kettle, saltwater taffy, crab seasoning for the grill and two things to keep.</p>
+      <div class="slip">
+        <table>
+          <caption><strong>Packing list</strong> Weekender box, June 2027</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Made in</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Caramel kettle corn, 8 oz <span class="slip__maker">Wexley’s Kettle Corn</span></th><td>Ocean City, MD</td></tr>
+            <tr><th scope="row">Saltwater taffy in 12 flavors <span class="slip__maker">Boardwalk Pull Co.</span></th><td>Ocean City, MD</td></tr>
+            <tr><th scope="row">Crab-shack seasoning <span class="slip__maker">Assateague Spice House</span></th><td>Berlin, MD</td></tr>
+            <tr><th scope="row">Sea-glass coaster <span class="slip__maker">Tideline Studio</span></th><td>Ocean City, MD</td></tr>
+            <tr><th scope="row">Watercolor boardwalk postcards (6) <span class="slip__maker">Pier Light Prints</span></th><td>Ocean City, MD</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Also inside: a boardwalk map and the maker zine.</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="box__more"><a href="boxes.html#ocean-city">See the full Ocean City box</a> or <a href="boxes.html">browse all twelve cities</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section route" id="cities" data-scene="out" data-anchor="enter" aria-labelledby="route-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="route-title">Twelve cities, one each month</h2>
+      <p class="lede">The first season starts on the Atlantic boardwalk in June 2027 and ends by the lakes of Minneapolis in May 2028.</p>
+    </div>
+    <div class="route__grid">
+      <div class="route__map">
+        <!-- include: route-map.svg -->
+      </div>
+      <ol class="route__list">
+        <!-- render: route-list -->
       </ol>
-      <div class="feat__legend" aria-hidden="true"><span>Fresh<br>T = 10</span><span>Snackable<br>T = 1</span><span>Stale<br>T = 0.1</span></div>
-      <p class="feat__count mono" aria-hidden="true"><span data-feat-n>01</span> / 04</p>
-      <p class="feat__credit mono" data-feat-credit></p>
     </div>
   </div>
-  <svg class="visually-hidden" aria-hidden="true" focusable="false">
-    <filter id="thermal" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"/>
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues="0.05 0.35 0.75 0.95 1 1"/>
-        <feFuncG type="table" tableValues="0.02 0.05 0.12 0.45 0.8 1"/>
-        <feFuncB type="table" tableValues="0.25 0.55 0.45 0.12 0.2 0.85"/>
-      </feComponentTransfer>
-    </filter>
-  </svg>
 </section>
 
-<!-- BURST =============================================================== -->
-<section class="burst" data-scene="burst" aria-labelledby="burst-title">
-  <div class="sticky burst__inner">
-    <p class="eyebrow eyebrow--plain mono reveal">Box No. 01 · June</p>
-    <h2 id="burst-title" class="burst__title title-display" data-reveal>
-      <span class="split-line"><span>Pop it</span></span>
-      <span class="split-line"><span style="--d:.1s">open.</span></span>
-    </h2>
+<section class="section makers-home" aria-labelledby="makers-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <h2 id="makers-title">The people who fill your box</h2>
+        <p class="lede">Every maker is a small business with fewer than 50 people, working within 50 miles of the city we feature.</p>
+      </div>
+      <a class="btn btn--secondary" href="makers.html">Meet all twelve makers</a>
+    </div>
+    <div class="grid-3">
+      <!-- render: maker-cards wexleys bywater music-row-paper -->
+    </div>
   </div>
 </section>
 
-<!-- INSIDE THE BOX ====================================================== -->
-<section class="inside" data-scene="inside" aria-labelledby="inside-title">
-  <div class="wrap inside__wrap">
-    <div class="inside__panel">
-      <p class="eyebrow eyebrow--accent reveal">Inside the launch box</p>
-      <h2 id="inside-title" class="title-caps inside__title" data-reveal>
-        <span class="split-line"><span>A beach day,</span></span>
-        <span class="split-line"><span style="--d:.08s">packed flat.</span></span>
-      </h2>
-      <figure class="inside__photo reveal">
-        <img src="assets/img/photos/taffy.webp" width="1000" height="666" loading="lazy" alt="A pile of colorful wrapped saltwater taffy">
-        <figcaption>Photo: Sean Freese, CC BY 2.0, via Wikimedia Commons</figcaption>
+<section class="section plans-home" id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <h2 id="plans-title">Pick a plan</h2>
+        <p class="lede">Every plan ships free anywhere in the U.S. Pay for the year and save about 15%.</p>
+      </div>
+      <fieldset class="segmented" data-billing>
+        <legend class="visually-hidden">Billing</legend>
+        <input type="radio" name="billing" id="bill-monthly" value="monthly" checked>
+        <label for="bill-monthly">Monthly</label>
+        <input type="radio" name="billing" id="bill-yearly" value="yearly">
+        <label for="bill-yearly">Yearly <span class="save">save 15%</span></label>
+      </fieldset>
+    </div>
+    <div class="plans-grid" data-plans>
+      <!-- render: plan-cards -->
+    </div>
+    <p class="plans-home__more"><a href="plans.html">Compare plans in detail</a> or <a href="plans.html#gift">give Marlowby as a gift</a>.</p>
+  </div>
+</section>
+
+<section class="section reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="reviews-title">What our test subscribers said</h2>
+      <p class="lede">Before launch, 200 families, teachers and gift-givers tried a pilot of the Ocean City box.</p>
+    </div>
+    <div class="grid-3">
+      <figure class="review">
+        <blockquote><p>We opened it at the kitchen table and ended up planning a trip to Ocean City. My kids still argue about the best taffy flavor.</p></blockquote>
+        <figcaption><strong>Priya N.</strong> Columbus, Ohio, Weekender</figcaption>
       </figure>
-      <ul class="inside__list">
-        <li class="reveal">
-          <span class="mono text-orange">01</span>
-          <div><strong>Caramel Popcorn, 10 oz</strong><span>Fisher’s Popcorn · Ocean City, MD</span></div>
-          <span class="tag">Star item</span>
-        </li>
-        <li class="reveal">
-          <span class="mono text-orange">02</span>
-          <div><strong>Saltwater taffy, 12 flavors</strong><span>Boardwalk Pull Co. · Ocean City, MD</span></div>
-        </li>
-        <li class="reveal">
-          <span class="mono text-orange">03</span>
-          <div><strong>Crab-shack seasoning blend</strong><span>Assateague Spice House · Berlin, MD</span></div>
-        </li>
-        <li class="reveal">
-          <span class="mono text-orange">04</span>
-          <div><strong>Sea-glass tumbled coaster</strong><span>Tideline Studio · Ocean City, MD</span></div>
-        </li>
-        <li class="reveal">
-          <span class="mono text-orange">05</span>
-          <div><strong>Boardwalk map &amp; postcard set</strong><span>Illustrated by the Marlowby city team</span></div>
-        </li>
-      </ul>
-      <a class="btn btn--ghost reveal" href="boxes.html#ocean-city">See the full box</a>
+      <figure class="review">
+        <blockquote><p>My fourth graders used the map and the maker zine for a whole week of social studies. Then they wrote thank-you letters to the taffy shop.</p></blockquote>
+        <figcaption><strong>Daniel R.</strong> Tucson, Arizona, Local plan for classrooms</figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote><p>I sent it to my grandmother, who grew up near the boardwalk. She called the day it arrived and told me stories for an hour.</p></blockquote>
+        <figcaption><strong>Sam K.</strong> Portland, Oregon, gift subscription</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- GIFT NOTE (interactive) =========================================== -->
-<section class="note section" data-scene="out" aria-labelledby="note-title">
-  <div class="wrap note__wrap">
-    <div class="note__copy">
-      <p class="eyebrow eyebrow--accent reveal">Gift-ready, every month</p>
-      <h2 id="note-title" class="title-caps note__title" data-reveal>
-        <span class="split-line"><span>Handwritten</span></span>
-        <span class="split-line"><span style="--d:.08s">tag technology.</span></span>
-      </h2>
-      <p class="reveal">Type a message and we tuck it into the box on a hand-lettered tag. Flip it over to see the back. (It’s a tag. It flips. That’s the technology.)</p>
-      <form class="note__form reveal" data-note action="#" novalidate>
-        <label for="note-input" class="mono caps">Your gift message</label>
-        <div class="note__row">
-          <input id="note-input" name="note" type="text" maxlength="70" autocomplete="off" placeholder="Happy birthday! Tastes like summer.">
-          <button class="btn btn--orange" type="submit">Flip the tag</button>
-        </div>
-        <p class="note__count mono" aria-live="polite"><span data-note-count>0</span> / 70</p>
-      </form>
-    </div>
-    <div class="note__scene" aria-hidden="true">
-      <div class="gtag" data-tag>
-        <div class="gtag__face gtag__front">
-          <span class="gtag__hole"></span>
-          <span class="mono caps">Marlowby · Box No. 01</span>
-          <strong class="title-caps">A little something from Ocean City</strong>
-          <span class="gtag__from mono caps">Flip me →</span>
-        </div>
-        <div class="gtag__face gtag__back">
-          <span class="gtag__hole"></span>
-          <p class="gtag__msg" data-tag-msg>Happy birthday! Tastes like summer.</p>
-          <span class="gtag__from mono caps">— with love, via Marlowby</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LOOK CLOSER (magnifier) ============================================= -->
-<section class="lens section" aria-labelledby="lens-title">
+<section class="section kraft money" id="money" aria-labelledby="money-title">
   <div class="wrap">
-    <div class="lens__head">
-      <p class="eyebrow eyebrow--accent reveal">Precision sourcing, zero drama</p>
-      <h2 id="lens-title" class="title-caps lens__title" data-reveal>
-        <span class="split-line"><span>Look closer.</span></span>
-      </h2>
-      <p class="reveal">Every maker in a box is within 50 miles of the featured city. Move over the boardwalk to see where Box No. 01 comes from.</p>
+    <div class="section-head">
+      <h2 id="money-title">Where your $49 goes</h2>
+      <p class="lede">We pay makers their full wholesale price before a box ships, and $2.50 from every Weekender box goes to a community group in that month’s city.</p>
     </div>
-    <figure class="lens__figure reveal" data-lens>
-      <img src="assets/img/photos/ocean-city.webp" width="1000" height="607" loading="lazy" alt="Shops along the Ocean City boardwalk, where several Box No. 01 makers sell their goods">
-      <span class="lens__glass" aria-hidden="true"></span>
-      <span class="lens__pin" style="--x:22%;--y:58%"><b>Fisher’s Popcorn</b> caramel corn</span>
-      <span class="lens__pin" style="--x:58%;--y:40%"><b>Boardwalk Pull Co.</b> saltwater taffy</span>
-      <span class="lens__pin" style="--x:80%;--y:70%"><b>Tideline Studio</b> sea-glass coaster</span>
-      <figcaption>Photo: David, CC BY 2.0, via Wikimedia Commons</figcaption>
-    </figure>
-    <p class="lens__hint mono caps" aria-hidden="true">Move your cursor or finger over the photo</p>
-  </div>
-</section>
-
-<!-- LOCAL (big word, dark) ========================================== -->
-<section class="local" data-progress data-dark aria-labelledby="local-title">
-  <div class="local__stage">
-    <p class="mono caps local__pre">100% small business</p>
-    <h2 id="local-title" class="local__word title-display"><span class="local__small mono caps">Main-street</span>local</h2>
-    <p class="local__copy">Every box keeps a main street open. No warehouses, no knock-offs, no “inspired by.” Just people who make things, paid fairly for making them.</p>
-  </div>
-  <div class="wrap">
-    <dl class="stats stats--dark">
-      <div class="reveal"><dt class="mono caps">Of each box price goes straight to makers</dt><dd><span data-count="60">60</span>%</dd></div>
-      <div class="reveal" style="--d:.1s"><dt class="mono caps">Small businesses in our first year</dt><dd><span data-count="60">60</span>+</dd></div>
-      <div class="reveal" style="--d:.2s"><dt class="mono caps">Miles from the city, max, for any item</dt><dd><span data-count="50">50</span></dd></div>
-    </dl>
-    <a class="btn btn--orange reveal" href="about.html">Read our mission</a>
-  </div>
-</section>
-
-<!-- REVIEWS (testimonials) ============================================ -->
-<section class="testi" data-scene="reviews" data-anchor="top" aria-labelledby="reviews-title">
-  <span class="testi__mark" data-scene="reviews" data-anchor="top" aria-hidden="true"></span>
-  <div class="testi__hero wrap">
-    <h2 id="reviews-title" class="title-caps testi__title" data-reveal>
-      <span class="split-line"><span>People all around</span></span>
-      <span class="split-line"><span style="--d:.08s">the country love</span></span>
-      <span class="split-line"><span style="--d:.16s">Marlowby</span></span>
-    </h2>
-    <p class="testi__lede reveal">Don’t take our word for it. We sent the launch box to 120 beta testers in 31 states. Here’s what they said after living with it.</p>
-  </div>
-  <div class="wrap">
-    <p class="testi__head caps"><span>Ratings &amp; reviews</span><span class="mono">Beta reviews [120]</span><span class="mono text-orange">[4.9 / 5]</span></p>
-    <ul class="testi__list">
-      <li class="testi__row reveal">
-        <div class="testi__quote">
-          <p class="testi__stars"><span role="img" aria-label="5 out of 5 stars">★★★★★</span> <span class="mono">[5/5]</span></p>
-          <blockquote>“I’ve never been to Ocean City, but now I know exactly which popcorn stand I’m going to <em>first</em>.”</blockquote>
-          <p class="testi__who caps"><b>Maya T.</b><br>Weekender · Phoenix, AZ</p>
-        </div>
-        <figure class="testi__pic" data-photo="nashville"></figure>
-      </li>
-      <li class="testi__row reveal">
-        <div class="testi__quote">
-          <p class="testi__stars"><span role="img" aria-label="5 out of 5 stars">★★★★★</span> <span class="mono">[5/5]</span></p>
-          <blockquote>“The maker stories are the best part. I ordered more taffy the <em>same night</em>.”</blockquote>
-          <p class="testi__who caps"><b>Jordan R.</b><br>Day Trip · Columbus, OH</p>
-        </div>
-        <figure class="testi__pic" data-photo="letterpress"></figure>
-      </li>
-      <li class="testi__row reveal">
-        <div class="testi__quote">
-          <p class="testi__stars"><span role="img" aria-label="5 out of 5 stars">★★★★★</span> <span class="mono">[5/5]</span></p>
-          <blockquote>“We use the Local box in my 5th-grade class. Every month is a new <em>geography lesson</em>.”</blockquote>
-          <p class="testi__who caps"><b>Ms. Alvarez</b><br>Local · San Jose, CA</p>
-        </div>
-        <figure class="testi__pic" data-photo="santa-fe"></figure>
-      </li>
-      <li class="testi__row reveal">
-        <div class="testi__quote">
-          <p class="testi__stars"><span role="img" aria-label="4.5 out of 5 stars">★★★★½</span> <span class="mono">[4.5/5]</span></p>
-          <blockquote>“My grandpa called me just to talk about the <em>crab seasoning</em>.”</blockquote>
-          <p class="testi__who caps"><b>Sam K.</b><br>Gift subscriber · Denver, CO</p>
-        </div>
-        <figure class="testi__pic" data-photo="new-orleans"></figure>
-      </li>
+    <div class="money__bar" role="img" aria-label="Of a $49 Weekender box: $24.00 to makers, $8.50 to shipping, $3.50 to packaging, $2.50 to a local community fund and $10.50 to running Marlowby.">
+      <span style="flex:24;background:var(--marigold)"></span>
+      <span style="flex:8.5;background:var(--postal)"></span>
+      <span style="flex:3.5;background:#8a6a3e"></span>
+      <span style="flex:2.5;background:var(--green)"></span>
+      <span style="flex:10.5;background:var(--ink-2)"></span>
+    </div>
+    <ul class="money__legend">
+      <li><i style="background:var(--marigold)"></i><div><strong>$24.00</strong><span>to the makers</span></div></li>
+      <li><i style="background:var(--postal)"></i><div><strong>$8.50</strong><span>for shipping</span></div></li>
+      <li><i style="background:#8a6a3e"></i><div><strong>$3.50</strong><span>for recycled packaging</span></div></li>
+      <li><i style="background:var(--green)"></i><div><strong>$2.50</strong><span>to a local community fund</span></div></li>
+      <li><i style="background:var(--ink-2)"></i><div><strong>$10.50</strong><span>to run Marlowby</span></div></li>
     </ul>
+    <p class="money__more"><a href="about.html">Read about our mission</a></p>
   </div>
 </section>
 
-<!-- CITIES ============================================================== -->
-<section class="cities" data-scene="out" aria-labelledby="cities-title">
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Ocean City</span><span>New Orleans</span><span>Santa Fe</span><span>Portland</span><span>Nashville</span><span>Chicago</span><span>San Antonio</span><span>Seattle</span><span>Savannah</span><span>Detroit</span><span>Honolulu</span><span>Minneapolis</span>
-      <span>Ocean City</span><span>New Orleans</span><span>Santa Fe</span><span>Portland</span><span>Nashville</span><span>Chicago</span><span>San Antonio</span><span>Seattle</span><span>Savannah</span><span>Detroit</span><span>Honolulu</span><span>Minneapolis</span>
-    </div>
-  </div>
-  <div class="cities__pin">
-    <div class="cities__sticky">
-      <div class="wrap cities__head">
-        <div>
-          <p class="eyebrow eyebrow--accent reveal">Featured cities</p>
-          <h2 id="cities-title" class="title-caps cities__title" data-reveal>
-            <span class="split-line"><span>Twelve months,</span></span>
-            <span class="split-line"><span style="--d:.08s">twelve cities.</span></span>
-          </h2>
-        </div>
-        <a class="btn btn--ghost reveal" href="boxes.html">Browse every box</a>
-      </div>
-      <div class="cities__track" data-cities></div>
-    </div>
-  </div>
-</section>
-
-<!-- PLANS =============================================================== -->
-<section class="section plans-teaser" aria-labelledby="plans-title">
-  <div class="wrap">
-    <div class="choose">
-      <div class="choose__ring" aria-hidden="true"></div>
-      <h2 id="plans-title" class="choose__title">
-        <span class="mono caps">Choose your</span>
-        <span class="title-display">Marlowby</span>
-      </h2>
-      <p class="choose__sub reveal">Three plans. Every one ships a whole city. Pick how far you want to go.</p>
-    </div>
-    <div class="picker" data-plan-picker>
-      <div class="picker__tabs" role="tablist" aria-label="Subscription plans"></div>
-      <div class="picker__panels"></div>
-    </div>
-  </div>
-</section>
-
-<!-- OPEN SOURCES ====================================================== -->
-<section class="cite section" aria-labelledby="cite-title">
-  <div class="wrap cite__wrap">
+<section class="section faq-home" aria-labelledby="faq-title">
+  <div class="wrap faq-home__grid">
     <div>
-      <p class="eyebrow eyebrow--accent reveal">Open-source snacking</p>
-      <h2 id="cite-title" class="title-caps cite__title" data-reveal>
-        <span class="split-line"><span>Read the</span></span>
-        <span class="split-line"><span style="--d:.08s">sources</span></span>
-      </h2>
-      <p class="reveal">Every photo, font, library and AI tool behind this site is credited. If you write about us, cite us like this.</p>
-      <a class="btn btn--ghost reveal" href="works-cited.html">Open works cited</a>
+      <h2 id="faq-title">Questions</h2>
+      <p class="muted">More answers on the <a href="plans.html#faq">plans page</a>.</p>
     </div>
-    <figure class="cite__card reveal">
-      <figcaption class="caps"><span>Cite this website</span><button class="cite__copy" type="button" data-copy-cite>Copy</button></figcaption>
-      <pre><code data-cite>Marlowby Team. “Marlowby: Explore Your City, One Box
-  at a Time.” <i>Marlowby</i>, 2027,
-  marlowby.example/index.html.</code></pre>
-    </figure>
+    <div class="faq">
+      <details>
+        <summary>When will my box arrive?</summary>
+        <div class="faq__a"><p>Boxes ship on the 10th of each month and arrive by the 15th almost everywhere in the U.S. Order by the 1st to get that month’s box.</p></div>
+      </details>
+      <details>
+        <summary>Can I skip a month or cancel?</summary>
+        <div class="faq__a"><p>Yes. Skip or cancel from your account before the 1st and you won’t be charged for that month. If you cancel a yearly plan, we refund the boxes that haven’t shipped.</p></div>
+      </details>
+      <details>
+        <summary>Can I give Marlowby as a gift?</summary>
+        <div class="faq__a"><p>Yes. Gift subscriptions run for 3, 6 or 12 months and come with a handwritten note from you. <a href="plans.html#gift">See gift options</a>.</p></div>
+      </details>
+      <details>
+        <summary>What if someone in my home has a food allergy?</summary>
+        <div class="faq__a"><p>Every item’s ingredients and allergens are listed on our site before the box ships. Tell us about allergies when you sign up and we’ll swap any item that isn’t safe for you, at no cost.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
-<!-- PAGE CHROME: progress rail + preloader ============================== -->
-<nav class="rail" aria-label="Homepage sections">
-  <ol>
-    <li><a href="#hero-title" data-rail="hero">Intro</a></li>
-    <li><a href="#reel-title" data-rail="reel">Gifts</a></li>
-    <li><a href="#how-title" data-rail="how">How</a></li>
-    <li><a href="#inside-title" data-rail="inside">The box</a></li>
-    <li><a href="#reviews-title" data-rail="reviews">Reviews</a></li>
-    <li><a href="#cities-title" data-rail="cities">Cities</a></li>
-    <li><a href="#plans-title" data-rail="plans">Plans</a></li>
-  </ol>
-  <span class="rail__bar" aria-hidden="true"><span class="rail__fill"></span></span>
-</nav>
-<div class="scroll-cue caps" aria-hidden="true"><span class="scroll-cue__dot"></span>Scroll to continue</div>
-<div class="preloader" aria-hidden="true"><span class="preloader__n mono">00</span><span class="preloader__word title-display">Marlowby</span></div>
+<section class="section closing-home" aria-labelledby="closing-title">
+  <div class="wrap closing">
+    <h2 id="closing-title">Your first city is Ocean&nbsp;City, Maryland.</h2>
+    <p class="lede">Order by June 1, 2027, and Box 01 ships on June 10.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="subscribe.html">Start my subscription</a>
+      <a class="btn btn--secondary" href="subscribe.html?gift=1">Give a box as a gift</a>
+    </div>
+  </div>
+</section>

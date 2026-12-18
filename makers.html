@@ -3,86 +3,262 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Makers · Marlowby</title>
-  <meta name="description" content="Meet the small businesses, farmers and artists behind every Marlowby box, and read the story of how they make what they make.">
-  <meta name="theme-color" content="#fbf3e6">
-  <meta property="og:title" content="The Makers · Marlowby">
-  <meta property="og:description" content="Meet the small businesses, farmers and artists behind every Marlowby box, and read the story of how they make what they make.">
+  <title>The makers | Marlowby</title>
+  <meta name="description" content="Meet the twelve small businesses at the heart of Marlowby’s 2027–28 season, from a kettle corn stand in Ocean City to a knitting circle in Minneapolis.">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="canonical" href="https://moneymonke17.github.io/cswmarlowby/makers.html">
+  <meta property="og:site_name" content="Marlowby">
+  <meta property="og:title" content="The makers | Marlowby">
+  <meta property="og:description" content="Meet the twelve small businesses at the heart of Marlowby’s 2027–28 season, from a kettle corn stand in Ocean City to a knitting circle in Minneapolis.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moneymonke17.github.io/cswmarlowby/makers.html">
+  <meta property="og:image" content="https://moneymonke17.github.io/cswmarlowby/assets/img/og-image.jpg">
+  <meta property="og:image:alt" content="The Marlowby logo and the words “Explore your city, one box at a time,” next to a bag of Wexley’s caramel kettle corn on the Ocean City boardwalk">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script type="module" src="assets/js/site.js"></script>
   <script type="module" src="assets/js/makers.js"></script>
 </head>
 <body class="page-makers">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-  <a class="logo" href="index.html" aria-label="Marlowby home">
-    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 10 16 4l12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="10" r="2.2" fill="#ff6a1f"/></svg>
-    Marlowby
-  </a>
-  <nav class="nav" aria-label="Main">
-    <ul class="nav-list" id="nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="boxes.html">City Boxes</a></li>
-      <li><a href="makers.html" aria-current="page">Makers</a></li>
-      <li><a href="plans.html">Plans</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="subscribe.html">Subscribe</a></li>
-    </ul>
-    <button class="nav-search-btn" type="button" data-open-search aria-label="Search the site (press /)">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
-      <span class="label">Search</span>
-    </button>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span>Menu</span></button>
-  </nav>
+  <div class="wrap site-header__inner">
+    <a class="logo" href="index.html" aria-label="Marlowby, home page">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f2b035"/><circle cx="16" cy="16" r="11.6" fill="none" stroke="#1f242c" stroke-width="1.3"/><path d="M10.6 20.6v-9.2l5.4 6.1 5.4-6.1v9.2" fill="none" stroke="#1f242c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Marlowby
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="boxes.html">City boxes</a></li>
+        <li><a href="makers.html" aria-current="page">Makers</a></li>
+        <li><a href="plans.html">Plans</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-list__cta"><a class="btn btn--primary btn--block" href="subscribe.html">Subscribe</a></li>
+      </ul>
+      <button class="search-btn" type="button" data-open-search aria-label="Search the site">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="label">Search</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="btn btn--primary btn--sm nav-subscribe" href="subscribe.html">Subscribe</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span class="bars" aria-hidden="true"></span><span class="menu-btn__label">Menu</span></button>
+    </nav>
+  </div>
 </header>
 
 <dialog class="search-dialog" aria-label="Search Marlowby">
   <form role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <label class="visually-hidden" for="site-search">Search cities, makers, plans and pages</label>
-    <input id="site-search" type="search" placeholder="Search cities, makers, foods…" autocomplete="off">
-    <button class="visually-hidden" type="submit">Go to first result</button>
-    <button class="close" type="button">Esc</button>
+    <input id="site-search" type="search" placeholder="Search a city, a maker or a food" autocomplete="off">
+    <button class="visually-hidden" type="submit">Go to the first result</button>
+    <button class="close" type="button">Close</button>
   </form>
   <p class="visually-hidden" role="status" aria-live="polite"></p>
   <ul class="search-results"></ul>
 </dialog>
 
 <main id="main">
-<section class="page-hero wrap" aria-labelledby="page-title">
-  <span class="page-hero__no" aria-hidden="true">60+</span>
-  <p class="eyebrow eyebrow--accent reveal">The makers</p>
-  <h1 id="page-title" data-reveal>
-    <span class="split-line"><span>Real people.</span></span>
-    <span class="split-line"><span style="--d:.08s"><em>Small</em> batches.</span></span>
-  </h1>
-  <p class="lede reveal">Every box is built around the people who keep a city interesting: bakers, roasters, potters, printers and families who have been doing it for generations. Here are the headliners from each box.</p>
+<div class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><span aria-current="page">Makers</span></li>
+    </ol>
+  </nav>
+  <h1>Meet the makers</h1>
+  <p class="lede">Every item in a Marlowby box comes from a small business: fewer than 50 people, working within 50 miles of the city we feature. These are the twelve makers our city team visited for the 2027–28 season, one for each box.</p>
+</div>
+
+<section class="section--tight wrap" aria-label="Featured makers">
+  <ol class="maker-list">
+    <li class="maker-entry" id="wexleys">
+  <div class="tag tag--tilt-l" aria-hidden="true"><div class="hangtag mark-serif" style="--tag-bg:#f3e6cf;--tag-ink:#a8322a"><span class="hangtag__name">Wexley’s</span><span class="hangtag__rule"></span><span class="hangtag__sub">Kettle corn since 1978<br>Ocean City, Maryland</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="wexleys-name">
+    <h2 id="wexleys-name">Wexley’s Kettle Corn</h2>
+    <p class="maker__meta">Kettle corn in Ocean City, Maryland, since 1978</p>
+    <p>Ruth’s mother opened a popcorn stand on the boardwalk in 1978 with one copper kettle. The family still stirs every batch by hand with real butter and cane sugar, then tosses it with sea salt while it’s warm.</p>
+    <figure class="maker__quote"><blockquote><p>If you can’t smell it from the Ferris wheel, it isn’t done yet.</p></blockquote><figcaption>Ruth and Dale Wexley</figcaption></figure>
+    <p class="maker-entry__box">In Box 01: <a href="boxes.html#ocean-city">Ocean City, June 2027</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="bywater">
+  <div class="tag" aria-hidden="true"><div class="hangtag mark-wide" style="--tag-bg:#22324f;--tag-ink:#f3e6cf"><span class="hangtag__name">Bywater Roasting</span><span class="hangtag__rule"></span><span class="hangtag__sub">Coffee and chicory since 2016<br>New Orleans, Louisiana</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="bywater-name">
+    <h2 id="bywater-name">Bywater Roasting</h2>
+    <p class="maker__meta">Coffee and chicory in New Orleans, Louisiana, since 2016</p>
+    <p>A two-person roastery in a converted shotgun house. They blend roasted chicory root into a dark roast the way the city has made its coffee for generations.</p>
+    <figure class="maker__quote"><blockquote><p>Coffee should taste like the neighborhood it came from.</p></blockquote><figcaption>Andre and Lise Batiste</figcaption></figure>
+    <p class="maker-entry__box">In Box 02: <a href="boxes.html#new-orleans">New Orleans, July 2027</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="cerrillos">
+  <div class="tag tag--tilt-r" aria-hidden="true"><div class="hangtag mark-light" style="--tag-bg:#c9d6cf;--tag-ink:#2d4a45"><span class="hangtag__name">Cerrillos Clay</span><span class="hangtag__rule"></span><span class="hangtag__sub">Ceramics since 2011<br>Madrid, New Mexico</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="cerrillos-name">
+    <h2 id="cerrillos-name">Cerrillos Clay</h2>
+    <p class="maker__meta">Ceramics in Madrid, New Mexico, since 2011</p>
+    <p>Marisol digs her own clay in the hills outside Madrid and glazes every cup in the colors of the high desert. No two cups in the Santa Fe box are the same.</p>
+    <figure class="maker__quote"><blockquote><p>The desert does the designing. I just fire it.</p></blockquote><figcaption>Marisol Ortiz</figcaption></figure>
+    <p class="maker-entry__box">In Box 03: <a href="boxes.html#santa-fe">Santa Fe, August 2027</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="casco-bay">
+  <div class="tag" aria-hidden="true"><div class="hangtag mark-serif" style="--tag-bg:#d8e3ec;--tag-ink:#2a4f7a"><span class="hangtag__name">Casco Bay</span><span class="hangtag__rule"></span><span class="hangtag__sub">Preserves since 1994<br>Portland, Maine</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="casco-bay-name">
+    <h2 id="casco-bay-name">Casco Bay Preserves</h2>
+    <p class="maker__meta">Jams and preserves in Portland, Maine, since 1994</p>
+    <p>A family kitchen that buys wild blueberries straight from Down East growers and cooks them in copper pots, 40 jars at a time.</p>
+    <figure class="maker__quote"><blockquote><p>Small berries have the most flavor. Ask anyone in Maine.</p></blockquote><figcaption>The Pelletier family</figcaption></figure>
+    <p class="maker-entry__box">In Box 04: <a href="boxes.html#portland-me">Portland, September 2027</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="music-row-paper">
+  <div class="tag tag--tilt-r" aria-hidden="true"><div class="hangtag mark-tall" style="--tag-bg:#f1efe8;--tag-ink:#1f242c"><span class="hangtag__name">Music Row Paper</span><span class="hangtag__rule"></span><span class="hangtag__sub">Letterpress since 2009<br>Nashville, Tennessee</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="music-row-paper-name">
+    <h2 id="music-row-paper-name">Music Row Paper</h2>
+    <p class="maker__meta">Letterpress stationery in Nashville, Tennessee, since 2009</p>
+    <p>June started by printing set lists for her friends’ bands. Now her letterpress shop makes the notebooks that half the songwriters in town carry in their back pockets.</p>
+    <figure class="maker__quote"><blockquote><p>Every song on the radio started on a piece of paper.</p></blockquote><figcaption>June Calloway</figcaption></figure>
+    <p class="maker-entry__box">In Box 05: <a href="boxes.html#nashville">Nashville, October 2027</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="pilsen-cacao">
+  <div class="tag tag--tilt-l" aria-hidden="true"><div class="hangtag mark-tall" style="--tag-bg:#5b3a2e;--tag-ink:#f2d9b8"><span class="hangtag__name">Pilsen Cacao</span><span class="hangtag__rule"></span><span class="hangtag__sub">Bean-to-bar since 2018<br>Chicago, Illinois</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="pilsen-cacao-name">
+    <h2 id="pilsen-cacao-name">Pilsen Cacao</h2>
+    <p class="maker__meta">Bean-to-bar chocolate in Chicago, Illinois, since 2018</p>
+    <p>A bean-to-bar chocolate maker in the Pilsen neighborhood that buys cacao directly from farmers and wraps each bar in art by local muralists.</p>
+    <figure class="maker__quote"><blockquote><p>A good bar of chocolate tastes like two places at once.</p></blockquote><figcaption>Rafael and Ana Mendoza</figcaption></figure>
+    <p class="maker-entry__box">In Box 06: <a href="boxes.html#chicago">Chicago, November 2027</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="southtown">
+  <div class="tag" aria-hidden="true"><div class="hangtag mark-wide" style="--tag-bg:#f2c6c2;--tag-ink:#7a2140"><span class="hangtag__name">Southtown</span><span class="hangtag__rule"></span><span class="hangtag__sub">Paper arts since 2005<br>San Antonio, Texas</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="southtown-name">
+    <h2 id="southtown-name">Southtown Paper Arts</h2>
+    <p class="maker__meta">Papel picado in San Antonio, Texas, since 2005</p>
+    <p>Three sisters who hand-cut tissue paper banners from patterns their grandmother taught them, chiseling through 50 sheets at a time.</p>
+    <figure class="maker__quote"><blockquote><p>Every banner is a party that hasn’t started yet.</p></blockquote><figcaption>The Garza sisters</figcaption></figure>
+    <p class="maker-entry__box">In Box 07: <a href="boxes.html#san-antonio">San Antonio, December 2027</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="elliott-bay">
+  <div class="tag tag--tilt-r" aria-hidden="true"><div class="hangtag mark-serif" style="--tag-bg:#2f4a3a;--tag-ink:#efe6d2"><span class="hangtag__name">Elliott Bay</span><span class="hangtag__rule"></span><span class="hangtag__sub">Smokehouse since 1986<br>Seattle, Washington</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="elliott-bay-name">
+    <h2 id="elliott-bay-name">Elliott Bay Smokehouse</h2>
+    <p class="maker__meta">Smoked salmon in Seattle, Washington, since 1986</p>
+    <p>A waterfront smokehouse that uses red alder wood and a slow smoking recipe passed down through three generations of a fishing family.</p>
+    <figure class="maker__quote"><blockquote><p>Patience is the main ingredient. Alder is the second.</p></blockquote><figcaption>Tom and Grace Lindqvist</figcaption></figure>
+    <p class="maker-entry__box">In Box 08: <a href="boxes.html#seattle">Seattle, January 2028</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="tybee-weavers">
+  <div class="tag tag--tilt-l" aria-hidden="true"><div class="hangtag mark-light" style="--tag-bg:#e8d9b5;--tag-ink:#5a4a2a"><span class="hangtag__name">Tybee Weavers</span><span class="hangtag__rule"></span><span class="hangtag__sub">Seagrass baskets since 2013<br>Tybee Island, Georgia</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="tybee-weavers-name">
+    <h2 id="tybee-weavers-name">Tybee Weavers</h2>
+    <p class="maker__meta">Weaving in Tybee Island, Georgia, since 2013</p>
+    <p>Six coastal artists who meet every Tuesday to weave coasters, baskets and wall hangings from seagrass and pine needles gathered near the island.</p>
+    <figure class="maker__quote"><blockquote><p>We trade stories while we weave. Some of them end up in the baskets.</p></blockquote><figcaption>A collective of six weavers</figcaption></figure>
+    <p class="maker-entry__box">In Box 09: <a href="boxes.html#savannah">Savannah, February 2028</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="motor-city-ink">
+  <div class="tag" aria-hidden="true"><div class="hangtag mark-wide" style="--tag-bg:#1f242c;--tag-ink:#f2b035"><span class="hangtag__name">Motor City Ink</span><span class="hangtag__rule"></span><span class="hangtag__sub">Screen prints since 2012<br>Detroit, Michigan</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="motor-city-ink-name">
+    <h2 id="motor-city-ink-name">Motor City Ink</h2>
+    <p class="maker__meta">Screen printing in Detroit, Michigan, since 2012</p>
+    <p>A print shop in an old auto-parts warehouse that makes posters for Detroit venues and festivals, and now a two-color print for every Marlowby subscriber.</p>
+    <figure class="maker__quote"><blockquote><p>Built in Detroit. Pulled by hand, one color at a time.</p></blockquote><figcaption>Darnell Hughes and crew</figcaption></figure>
+    <p class="maker-entry__box">In Box 10: <a href="boxes.html#detroit">Detroit, March 2028</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="manoa">
+  <div class="tag tag--tilt-r" aria-hidden="true"><div class="hangtag mark-serif" style="--tag-bg:#d9e4c8;--tag-ink:#3c5a2a"><span class="hangtag__name">Mānoa</span><span class="hangtag__rule"></span><span class="hangtag__sub">Coffee farm since 2003<br>Honolulu, Hawaiʻi</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="manoa-name">
+    <h2 id="manoa-name">Mānoa Coffee Farm</h2>
+    <p class="maker__meta">Coffee in Honolulu, Hawaiʻi, since 2003</p>
+    <p>A small farm in the misty Mānoa Valley that hand-picks ripe coffee cherries and roasts them a few hundred pounds at a time.</p>
+    <figure class="maker__quote"><blockquote><p>Grown in the rain, roasted in the sun.</p></blockquote><figcaption>Keoni and Mei Kahale</figcaption></figure>
+    <p class="maker-entry__box">In Box 11: <a href="boxes.html#honolulu">Honolulu, April 2028</a></p>
+  </article>
+</li>
+<li class="maker-entry" id="lake-harriet">
+  <div class="tag tag--tilt-l" aria-hidden="true"><div class="hangtag mark-light" style="--tag-bg:#d6d9ea;--tag-ink:#2e3566"><span class="hangtag__name">Lake Harriet Knits</span><span class="hangtag__rule"></span><span class="hangtag__sub">Knitwear since 2015<br>Minneapolis, Minnesota</span></div></div>
+  <article class="maker-entry__text" aria-labelledby="lake-harriet-name">
+    <h2 id="lake-harriet-name">Lake Harriet Knits</h2>
+    <p class="maker__meta">Knitwear in Minneapolis, Minnesota, since 2015</p>
+    <p>A weekly knitting circle of retirees and college students who make mittens from Minnesota wool, built to last through a real Midwest winter.</p>
+    <figure class="maker__quote"><blockquote><p>If they survive January here, they’ll survive anything.</p></blockquote><figcaption>A knitting circle of 14</figcaption></figure>
+    <p class="maker-entry__box">In Box 12: <a href="boxes.html#minneapolis">Minneapolis, May 2028</a></p>
+  </article>
+</li>
+  </ol>
 </section>
 
-<section class="wrap section--tight" aria-labelledby="makers-title">
-  <h2 id="makers-title" class="visually-hidden">Featured makers</h2>
-  <div class="toolbar">
-    <div class="chips" role="group" aria-label="Filter makers by craft" data-crafts></div>
-    <p class="result-count" role="status" aria-live="polite" data-count></p>
+<section class="section kraft" aria-labelledby="rules-title">
+  <div class="wrap rules">
+    <div>
+      <h2 id="rules-title">How we work with makers</h2>
+    </div>
+    <ul class="rules__list">
+      <li>
+        <h3>Small and close to home</h3>
+        <p>Fewer than 50 people, and everything is made within 50 miles of the city we feature.</p>
+      </li>
+      <li>
+        <h3>Paid when we order</h3>
+        <p>We pay the full wholesale price when we place the order, not after the box sells. We never ask makers to discount for exposure.</p>
+      </li>
+      <li>
+        <h3>Credit on every item</h3>
+        <p>Each item ships with the maker’s name, their story and where to find them, so subscribers can buy from them again.</p>
+      </li>
+    </ul>
   </div>
-  <div class="makers" data-makers></div>
 </section>
 
-<section class="section wrap" aria-labelledby="become-title">
-  <div class="two-col">
-    <h2 id="become-title" class="reveal">Make something your city loves?</h2>
-    <div class="stack-md">
-      <p class="reveal">We’re always looking for makers for future boxes. If you run a small business with fewer than 50 employees and make or grow your products locally, we’d love to taste your work.</p>
-      <ul class="criteria reveal">
-        <li><div><strong>We pay up front</strong><span>Makers are paid in full when we place the order, never on consignment.</span></div></li>
-        <li><div><strong>We tell your story</strong><span>Every maker gets a page in the box zine and a link to reorder from your shop.</span></div></li>
-        <li><div><strong>We send customers back</strong><span>Subscribers can reorder favorites straight from you, all year long.</span></div></li>
-      </ul>
-      <a class="btn btn--ghost reveal" href="mailto:makers@marlowby.example">Pitch your product</a>
+<section class="section wrap" id="suggest" aria-labelledby="suggest-title">
+  <div class="suggest">
+    <div>
+      <h2 id="suggest-title">Know a maker we should visit?</h2>
+      <p class="lede">Tell us about a small business in your city. Our city leads read every suggestion when they plan the next season.</p>
+    </div>
+    <div>
+      <form class="form-card" novalidate data-suggest>
+        <div class="field">
+          <label for="s-business">Business name</label>
+          <input class="input" id="s-business" name="business" type="text" autocomplete="organization" required aria-describedby="s-business-error">
+          <p class="field__error" id="s-business-error"></p>
+        </div>
+        <div class="field">
+          <label for="s-city">City and state</label>
+          <input class="input" id="s-city" name="city" type="text" placeholder="Tulsa, OK" required aria-describedby="s-city-error">
+          <p class="field__error" id="s-city-error"></p>
+        </div>
+        <div class="field">
+          <label for="s-what">What do they make?</label>
+          <textarea class="textarea" id="s-what" name="what" rows="4" maxlength="500" required aria-describedby="s-what-error"></textarea>
+          <p class="field__error" id="s-what-error"></p>
+        </div>
+        <div class="field">
+          <label for="s-email">Your email <span class="muted">(optional)</span></label>
+          <input class="input" id="s-email" name="email" type="email" autocomplete="email" aria-describedby="s-email-hint s-email-error">
+          <p class="field__hint" id="s-email-hint">We’ll write back if we visit them.</p>
+          <p class="field__error" id="s-email-error"></p>
+        </div>
+        <div>
+          <button class="btn btn--primary" type="submit">Send suggestion</button>
+        </div>
+      </form>
+      <div class="form-done" tabindex="-1" data-suggest-done hidden>
+        <h3>Thanks for telling us about <span data-business></span>.</h3>
+        <p>Our city leads will read it when they plan the next season. This website is a student project, so nothing was actually sent.</p>
+        <p><button class="linklike" type="button" data-suggest-again>Suggest another maker</button></p>
+      </div>
     </div>
   </div>
 </section>
@@ -91,56 +267,60 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
-      <div class="footer-cta reveal" style="--d:.1s">
-        <a class="btn btn--orange btn--lg" href="subscribe.html">Start my subscription</a>
-        <form class="footer-news" data-news action="#" novalidate>
-          <label for="news-email" class="caps">Get the next city first</label>
-          <div class="footer-news__row">
-            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="footer-news__btn" type="submit" aria-label="Join the list">→</button>
-          </div>
-          <p class="footer-news__msg" role="status" aria-live="polite"></p>
-        </form>
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Marlowby, home page">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f2b035"/><circle cx="16" cy="16" r="11.6" fill="none" stroke="#1f242c" stroke-width="1.3"/><path d="M10.6 20.6v-9.2l5.4 6.1 5.4-6.1v9.2" fill="none" stroke="#1f242c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Marlowby
+        </a>
+        <p>Explore your city, one box at a time. Every month we send snacks, pantry goods and handmade things from small businesses in a different U.S. city.</p>
       </div>
+      <form class="news" data-news action="#" novalidate>
+        <label for="news-email">Hear about the next city first</label>
+        <div class="news__row">
+          <input class="input" id="news-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="news-note">
+          <button class="btn btn--primary" type="submit">Sign up</button>
+        </div>
+        <p class="news__note" id="news-note">One email a month. Unsubscribe anytime.</p>
+        <p class="news__msg" role="status" aria-live="polite"></p>
+      </form>
     </div>
     <div class="footer-cols">
       <div>
         <h2>Explore</h2>
         <ul>
           <li><a href="boxes.html">City boxes</a></li>
-          <li><a href="makers.html">Meet the makers</a></li>
+          <li><a href="makers.html">The makers</a></li>
           <li><a href="index.html#how">How it works</a></li>
         </ul>
       </div>
       <div>
         <h2>Subscribe</h2>
         <ul>
-          <li><a href="plans.html">Plans &amp; pricing</a></li>
-          <li><a href="plans.html#faq">FAQ</a></li>
-          <li><a href="subscribe.html">Sign up</a></li>
+          <li><a href="plans.html">Plans and prices</a></li>
+          <li><a href="plans.html#gift">Give a box</a></li>
+          <li><a href="subscribe.html">Start a subscription</a></li>
         </ul>
       </div>
       <div>
         <h2>Company</h2>
         <ul>
-          <li><a href="about.html">About &amp; mission</a></li>
-          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="about.html">About and mission</a></li>
+          <li><a href="about.html#team">The team</a></li>
           <li><a href="works-cited.html">Works cited</a></li>
         </ul>
       </div>
       <div>
-        <h2>Say hello</h2>
+        <h2>Help</h2>
         <ul>
-          <li><a href="mailto:hello@marlowby.example">hello@marlowby.example</a></li>
+          <li><a href="plans.html#faq">Questions and answers</a></li>
+          <li><a href="works-cited.html#accessibility">Accessibility</a></li>
           <li><button class="linklike" type="button" data-open-search>Search the site</button></li>
         </ul>
       </div>
     </div>
-    <div class="footer-word" aria-hidden="true">Marlowby</div>
     <div class="footer-legal">
-      <span>© <span data-year>2027</span> Marlowby · Explore your city, one box at a time.</span>
-      <span>Marlowby is a fictional company created for the BPA Website Design &amp; Development Team event.</span>
+      <p>© <span data-year>2027</span> Marlowby</p>
+      <p>Marlowby is a fictional company created for the BPA 365 Website Design and Development Team event. The businesses, people and reviews on this site are made up.</p>
     </div>
   </div>
 </footer>

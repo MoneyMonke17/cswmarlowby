@@ -1,66 +1,35 @@
 /* ==========================================================================
-   Marlowby — Makers page: maker profiles with a craft filter
+   Marlowby: makers page
+   The "suggest a maker" form: checks the fields, then thanks the person.
+   (This site is a student project, so nothing is sent anywhere.)
    ========================================================================== */
-import { CITIES, MAKERS } from "./data.js";
-import { photoOrMap } from "./art.js";
-import { PHOTOS } from "./photos.js";
-import { observeReveals } from "./site.js";
+import { check, clearOnInput, EMAIL } from "./forms.js";
 
-const list = document.querySelector("[data-makers]");
-const chips = document.querySelector("[data-crafts]");
-const count = document.querySelector("[data-count]");
+const form = document.querySelector("[data-suggest]");
+const done = document.querySelector("[data-suggest-done]");
 
-const groups = {
-  All: () => true,
-  Food: (m) => /popcorn|coffee|jam|chocolate|seafood|preserve/i.test(m.craft),
-  "Art & design": (m) => /ceramic|stationery|papel|screen|weav|knit/i.test(m.craft)
-};
-let active = "All";
+if (form && done) {
+  clearOnInput(form);
 
-chips.innerHTML = Object.keys(groups)
-  .map((g) => `<button class="chip" type="button" aria-pressed="${g === active}" data-group="${g}">${g}</button>`)
-  .join("");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ok = check(form, {
+      business: (v) => (v ? "" : "Enter the name of the business."),
+      city: (v) => (v ? "" : "Enter the city and state, like Tulsa, OK."),
+      what: (v) => (v ? "" : "Tell us what they make."),
+      email: (v) => (!v || EMAIL.test(v) ? "" : "Enter an email address like name@example.com, or leave it blank.")
+    });
+    if (!ok) return;
+    done.querySelector("[data-business]").textContent = form.elements.business.value.trim();
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
 
-function profile(m) {
-  const city = CITIES.find((c) => c.no === m.box);
-  const photo = PHOTOS[m.photo];
-  const art = m.real
-    ? `<img class="maker__bag" src="assets/img/bag-front.webp" width="810" height="1119" alt="Bag of caramel popcorn from ${m.name}">`
-    : photo
-      ? ""
-      : `<span class="maker__mono" aria-hidden="true">${m.name[0]}</span>`;
-  return `<article class="maker reveal" id="maker-${m.box}">
-    <div class="maker__art" style="--c1:${city.colors[0]};--c2:${city.colors[1]}">
-      ${photoOrMap(m.real ? PHOTOS[city.id] : photo, city.id, { pin: false })}
-      <a class="maker__box" href="boxes.html#${city.id}">Box ${m.box} · ${city.city}</a>
-      ${art}
-    </div>
-    <div class="maker__body">
-      <div>
-        <h3 class="maker__name">${m.name}</h3>
-        <p class="maker__where">${m.craft} · ${m.city}</p>
-      </div>
-      <p class="maker__story">${m.story}</p>
-      <blockquote>“${m.quote}”</blockquote>
-    </div>
-  </article>`;
+  done.querySelector("[data-suggest-again]").addEventListener("click", () => {
+    form.reset();
+    done.hidden = true;
+    form.hidden = false;
+    form.elements.business.focus();
+  });
 }
-
-function render() {
-  const shown = MAKERS.filter(groups[active]);
-  list.innerHTML = shown.map(profile).join("");
-  count.textContent = `${shown.length} makers`;
-  observeReveals(list);
-}
-
-chips.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-group]");
-  if (!btn) return;
-  active = btn.dataset.group;
-  chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === btn));
-  render();
-});
-
-render();
-// rendered after load, so jump to #maker-XX ourselves
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

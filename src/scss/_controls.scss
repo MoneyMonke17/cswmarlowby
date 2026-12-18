@@ -1,0 +1,141 @@
+@use "tokens" as *;
+
+// Buttons ------------------------------------------------------------------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.3rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-md);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 620;
+  font-stretch: 106%;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  &:hover { text-decoration: none; }
+  &:active { translate: 0 1px; }
+}
+.btn--primary {
+  background: var(--marigold);
+  color: var(--ink);
+  &:hover { background: var(--marigold-2); color: var(--ink); }
+}
+.btn--secondary {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+  &:hover { background: var(--ink); color: var(--paper); }
+}
+.btn--dark {
+  background: var(--ink);
+  color: var(--paper);
+  &:hover { background: #343b46; color: var(--paper); }
+}
+.btn--sm { min-height: 40px; padding: 0.45rem 0.95rem; font-size: 0.9375rem; }
+.btn--block { display: flex; width: 100%; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+// A link that looks like a plain text link but is a button element
+.linklike {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--postal);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+// Form fields --------------------------------------------------------------
+.field {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  > label, > .label { font-weight: 600; font-size: var(--fs-sm); }
+}
+.field > p { margin: 0; }
+.field__hint { font-size: 0.875rem; color: var(--ink-2); }
+.field__error {
+  font-size: 0.875rem;
+  color: var(--red);
+  font-weight: 600;
+  &:empty { display: none; }
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 0.15s ease;
+  &::placeholder { color: #7a7f89; }
+  &:hover { border-color: #a99f8b; }
+  &:focus { border-color: var(--postal); outline: 3px solid rgb(40 95 134 / 0.25); outline-offset: 0; }
+  &[aria-invalid="true"] { border-color: var(--red); }
+}
+.textarea { min-height: 7.5rem; resize: vertical; }
+.select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%231f242c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 16px;
+}
+
+// Check and radio rows
+.check {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: var(--fs-sm);
+  input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--ink); flex: none; }
+}
+
+// Segmented control built from radio buttons (monthly / yearly)
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--white);
+  margin: 0;
+  legend { padding: 0; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    color: var(--ink-2);
+  }
+  input:checked + label { background: var(--ink); color: var(--paper); }
+  input:focus-visible + label { outline: 3px solid var(--postal); outline-offset: 2px; }
+  .save { font-weight: 500; opacity: 0.85; }
+}

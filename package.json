@@ -1,0 +1,22 @@
+{
+  "name": "marlowby",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Marlowby website for the BPA 365 Website Design and Development Team event.",
+  "type": "module",
+  "scripts": {
+    "css": "sass src/scss:assets/css --no-source-map --style=expanded",
+    "css:watch": "sass src/scss:assets/css --no-source-map --style=expanded --watch",
+    "map": "node tools/map.mjs",
+    "html": "python3 tools/build.py",
+    "build": "npm run map && npm run css && npm run html",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.2",
+    "sass": "^2.1.0",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
+    "us-atlas": "^3.0.1"
+  }
+}

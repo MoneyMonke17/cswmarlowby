@@ -1,0 +1,314 @@
+@use "tokens" as *;
+
+// Route map (inline SVG from tools/map.mjs) -------------------------------
+.route-map {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font);
+}
+.route-map__land { fill: #ebe4d6; }
+.route-map__borders { fill: none; stroke: var(--paper); stroke-width: 1.2; stroke-linejoin: round; }
+.route-map__leg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.22;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 5;
+  transition: stroke-opacity 0.2s ease, stroke 0.2s ease;
+  &.is-active { stroke: var(--ink); stroke-opacity: 0.9; stroke-width: 2; stroke-dasharray: none; }
+}
+.route-map__pin {
+  cursor: pointer;
+  circle { fill: var(--ink); stroke: var(--paper); stroke-width: 2; transition: fill 0.15s ease; }
+  .route-map__no { fill: var(--white); font-size: 12px; font-weight: 700; pointer-events: none; }
+  .route-map__name {
+    fill: var(--ink);
+    font-size: 18px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: #ebe4d6;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  &:hover circle, &.is-active circle { fill: var(--marigold); }
+  &:hover .route-map__no, &.is-active .route-map__no { fill: var(--ink); }
+}
+
+// Pin labels are too small to read on phones; the page lists the cities
+@include down($bp-sm) {
+  .route-map__name { display: none; }
+  .route-map__pin circle { r: 14px; }
+  .route-map__no { font-size: 14px; }
+}
+
+// Photo with a credit line -------------------------------------------------
+.photo {
+  img { width: 100%; border-radius: var(--r-md); object-fit: cover; }
+  figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--ink-2); }
+}
+
+// Hang tag: each maker's mark, set in type --------------------------------
+// The tag hangs from a short piece of twine (the .tag wrapper's ::before).
+// Sizes are in em, so a smaller font-size on .tag makes a smaller tag.
+.tag {
+  position: relative;
+  width: 100%;
+  max-width: 13.75em;
+  padding-top: 1.5em;
+  font-size: 1rem;
+  &::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 0.75px);
+    top: 0;
+    width: 1.5px;
+    height: 2.9em;
+    border-radius: 1px;
+    background: #a48d64;
+    z-index: 1;
+  }
+}
+.hangtag {
+  --tag-bg: #f7f3ea;
+  --tag-ink: var(--ink);
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.45em;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 3em 1.1em 1.6em;
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+  text-align: center;
+  // a tag with clipped top corners and a punched hole
+  clip-path: polygon(20% 0, 80% 0, 100% 13%, 100% 100%, 0 100%, 0 13%);
+  -webkit-mask: radial-gradient(circle at 50% 1.4em, transparent 0.45em, #000 0.5em);
+  mask: radial-gradient(circle at 50% 1.4em, transparent 0.45em, #000 0.5em);
+  transform-origin: 50% 1.4em;
+  &::before {
+    // a fine printed frame
+    content: "";
+    position: absolute;
+    inset: 2.6em 0.55em 0.55em;
+    border: 1px solid currentColor;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+.tag--tilt-l .hangtag { rotate: -2.5deg; }
+.tag--tilt-r .hangtag { rotate: 2deg; }
+.hangtag__name { font-size: 1.75em; line-height: 1.02; }
+.hangtag__sub { font-size: 0.8125em; line-height: 1.35; opacity: 0.9; }
+.hangtag__rule { width: 2.25em; height: 2px; background: currentColor; opacity: 0.6; }
+// type treatments
+.mark-serif .hangtag__name { font-family: var(--font-voice); font-style: italic; font-weight: 650; font-size: 2em; letter-spacing: -0.01em; }
+.mark-wide .hangtag__name { font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: 1.25em; letter-spacing: 0.02em; }
+.mark-tall .hangtag__name { font-weight: 800; font-stretch: 62%; text-transform: uppercase; font-size: 2.5em; line-height: 0.92; letter-spacing: 0.01em; }
+.mark-light .hangtag__name { font-weight: 300; font-stretch: 100%; text-transform: lowercase; font-size: 2em; letter-spacing: -0.02em; }
+
+// Maker profile ------------------------------------------------------------
+.maker {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  h3 { font-size: 1.375rem; }
+}
+// On tablets the cards stack in one column, so each lies on its side:
+// the tag on the left, the name and quote on the right
+@media (min-width: $bp-sm) and (max-width: ($bp-md - 0.02px)) {
+  .maker {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+    > .tag { grid-row: 1 / span 2; font-size: 0.65rem; }
+    .maker__quote { align-self: start; }
+  }
+}
+.maker__meta { font-size: var(--fs-sm); color: var(--ink-2); }
+.maker h3 a { color: inherit; text-decoration: none; }
+.maker h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.maker__quote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--marigold);
+  blockquote {
+    font-family: var(--font-voice);
+    font-style: italic;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+  }
+  figcaption { margin-top: 0.4rem; font-size: var(--fs-sm); color: var(--ink-2); }
+}
+
+// Plans --------------------------------------------------------------------
+.plans-grid {
+  display: grid;
+  gap: 1.25rem;
+  @include up($bp-md) { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+}
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+  border: 1.5px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--white);
+  :is(h2, h3) { font-size: 1.625rem; }
+  ul { padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: var(--fs-sm); }
+  li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.5rem; }
+  li::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.2rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%231f242c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+  .btn { margin-top: auto; }
+}
+.plan--featured { border-color: var(--ink); border-width: 2px; }
+.plan__badge {
+  position: absolute;
+  top: -0.9rem;
+  right: 1.25rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--marigold);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  rotate: 3deg;
+}
+.plan__desc { margin-top: 0; color: var(--ink-2); font-size: var(--fs-sm); }
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  .price__num { font-size: 3rem; font-weight: 700; font-stretch: 100%; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .price__per { color: var(--ink-2); font-size: var(--fs-sm); }
+}
+.price__note { margin-top: -0.6rem; font-size: 0.875rem; color: var(--ink-2); min-height: 1.4em; }
+
+// Comparison table ---------------------------------------------------------
+.table-scroll { overflow-x: auto; }
+.compare {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  caption { text-align: left; font-weight: 650; font-size: 1.125rem; margin-bottom: 1rem; }
+  th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { font-weight: 650; border-bottom: 2px solid var(--ink); }
+  tbody th { font-weight: 500; color: var(--ink-2); width: 30%; }
+}
+
+// Questions and answers ----------------------------------------------------
+.faq {
+  border-top: 1px solid var(--line);
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    font-weight: 600;
+    font-size: 1.125rem;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "";
+      flex: none;
+      width: 14px;
+      height: 14px;
+      background:
+        linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
+      transition: transform 0.2s ease;
+    }
+    &:hover { color: var(--postal); }
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  .faq__a { padding: 0 0 1.4rem; max-width: 42rem; color: var(--ink-2); }
+}
+
+// Review -------------------------------------------------------------------
+.review {
+  display: grid;
+  gap: 1.25rem;
+  align-content: space-between;
+  blockquote {
+    font-family: var(--font-voice);
+    font-style: italic;
+    font-size: 1.3125rem;
+    line-height: 1.45;
+  }
+  figcaption { font-size: var(--fs-sm); color: var(--ink-2); }
+  figcaption strong { display: block; color: var(--ink); }
+}
+
+// Packing slip -------------------------------------------------------------
+.slip {
+  background: var(--white);
+  border-radius: 4px;
+  box-shadow: var(--shadow-paper);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-size: var(--fs-sm);
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; padding-bottom: 0.9rem; border-bottom: 2px solid var(--ink); }
+  caption strong { display: block; font-size: 1.125rem; font-stretch: 108%; }
+  th, td { text-align: left; padding: 0.7rem 0; border-bottom: 1px dashed var(--line-2); vertical-align: top; }
+  thead th { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); padding-top: 0.75rem; }
+  td:last-child, th:last-child { text-align: right; padding-left: 1rem; }
+  tbody th { font-weight: 600; }
+  .slip__maker { display: block; font-weight: 400; color: var(--ink-2); }
+  tfoot td, tfoot td:last-child { border-bottom: 0; padding-bottom: 0; padding-left: 0; color: var(--ink-2); text-align: left; }
+}
+
+// Where the money goes -----------------------------------------------------
+.money__bar {
+  display: flex;
+  height: 3.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  gap: 2px;
+  background: var(--paper);
+  span { display: block; height: 100%; }
+}
+.money__legend {
+  display: grid;
+  gap: 0.9rem 2rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  @include up($bp-sm) { grid-template-columns: repeat(2, 1fr); }
+  @include up($bp-lg) { grid-template-columns: repeat(5, 1fr); }
+  li { display: grid; grid-template-columns: 0.875rem 1fr; gap: 0.6rem; align-items: start; font-size: var(--fs-sm); }
+  i { width: 0.875rem; height: 0.875rem; border-radius: 3px; margin-top: 0.25rem; }
+  strong { display: block; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+  span { color: var(--ink-2); }
+}
+
+// Notice (fictional company disclaimer) -----------------------------------
+.notice {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--white);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  svg { flex: none; width: 20px; height: 20px; margin-top: 0.1rem; color: var(--postal); }
+}
+
+// Closing call to action ---------------------------------------------------
+.closing {
+  text-align: left;
+  h2 { font-size: var(--fs-3xl); max-width: 22ch; text-wrap: balance; }
+  .lede { margin-top: 1rem; }
+  .btn-row { margin-top: 2rem; }
+}

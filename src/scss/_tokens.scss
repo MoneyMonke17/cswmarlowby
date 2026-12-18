@@ -1,0 +1,19 @@
+// ---------------------------------------------------------------------------
+// Design tokens
+// The palette comes from the box itself: kraft paper, the marigold Marlowby
+// sticker and the blue ink of a shipping label, on warm white paper.
+// ---------------------------------------------------------------------------
+$bp-sm: 600px;
+$bp-md: 900px;
+$bp-lg: 1100px;
+$max: 1240px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) { @content; }
+}
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) { @content; }
+}
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) { @content; }
+}

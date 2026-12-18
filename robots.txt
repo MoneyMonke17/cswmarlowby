@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moneymonke17.github.io/cswmarlowby/sitemap.xml

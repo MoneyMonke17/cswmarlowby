@@ -1,39 +1,86 @@
-<!-- title: The Makers -->
-<!-- description: Meet the small businesses, farmers and artists behind every Marlowby box, and read the story of how they make what they make. -->
+<!-- title: The makers -->
+<!-- description: Meet the twelve small businesses at the heart of Marlowby’s 2027–28 season, from a kettle corn stand in Ocean City to a knitting circle in Minneapolis. -->
 <!-- nav: makers -->
 <!-- css: pages -->
 <!-- js: makers -->
 
-<section class="page-hero wrap" aria-labelledby="page-title">
-  <span class="page-hero__no" aria-hidden="true">60+</span>
-  <p class="eyebrow eyebrow--accent reveal">The makers</p>
-  <h1 id="page-title" data-reveal>
-    <span class="split-line"><span>Real people.</span></span>
-    <span class="split-line"><span style="--d:.08s"><em>Small</em> batches.</span></span>
-  </h1>
-  <p class="lede reveal">Every box is built around the people who keep a city interesting: bakers, roasters, potters, printers and families who have been doing it for generations. Here are the headliners from each box.</p>
+<div class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><span aria-current="page">Makers</span></li>
+    </ol>
+  </nav>
+  <h1>Meet the makers</h1>
+  <p class="lede">Every item in a Marlowby box comes from a small business: fewer than 50 people, working within 50 miles of the city we feature. These are the twelve makers our city team visited for the 2027–28 season, one for each box.</p>
+</div>
+
+<section class="section--tight wrap" aria-label="Featured makers">
+  <ol class="maker-list">
+    <!-- render: maker-list -->
+  </ol>
 </section>
 
-<section class="wrap section--tight" aria-labelledby="makers-title">
-  <h2 id="makers-title" class="visually-hidden">Featured makers</h2>
-  <div class="toolbar">
-    <div class="chips" role="group" aria-label="Filter makers by craft" data-crafts></div>
-    <p class="result-count" role="status" aria-live="polite" data-count></p>
+<section class="section kraft" aria-labelledby="rules-title">
+  <div class="wrap rules">
+    <div>
+      <h2 id="rules-title">How we work with makers</h2>
+    </div>
+    <ul class="rules__list">
+      <li>
+        <h3>Small and close to home</h3>
+        <p>Fewer than 50 people, and everything is made within 50 miles of the city we feature.</p>
+      </li>
+      <li>
+        <h3>Paid when we order</h3>
+        <p>We pay the full wholesale price when we place the order, not after the box sells. We never ask makers to discount for exposure.</p>
+      </li>
+      <li>
+        <h3>Credit on every item</h3>
+        <p>Each item ships with the maker’s name, their story and where to find them, so subscribers can buy from them again.</p>
+      </li>
+    </ul>
   </div>
-  <div class="makers" data-makers></div>
 </section>
 
-<section class="section wrap" aria-labelledby="become-title">
-  <div class="two-col">
-    <h2 id="become-title" class="reveal">Make something your city loves?</h2>
-    <div class="stack-md">
-      <p class="reveal">We’re always looking for makers for future boxes. If you run a small business with fewer than 50 employees and make or grow your products locally, we’d love to taste your work.</p>
-      <ul class="criteria reveal">
-        <li><div><strong>We pay up front</strong><span>Makers are paid in full when we place the order, never on consignment.</span></div></li>
-        <li><div><strong>We tell your story</strong><span>Every maker gets a page in the box zine and a link to reorder from your shop.</span></div></li>
-        <li><div><strong>We send customers back</strong><span>Subscribers can reorder favorites straight from you, all year long.</span></div></li>
-      </ul>
-      <a class="btn btn--ghost reveal" href="mailto:makers@marlowby.example">Pitch your product</a>
+<section class="section wrap" id="suggest" aria-labelledby="suggest-title">
+  <div class="suggest">
+    <div>
+      <h2 id="suggest-title">Know a maker we should visit?</h2>
+      <p class="lede">Tell us about a small business in your city. Our city leads read every suggestion when they plan the next season.</p>
+    </div>
+    <div>
+      <form class="form-card" novalidate data-suggest>
+        <div class="field">
+          <label for="s-business">Business name</label>
+          <input class="input" id="s-business" name="business" type="text" autocomplete="organization" required aria-describedby="s-business-error">
+          <p class="field__error" id="s-business-error"></p>
+        </div>
+        <div class="field">
+          <label for="s-city">City and state</label>
+          <input class="input" id="s-city" name="city" type="text" placeholder="Tulsa, OK" required aria-describedby="s-city-error">
+          <p class="field__error" id="s-city-error"></p>
+        </div>
+        <div class="field">
+          <label for="s-what">What do they make?</label>
+          <textarea class="textarea" id="s-what" name="what" rows="4" maxlength="500" required aria-describedby="s-what-error"></textarea>
+          <p class="field__error" id="s-what-error"></p>
+        </div>
+        <div class="field">
+          <label for="s-email">Your email <span class="muted">(optional)</span></label>
+          <input class="input" id="s-email" name="email" type="email" autocomplete="email" aria-describedby="s-email-hint s-email-error">
+          <p class="field__hint" id="s-email-hint">We’ll write back if we visit them.</p>
+          <p class="field__error" id="s-email-error"></p>
+        </div>
+        <div>
+          <button class="btn btn--primary" type="submit">Send suggestion</button>
+        </div>
+      </form>
+      <div class="form-done" tabindex="-1" data-suggest-done hidden>
+        <h3>Thanks for telling us about <span data-business></span>.</h3>
+        <p>Our city leads will read it when they plan the next season. This website is a student project, so nothing was actually sent.</p>
+        <p><button class="linklike" type="button" data-suggest-again>Suggest another maker</button></p>
+      </div>
     </div>
   </div>
 </section>

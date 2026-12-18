@@ -87,17 +87,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Assorted_saltwater_taffy_(6776346754).jpg",
   "title": "Assorted saltwater taffy (6776346754).jpg"
  },
- "santa-fe": {
-  "src": "assets/img/photos/santa-fe.webp",
-  "alt": "Adobe buildings in downtown Santa Fe, New Mexico",
-  "w": 500,
-  "h": 335,
-  "author": "Daniel Schwen",
-  "license": "CC BY-SA 4.0",
-  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Santa_Fe_downtown.jpg",
-  "title": "Santa Fe downtown.jpg"
- },
  "san-antonio": {
   "src": "assets/img/photos/san-antonio.webp",
   "alt": "Restaurants and trees along the San Antonio River Walk",
@@ -119,5 +108,60 @@
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Public_Market_sign_at_Pike_Place_Market,_2017.jpg",
   "title": "Public Market sign at Pike Place Market, 2017.jpg"
+ },
+ "portland-me": {
+  "src": "assets/img/photos/portland-me.webp",
+  "alt": "Portland Head Light, a white lighthouse on the rocky shore near Portland, Maine",
+  "w": 960,
+  "h": 636,
+  "author": "Photo by and (c)2014 Derek Ramsey (Ram-Man)",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Portland_Head_Lighthouse_Ocean_Horizontal.JPG",
+  "title": "Portland Head Lighthouse Ocean Horizontal.JPG"
+ },
+ "honolulu": {
+  "src": "assets/img/photos/honolulu.webp",
+  "alt": "Waikiki Beach in Honolulu, with swimmers in turquoise water and Diamond Head in the distance",
+  "w": 1000,
+  "h": 750,
+  "author": "Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "licurl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Waikiki_Beach_Honolulu_(1).jpg",
+  "title": "Waikiki Beach Honolulu (1).jpg"
+ },
+ "minneapolis": {
+  "src": "assets/img/photos/minneapolis.webp",
+  "alt": "The Stone Arch Bridge crossing the Mississippi River in front of the Minneapolis skyline",
+  "w": 500,
+  "h": 250,
+  "author": "August Schwerdfeger",
+  "license": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stone_Arch_Bridge_as_viewed_from_downriver_2019-08-08.jpg",
+  "title": "Stone Arch Bridge as viewed from downriver 2019-08-08.jpg"
+ },
+ "savannah": {
+  "src": "assets/img/photos/savannah.webp",
+  "alt": "A brick house behind the live oaks of Madison Square in Savannah, Georgia",
+  "w": 1000,
+  "h": 748,
+  "author": "Jrozwado",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Savannah,_GA_-_Historic_District_-_Madison_Square_(3).jpg",
+  "title": "Savannah, GA - Historic District - Madison Square (3).jpg"
+ },
+ "santa-fe": {
+  "src": "assets/img/photos/santa-fe.webp",
+  "alt": "Adobe buildings along a street in downtown Santa Fe, New Mexico",
+  "w": 500,
+  "h": 335,
+  "author": "Daniel Schwen",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Fe_downtown.jpg",
+  "title": "Santa Fe downtown.jpg"
  }
 }

@@ -3,150 +3,208 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About &amp; Mission · Marlowby</title>
-  <meta name="description" content="Marlowby exists to help small businesses reach new customers across the country. Learn about our mission, how we choose makers and the team behind the site.">
-  <meta name="theme-color" content="#fbf3e6">
-  <meta property="og:title" content="About &amp; Mission · Marlowby">
-  <meta property="og:description" content="Marlowby exists to help small businesses reach new customers across the country. Learn about our mission, how we choose makers and the team behind the site.">
+  <title>About Marlowby | Marlowby</title>
+  <meta name="description" content="Marlowby sends you a box from a different U.S. city every month and pays the small businesses who make it fairly. Read our mission, how we choose cities and where your money goes.">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="canonical" href="https://moneymonke17.github.io/cswmarlowby/about.html">
+  <meta property="og:site_name" content="Marlowby">
+  <meta property="og:title" content="About Marlowby | Marlowby">
+  <meta property="og:description" content="Marlowby sends you a box from a different U.S. city every month and pays the small businesses who make it fairly. Read our mission, how we choose cities and where your money goes.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moneymonke17.github.io/cswmarlowby/about.html">
+  <meta property="og:image" content="https://moneymonke17.github.io/cswmarlowby/assets/img/og-image.jpg">
+  <meta property="og:image:alt" content="The Marlowby logo and the words “Explore your city, one box at a time,” next to a bag of Wexley’s caramel kettle corn on the Ocean City boardwalk">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script type="module" src="assets/js/site.js"></script>
 </head>
 <body class="page-about">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-  <a class="logo" href="index.html" aria-label="Marlowby home">
-    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 10 16 4l12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="10" r="2.2" fill="#ff6a1f"/></svg>
-    Marlowby
-  </a>
-  <nav class="nav" aria-label="Main">
-    <ul class="nav-list" id="nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="boxes.html">City Boxes</a></li>
-      <li><a href="makers.html">Makers</a></li>
-      <li><a href="plans.html">Plans</a></li>
-      <li><a href="about.html" aria-current="page">About</a></li>
-      <li><a href="subscribe.html">Subscribe</a></li>
-    </ul>
-    <button class="nav-search-btn" type="button" data-open-search aria-label="Search the site (press /)">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 6 6" stroke="currentColor" stroke-width="2"/></svg>
-      <span class="label">Search</span>
-    </button>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span>Menu</span></button>
-  </nav>
+  <div class="wrap site-header__inner">
+    <a class="logo" href="index.html" aria-label="Marlowby, home page">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f2b035"/><circle cx="16" cy="16" r="11.6" fill="none" stroke="#1f242c" stroke-width="1.3"/><path d="M10.6 20.6v-9.2l5.4 6.1 5.4-6.1v9.2" fill="none" stroke="#1f242c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Marlowby
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="boxes.html">City boxes</a></li>
+        <li><a href="makers.html">Makers</a></li>
+        <li><a href="plans.html">Plans</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li class="nav-list__cta"><a class="btn btn--primary btn--block" href="subscribe.html">Subscribe</a></li>
+      </ul>
+      <button class="search-btn" type="button" data-open-search aria-label="Search the site">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="label">Search</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="btn btn--primary btn--sm nav-subscribe" href="subscribe.html">Subscribe</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span class="bars" aria-hidden="true"></span><span class="menu-btn__label">Menu</span></button>
+    </nav>
+  </div>
 </header>
 
 <dialog class="search-dialog" aria-label="Search Marlowby">
   <form role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <label class="visually-hidden" for="site-search">Search cities, makers, plans and pages</label>
-    <input id="site-search" type="search" placeholder="Search cities, makers, foods…" autocomplete="off">
-    <button class="visually-hidden" type="submit">Go to first result</button>
-    <button class="close" type="button">Esc</button>
+    <input id="site-search" type="search" placeholder="Search a city, a maker or a food" autocomplete="off">
+    <button class="visually-hidden" type="submit">Go to the first result</button>
+    <button class="close" type="button">Close</button>
   </form>
   <p class="visually-hidden" role="status" aria-live="polite"></p>
   <ul class="search-results"></ul>
 </dialog>
 
 <main id="main">
-<section class="page-hero wrap" aria-labelledby="page-title">
-  <span class="page-hero__no" aria-hidden="true">01</span>
-  <p class="eyebrow eyebrow--accent reveal">About Marlowby</p>
-  <h1 id="page-title" data-reveal>
-    <span class="split-line"><span>Small business,</span></span>
-    <span class="split-line"><span style="--d:.08s"><em>big</em> map.</span></span>
-  </h1>
-  <p class="lede reveal">The best things in a city are usually the hardest to find from far away. Marlowby is how we bring them to you, and how we send your support back to them.</p>
-</section>
+<div class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><span aria-current="page">About</span></li>
+    </ol>
+  </nav>
+  <h1>About Marlowby</h1>
+</div>
 
-<section class="section wrap" aria-labelledby="mission-title">
-  <h2 id="mission-title" class="visually-hidden">Our mission</h2>
-  <p class="manifesto reveal">Our mission is to <em>keep main streets open</em> by connecting local makers with curious people across the country, one box at a time.</p>
-</section>
-
-<figure class="wrap photo-band reveal">
-  <img src="assets/img/photos/hero.webp" width="1400" height="849" loading="lazy" alt="Family-run shops and snack stands along the Ocean City boardwalk">
-  <figcaption><span>Small shops, big personality: the boardwalk that inspired our first box.</span><span>Photo: David, CC BY 2.0, via Wikimedia Commons</span></figcaption>
-</figure>
-
-<section class="section--tight wrap" aria-labelledby="values-title">
-  <h2 id="values-title" class="title-caps reveal" style="font-size:var(--step-3);margin-bottom:2.5rem">What we believe</h2>
-  <div class="values">
-    <article class="value reveal">
-      <span class="value__n">01</span>
-      <h3>Local first</h3>
-      <p>Every item in a box is made or grown within 50 miles of the featured city by a business with fewer than 50 people.</p>
-    </article>
-    <article class="value reveal" style="--d:.1s">
-      <span class="value__n">02</span>
-      <h3>Fair pay, up front</h3>
-      <p>We buy at fair wholesale prices and pay makers before the box ships. About 60% of every box goes straight to them.</p>
-    </article>
-    <article class="value reveal" style="--d:.2s">
-      <span class="value__n">03</span>
-      <h3>Stories, not stuff</h3>
-      <p>Each box comes with the people behind it: who they are, how they work and where to find them when you visit.</p>
-    </article>
-    <article class="value reveal" style="--d:.3s">
-      <span class="value__n">04</span>
-      <h3>Less waste</h3>
-      <p>Boxes are recycled cardboard, packing is paper and our box insert doubles as a city map you’ll actually keep.</p>
-    </article>
+<section class="section--tight wrap about-intro" aria-label="Mission and history">
+  <div class="story">
+    <h2 id="mission-title">Our mission</h2>
+    <div class="mission">
+      <p>Marlowby helps people get to know the United States one city at a time, through the small businesses that give each place its character. We pay those businesses fairly, we tell their stories, and we put part of every box back into the city it came from.</p>
+    </div>
+  </div>
+  <div class="story">
+    <h2 id="story-title">How it started</h2>
+    <div class="story__text">
+      <p>Marlowby started with a road trip. In 2024, two friends drove from Baltimore to Santa Fe and back, stopping at every farm stand, bakery and print shop that looked interesting. They came home with a trunk full of things they couldn’t buy anywhere else, and a list of 40 makers who deserved more customers.</p>
+      <p>Nadia Marlow and Theo Ashby (our name is half of each of theirs) spent the next two years building the box they wished they could have mailed home from every stop. A pilot box went to 200 test subscribers in 2026. The first real box ships from Ocean City, Maryland, on June 10, 2027.</p>
+    </div>
   </div>
 </section>
 
-<section class="section wrap" aria-labelledby="choose-title">
-  <div class="two-col">
-    <h2 id="choose-title" class="reveal">How we choose a city</h2>
-    <ul class="criteria reveal">
-      <li><div><strong>Subscribers vote</strong><span>Every member gets a vote on which cities make next season’s route.</span></div></li>
-      <li><div><strong>We move in for a month</strong><span>Our city team spends four weeks on the ground, visiting markets, shops and kitchens.</span></div></li>
-      <li><div><strong>We taste everything</strong><span>Dozens of products are tested before five to ten make it into the box.</span></div></li>
-      <li><div><strong>We bring the makers in</strong><span>Each maker helps write their own story for the zine and video tour.</span></div></li>
-    </ul>
+<section class="section wrap rule-top" id="choose" aria-labelledby="choose-title">
+  <div class="section-head">
+    <h2 id="choose-title">How we choose a city</h2>
+    <p class="lede">Each box takes about six months to put together. This is what happens before it reaches your door.</p>
+  </div>
+  <ol class="choose__steps">
+    <li>
+      <h3>We find a city full of makers</h3>
+      <p>We look for at least 30 small food and craft businesses within 50 miles, and a story worth telling.</p>
+    </li>
+    <li>
+      <h3>A city lead moves in for a month</h3>
+      <p>They visit markets, kitchens and studios, taste everything and ask makers what they’re proudest of.</p>
+    </li>
+    <li>
+      <h3>Subscribers help us pick</h3>
+      <p>About twenty finalists send samples to our panel of 200 subscribers, who vote on what goes in the box.</p>
+    </li>
+    <li>
+      <h3>We pay first, then pack</h3>
+      <p>Makers are paid in full when we order. We pack the boxes in that city and ship them on the 10th.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="section kraft" aria-labelledby="promise-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="promise-title">What we promise</h2>
+    </div>
+    <div class="promises">
+      <div>
+        <h3>To subscribers</h3>
+        <ul>
+          <li>Things you can’t find at a big-box store.</li>
+          <li>Ingredients and allergens posted before every box ships.</li>
+          <li>Skip a month or cancel anytime, with no fees.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>To makers</h3>
+        <ul>
+          <li>The full wholesale price, paid when we order.</li>
+          <li>Your name and story on everything we ship.</li>
+          <li>No exclusive deals. Keep selling wherever you like.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>To each city</h3>
+        <ul>
+          <li>Part of every box goes to a community group there.</li>
+          <li>Boxes are packed there, by local workers.</li>
+          <li>Our maps send you to local shops, not chains.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section wrap" id="team" aria-labelledby="team-title">
-  <p class="eyebrow eyebrow--accent reveal">The team</p>
-  <h2 id="team-title" class="title-caps reveal" style="font-size:var(--step-3);margin:1rem 0 1rem">Who built this site</h2>
-  <p class="reveal text-muted" style="max-width:60ch;margin-bottom:2.5rem">Marlowby’s website was designed and coded by our BPA Website Design &amp; Development team. Each member led one part of the project.</p>
-  <div class="team">
-    <article class="member reveal" style="--c:#e0913a">
-      <div class="member__avatar" aria-hidden="true">01</div>
-      <div class="member__body">
-        <h3 class="member__name">Team member 1</h3>
-        <p class="member__role">Team captain · Page layout</p>
-        <p>Planned the site map, set up the shared grid and kept the team on schedule.</p>
-      </div>
-    </article>
-    <article class="member reveal" style="--c:#4f7fae;--d:.1s">
-      <div class="member__avatar" aria-hidden="true">02</div>
-      <div class="member__body">
-        <h3 class="member__name">Team member 2</h3>
-        <p class="member__role">Graphics &amp; 3D media</p>
-        <p>Built the 3D popcorn bag, the generated city maps and the visual style.</p>
-      </div>
-    </article>
-    <article class="member reveal" style="--c:#3f9c6b;--d:.2s">
-      <div class="member__avatar" aria-hidden="true">03</div>
-      <div class="member__body">
-        <h3 class="member__name">Team member 3</h3>
-        <p class="member__role">Coding &amp; compatibility</p>
-        <p>Wrote the JavaScript, site search and sign-up form, and tested across browsers.</p>
-      </div>
-    </article>
-    <article class="member reveal" style="--c:#d1453b;--d:.3s">
-      <div class="member__avatar" aria-hidden="true">04</div>
-      <div class="member__body">
-        <h3 class="member__name">Team member 4</h3>
-        <p class="member__role">Content &amp; navigation</p>
-        <p>Researched the cities, wrote the copy and designed how pages link together.</p>
-      </div>
-    </article>
+<section class="section wrap" id="money" aria-labelledby="money-title">
+  <div class="section-head">
+    <h2 id="money-title">Where your money goes</h2>
+    <p class="lede">About half of every box price goes straight to the makers. This is how each plan’s monthly price is paid out.</p>
+  </div>
+  <div class="table-scroll" role="region" aria-labelledby="money-caption" tabindex="0">
+    <table class="data-table data-table--money">
+      <caption class="visually-hidden" id="money-caption">How each plan’s monthly price is split</caption>
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col"><span class="money-key" style="background:var(--marigold)"></span>Makers</th>
+          <th scope="col"><span class="money-key" style="background:var(--postal)"></span>Shipping</th>
+          <th scope="col"><span class="money-key" style="background:#8a6a3e"></span>Packaging</th>
+          <th scope="col"><span class="money-key" style="background:var(--green)"></span>Community fund</th>
+          <th scope="col"><span class="money-key" style="background:var(--ink-2)"></span>Running Marlowby</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Day Trip <span class="muted">$29</span></th><td>$13.00</td><td>$7.00</td><td>$2.50</td><td>$1.50</td><td>$5.00</td></tr>
+<tr><th scope="row">Weekender <span class="muted">$49</span></th><td>$24.00</td><td>$8.50</td><td>$3.50</td><td>$2.50</td><td>$10.50</td></tr>
+<tr><th scope="row">Local <span class="muted">$79</span></th><td>$40.00</td><td>$10.00</td><td>$4.50</td><td>$4.00</td><td>$20.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="team-note">“Running Marlowby” pays our city leads, customer service and the warehouse. On the Local plan it also pays for the live video tours.</p>
+</section>
+
+<section class="section wrap rule-top" id="team" aria-labelledby="team-title">
+  <div class="section-head">
+    <h2 id="team-title">The team behind this website</h2>
+    <p class="lede">Marlowby is a fictional company. Our team designed and built this website for the Business Professionals of America (BPA) Website Design and Development Team event. This is who did what.</p>
+  </div>
+  <div class="table-scroll" role="region" aria-labelledby="team-caption" tabindex="0">
+    <table class="data-table">
+      <caption class="visually-hidden" id="team-caption">Team members and their roles</caption>
+      <thead>
+        <tr><th scope="col">Team member</th><th scope="col">Role</th><th scope="col">What they did</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Team member 1</th><td>Project lead and content</td><td>Planned the twelve-city season, wrote the copy and kept the team on schedule.</td></tr>
+<tr><th scope="row">Team member 2</th><td>Page layout and graphics</td><td>Designed the layout, colors and type, the popcorn bag label, the maker hang tags and the route map.</td></tr>
+<tr><th scope="row">Team member 3</th><td>Coding and media</td><td>Built the pages, the 3D bag, the site search, the sign-up form and the Python build script.</td></tr>
+<tr><th scope="row">Team member 4</th><td>Navigation and compatibility</td><td>Planned the navigation and tested every page in Chrome, Safari, Firefox and Edge, on phones and tablets, and with only a keyboard.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="team-note">Every photo, font and code library we used is credited on the <a href="works-cited.html">Works Cited</a> page, along with how we used AI.</p>
+</section>
+
+<section class="section page-closing" aria-labelledby="closing-title">
+  <div class="wrap closing">
+    <h2 id="closing-title">See where your first box comes from.</h2>
+    <p class="lede">Twelve cities, twelve makers and one box a month, starting June 2027.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="boxes.html">See the city boxes</a>
+      <a class="btn btn--secondary" href="subscribe.html">Start my subscription</a>
+    </div>
   </div>
 </section>
 </main>
@@ -154,56 +212,60 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
-      <div class="footer-cta reveal" style="--d:.1s">
-        <a class="btn btn--orange btn--lg" href="subscribe.html">Start my subscription</a>
-        <form class="footer-news" data-news action="#" novalidate>
-          <label for="news-email" class="caps">Get the next city first</label>
-          <div class="footer-news__row">
-            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="footer-news__btn" type="submit" aria-label="Join the list">→</button>
-          </div>
-          <p class="footer-news__msg" role="status" aria-live="polite"></p>
-        </form>
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Marlowby, home page">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f2b035"/><circle cx="16" cy="16" r="11.6" fill="none" stroke="#1f242c" stroke-width="1.3"/><path d="M10.6 20.6v-9.2l5.4 6.1 5.4-6.1v9.2" fill="none" stroke="#1f242c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Marlowby
+        </a>
+        <p>Explore your city, one box at a time. Every month we send snacks, pantry goods and handmade things from small businesses in a different U.S. city.</p>
       </div>
+      <form class="news" data-news action="#" novalidate>
+        <label for="news-email">Hear about the next city first</label>
+        <div class="news__row">
+          <input class="input" id="news-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="news-note">
+          <button class="btn btn--primary" type="submit">Sign up</button>
+        </div>
+        <p class="news__note" id="news-note">One email a month. Unsubscribe anytime.</p>
+        <p class="news__msg" role="status" aria-live="polite"></p>
+      </form>
     </div>
     <div class="footer-cols">
       <div>
         <h2>Explore</h2>
         <ul>
           <li><a href="boxes.html">City boxes</a></li>
-          <li><a href="makers.html">Meet the makers</a></li>
+          <li><a href="makers.html">The makers</a></li>
           <li><a href="index.html#how">How it works</a></li>
         </ul>
       </div>
       <div>
         <h2>Subscribe</h2>
         <ul>
-          <li><a href="plans.html">Plans &amp; pricing</a></li>
-          <li><a href="plans.html#faq">FAQ</a></li>
-          <li><a href="subscribe.html">Sign up</a></li>
+          <li><a href="plans.html">Plans and prices</a></li>
+          <li><a href="plans.html#gift">Give a box</a></li>
+          <li><a href="subscribe.html">Start a subscription</a></li>
         </ul>
       </div>
       <div>
         <h2>Company</h2>
         <ul>
-          <li><a href="about.html">About &amp; mission</a></li>
-          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="about.html">About and mission</a></li>
+          <li><a href="about.html#team">The team</a></li>
           <li><a href="works-cited.html">Works cited</a></li>
         </ul>
       </div>
       <div>
-        <h2>Say hello</h2>
+        <h2>Help</h2>
         <ul>
-          <li><a href="mailto:hello@marlowby.example">hello@marlowby.example</a></li>
+          <li><a href="plans.html#faq">Questions and answers</a></li>
+          <li><a href="works-cited.html#accessibility">Accessibility</a></li>
           <li><button class="linklike" type="button" data-open-search>Search the site</button></li>
         </ul>
       </div>
     </div>
-    <div class="footer-word" aria-hidden="true">Marlowby</div>
     <div class="footer-legal">
-      <span>© <span data-year>2027</span> Marlowby · Explore your city, one box at a time.</span>
-      <span>Marlowby is a fictional company created for the BPA Website Design &amp; Development Team event.</span>
+      <p>© <span data-year>2027</span> Marlowby</p>
+      <p>Marlowby is a fictional company created for the BPA 365 Website Design and Development Team event. The businesses, people and reviews on this site are made up.</p>
     </div>
   </div>
 </footer>

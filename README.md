@@ -1,48 +1,66 @@
-# Marlowby — Explore Your City, One Box at a Time
+# Marlowby: explore your city, one box at a time
 
-Website for the BPA 2026–27 **Website Design & Development Team** event (topic: *Marlowby*, a monthly subscription box featuring local products from a different U.S. city).
+Website for the Business Professionals of America (BPA) 2026–27 **Website Design and Development Team** event. The topic is Marlowby, a monthly subscription box with snacks, pantry goods and handmade things from small businesses in a different U.S. city each month.
+
+Marlowby, its makers, its customers and its reviews are fictional. They were made up for this project.
 
 ## Pages
 
 | Page | File | What it shows |
 | --- | --- | --- |
-| Home | `index.html` | 3D scroll story: the launch box's popcorn bag turns, moves and bursts open as you scroll; how it works, featured cities, plans, reviews, mission |
-| City Boxes | `boxes.html` | All 12 city boxes with live search, region filters and a detail popup |
-| Makers | `makers.html` | The small businesses inside each box |
-| Plans | `plans.html` | Pricing with a monthly/yearly toggle, comparison table, gifting and FAQ |
-| About | `about.html` | Mission, values, how cities are chosen and team roles |
-| Subscribe | `subscribe.html` | Three-step sign-up form with validation (demo, nothing is sent) |
-| Works Cited | `works-cited.html` | Sources, credits and AI usage |
+| Home | `index.html` | The launch box’s popcorn bag in 3D. It turns as you read how Marlowby works and pops open on the Box 01 packing list. Also the route map, makers, plans, where the money goes and questions. |
+| City boxes | `boxes.html` | All twelve city boxes with a region filter, a search box and a full packing list for each city |
+| Makers | `makers.html` | The small business behind each box, and a form to suggest a maker |
+| Plans | `plans.html` | Prices with monthly and yearly billing, a comparison table, gift subscriptions and common questions |
+| About | `about.html` | Our mission, how we choose cities, where each dollar goes and the team’s roles |
+| Subscribe | `subscribe.html` | A three-step sign-up form with validation. It is a demo, so nothing is sent. |
+| Works cited | `works-cited.html` | Sources, photo credits, fonts, code libraries, AI use and copyright |
 
 Press <kbd>/</kbd> on any page to search the whole site.
 
-## How it's built
+## How it’s built
 
-- Plain **HTML5, CSS3 and JavaScript modules**, with no framework and no build tools needed to view it.
-- **three.js** (`vendor/three/`) renders the 3D popcorn bag on the home page (`assets/js/bag3d.js`). The bag is two curved surfaces textured with the product photo and our own back label; popcorn kernels are generated shapes.
-- City map artwork is drawn with our own code (`assets/js/art.js`), so every city has a unique, repeatable street map.
-- All content (cities, makers, plans) lives in one file, `assets/js/data.js`; pages and the site search read from it.
-- Fonts are self-hosted in `assets/fonts/` so the site works without internet once it's on your laptop.
-- Accessibility: skip link, landmarks, keyboard-friendly tabs and dialogs, visible focus, `prefers-reduced-motion` support and a still image if WebGL is unavailable.
+- **HTML, Sass and JavaScript modules.** No framework is needed to view the site.
+- **One content file.** Cities, makers, plans, the team and the search index live in `src/data/content.json`.
+- **A Python build script** (`tools/build.py`) puts each page in `src/pages/` together with the shared header and footer in `src/partials/`. It also writes the parts of pages that come from the content file (maker cards, plan cards, city cards, packing lists and tables). It writes `assets/js/data.js` for the scripts that run in the browser, plus `sitemap.xml` and `robots.txt`.
+- **Sass** (`src/scss/`) compiles to `assets/css/`. `main.scss` styles every page, `home.scss` the home page and `pages.scss` the other pages.
+- **three.js** (`vendor/three/`) draws the 3D bag (`assets/js/bag3d.js`). The label artwork, the kraft-paper texture and the popcorn shapes are our own.
+- **The route map** is drawn by `tools/map.mjs` from U.S. Census Bureau state boundaries (the `us-atlas` package) with `d3-geo`.
+- **Fonts** (Archivo and Literata) are stored in `assets/fonts/`, so the site works without an internet connection.
+- **Accessibility:** a skip link, landmarks, real headings, labeled forms with clear error messages, keyboard support everywhere, visible focus, reduced motion and a still image when 3D can’t run. The goal is WCAG 2.2 AA.
 
-## Editing pages
+## Editing
 
-Each page's content is in `src/pages/`. The shared header and footer are in `src/partials/`. After editing, rebuild the HTML files:
-
-```bash
-python3 tools/build.py
-```
-
-## Running it locally
-
-JavaScript modules need a web server (opening the file directly won't load the 3D scene):
+1. Change words on a page in `src/pages/`, the header or footer in `src/partials/`, or the content in `src/data/content.json`.
+2. Change styles in `src/scss/`.
+3. Rebuild:
 
 ```bash
-python3 -m http.server 8000
+npm install
 ```
 
-Then open http://localhost:8000.
+```bash
+npm run build
+```
+
+`npm run build` runs three steps that also work on their own: `npm run map` (route map), `npm run css` (Sass) and `npm run html` (pages). Only Python 3 is needed for `npm run html`.
+
+The team table on the About page reads from the `team` list in `src/data/content.json`. Put each member’s name and role there, then run `npm run html`.
+
+## Viewing it on your computer
+
+The pages use JavaScript modules, so open them through a local web server, not by double-clicking the file:
+
+```bash
+npm run serve
+```
+
+Then go to http://localhost:8000. Without npm, `python3 -m http.server 8000` does the same thing.
+
+## Publishing with GitHub Pages
+
+In the repository on GitHub, open **Settings**, then **Pages**. Under **Build and deployment**, choose **Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, and save. The site appears at https://moneymonke17.github.io/cswmarlowby/ after a minute or two.
 
 ## Credits
 
-See `works-cited.html`. Marlowby is a fictional company. Except for Fisher's Popcorn, all makers are fictional.
+Every source, photo, font, library and AI tool is listed on `works-cited.html`.

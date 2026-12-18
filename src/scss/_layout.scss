@@ -1,0 +1,70 @@
+@use "tokens" as *;
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), $max);
+  margin-inline: auto;
+}
+.wrap--narrow { width: min(100% - 2 * var(--gutter), 46rem); }
+
+.section { padding-block: var(--section); }
+.section--tight { padding-block: calc(var(--section) * 0.6); }
+.section + .section--rule { border-top: 1px solid var(--line); }
+
+// Heading block used at the top of most sections
+.section-head {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
+  h2 { font-size: var(--fs-2xl); }
+  .lede { margin-top: 1rem; }
+}
+.section-head--split {
+  @include down($bp-md) {
+    > :last-child:not(:first-child) { margin-top: 1.5rem; }
+  }
+  @include up($bp-md) {
+    display: flex;
+    max-width: none;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    > :first-child { max-width: 46rem; }
+  }
+}
+
+// kraft paper band, used once per page at most
+.kraft {
+  background: var(--kraft) url("../img/kraft-tile.webp") repeat;
+  background-size: 512px 512px;
+  --line: rgb(31 36 44 / 0.16);
+  // secondary text is a little darker here so it stays readable on kraft
+  --ink-2: var(--on-kraft-2);
+  .lede, .muted { color: var(--on-kraft-2); }
+}
+
+// Simple responsive grids
+.grid-3 {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  @include up($bp-md) { grid-template-columns: repeat(3, 1fr); }
+}
+.grid-2 {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  @include up($bp-md) { grid-template-columns: repeat(2, 1fr); }
+}
+
+// Top of inner pages
+.page-head {
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+  h1 { font-size: var(--fs-3xl); max-width: 18ch; }
+  .lede { margin-top: 1.25rem; }
+}
+.crumbs {
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  ol { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+  li + li::before { content: "/"; margin-right: 0.5rem; color: var(--line-2); }
+  a { color: var(--ink-2); }
+  [aria-current] { color: var(--ink); }
+}
