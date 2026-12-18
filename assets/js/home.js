@@ -171,22 +171,23 @@ function sectionProgress(el) {
 
 /* 6 — Photo reel (built from our credited photos) ------------------------ */
 const REEL = [
-  ["taffy", "For the friend with a sweet tooth", "Box 01 · Ocean City, MD"],
-  ["new-orleans", "For the one who’s always up for music", "Box 02 · New Orleans, LA"],
-  ["letterpress", "For the pen-pal who still sends cards", "Makers · Letterpress studio"],
-  ["nashville", "For the road-trip planner", "Box 05 · Nashville, TN"],
-  ["santa-fe", "For the grandparent who’s been everywhere", "Box 03 · Santa Fe, NM"],
-  ["seattle", "For the coffee snob", "Box 08 · Seattle, WA"]
+  ["taffy", "Pulled fresh on the boardwalk", "Sweet tooth", "Box 01 · Ocean City, MD"],
+  ["new-orleans", "Brass band not included", "Second line", "Box 02 · New Orleans, LA", true],
+  ["letterpress", "For the pen-pal who still sends cards", "Snail mail", "Makers · Letterpress studio"],
+  ["nashville", "Road-trip approved", "Encore", "Box 05 · Nashville, TN", true],
+  ["santa-fe", "For the grandparent who’s been everywhere", "High desert", "Box 03 · Santa Fe, NM"],
+  ["detroit", "For the uncle who still talks about his first car", "Motor city", "Box 10 · Detroit, MI", true]
 ];
 if (reel) {
   const credit = (p) => `Photo: ${p.author}, ${p.license}, via Wikimedia Commons`;
   reel.innerHTML =
     REEL.filter(([k]) => PHOTOS[k])
-      .map(([k, title, sub]) => {
+      .map(([k, eyebrow, big, sub, wide]) => {
         const p = PHOTOS[k];
-        return `<li class="reel__item"><figure>
+        return `<li class="reel__item${wide ? " reel__item--wide" : ""}"><figure>
           <img src="${p.src}" width="${p.w}" height="${p.h}" alt="${p.alt}" loading="lazy" decoding="async">
-          <figcaption><b>${title}</b><span>${sub}</span><small>${credit(p)}</small></figcaption>
+          <figcaption><span class="reel__eyebrow">${eyebrow}</span><b class="reel__big">${big}</b>
+          <span class="reel__sub"><span>${sub}</span><small>${credit(p)}</small></span></figcaption>
         </figure></li>`;
       })
       .join("") +
@@ -203,7 +204,59 @@ if (reel) {
 }
 const reelHorizontal = () => !reduceMotion && window.matchMedia("(min-width: 768px)").matches;
 
+/* 11 — Feature panels (How it works): one step per screen of scrolling --- */
+const featPin = document.querySelector(".feat__pin");
+const featSteps = featPin ? [...featPin.querySelectorAll("[data-feat-step]")] : [];
+const featBgs = featPin ? [...featPin.querySelectorAll("[data-feat-bg]")] : [];
+const featN = document.querySelector("[data-feat-n]");
+const featCredit = document.querySelector("[data-feat-credit]");
+let featActive = -1;
+function setFeat(i) {
+  if (i === featActive) return;
+  featBgs.forEach((bg, j) => {
+    bg.classList.toggle("was-active", j === featActive);
+    bg.classList.toggle("is-active", j === i);
+  });
+  featSteps.forEach((st, j) => {
+    st.classList.toggle("is-active", j === i);
+  });
+  featActive = i;
+  if (featN) featN.textContent = String(i + 1).padStart(2, "0");
+  const img = featBgs[i] && featBgs[i].querySelector("img");
+  const key = img && img.getAttribute("src").split("/").pop().replace(".webp", "");
+  const ph = PHOTOS[key];
+  if (featCredit) featCredit.textContent = ph ? `Photo: ${ph.author}, ${ph.license}, via Wikimedia Commons` : "";
+}
+function updateFeat() {
+  if (!featPin) return;
+  const p = sectionProgress(featPin);
+  setFeat(Math.min(featSteps.length - 1, Math.round(p * (featSteps.length - 1))));
+  const r = featPin.getBoundingClientRect();
+  const inView = r.top < window.innerHeight / 2 && r.bottom > window.innerHeight / 2;
+  document.documentElement.classList.toggle("thermal", inView && featSteps[featActive].hasAttribute("data-thermal"));
+}
+
+/* 12 — Header and scroll cue change colour over dark sections ------------- */
+const darkSections = [...document.querySelectorAll("[data-dark]")];
+const siteHeader = document.querySelector(".site-header");
+const cue = document.querySelector(".scroll-cue");
+const siteFooter = document.querySelector(".site-footer");
+const isOver = (y) =>
+  darkSections.some((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top <= y && r.bottom > y;
+  });
+function updateChrome() {
+  if (siteHeader) siteHeader.classList.toggle("on-dark", isOver(30));
+  if (cue) {
+    cue.classList.toggle("on-dark", isOver(window.innerHeight - 30));
+    cue.classList.toggle("is-gone", !!siteFooter && siteFooter.getBoundingClientRect().top < window.innerHeight);
+  }
+}
+
 function onScroll() {
+  updateFeat();
+  updateChrome();
   progressEls.forEach((el) => el.style.setProperty("--p", sectionProgress(el).toFixed(3)));
 
   if (reel) {
@@ -233,11 +286,7 @@ function onScroll() {
       if (sec && sec.getBoundingClientRect().top < window.innerHeight * 0.5) active = a;
     }
     railLinks.forEach((a) => a.classList.toggle("is-active", a === active));
-    const local = document.querySelector(".local");
-    if (local) {
-      const r = local.getBoundingClientRect();
-      rail.classList.toggle("is-dark", r.top < window.innerHeight / 2 && r.bottom > window.innerHeight / 2);
-    }
+    rail.classList.toggle("is-dark", isOver(window.innerHeight / 2));
   }
 }
 let scrollQueued = false;
@@ -337,4 +386,26 @@ if (pre) {
     requestAnimationFrame(tick);
     pre.addEventListener("animationend", (e) => e.animationName === "preloader-out" && pre.remove());
   }
+}
+
+/* 13 — Review photos (credited) ------------------------------------------ */
+document.querySelectorAll(".testi__pic[data-photo]").forEach((fig) => {
+  const p = PHOTOS[fig.dataset.photo];
+  if (!p) return fig.remove();
+  fig.innerHTML = `<img src="${p.src}" width="${p.w}" height="${p.h}" alt="${p.alt}" loading="lazy" decoding="async"><figcaption>Photo: ${p.author}, ${p.license}</figcaption>`;
+});
+
+/* 14 — Copy the citation -------------------------------------------------- */
+const copyBtn = document.querySelector("[data-copy-cite]");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const text = document.querySelector("[data-cite]").textContent.replace(/\s+/g, " ").trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = "Copied!";
+    } catch {
+      copyBtn.textContent = "Select & copy";
+    }
+    setTimeout(() => (copyBtn.textContent = "Copy"), 2000);
+  });
 }

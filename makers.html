@@ -92,7 +92,17 @@
   <div class="wrap">
     <div class="footer-top">
       <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
-      <a class="btn btn--orange btn--lg reveal" style="--d:.1s" href="subscribe.html">Start my subscription</a>
+      <div class="footer-cta reveal" style="--d:.1s">
+        <a class="btn btn--orange btn--lg" href="subscribe.html">Start my subscription</a>
+        <form class="footer-news" data-news action="#" novalidate>
+          <label for="news-email" class="caps">Get the next city first</label>
+          <div class="footer-news__row">
+            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="footer-news__btn" type="submit" aria-label="Join the list">→</button>
+          </div>
+          <p class="footer-news__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
     <div class="footer-cols">
       <div>

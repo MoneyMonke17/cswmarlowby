@@ -124,7 +124,7 @@
   letter-spacing: 0.06em;
 }
 .maker__body { padding: 1.4rem; display: grid; gap: 0.9rem; align-content: start; }
-.maker__name { font-family: var(--font-serif); text-transform: uppercase; font-size: var(--step-1); }
+.maker__name { font-family: var(--font-sans); font-weight: 550; text-transform: uppercase; font-size: var(--step-1); }
 .maker__where { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
 .maker__story { color: var(--fg-dim); margin: 0; }
 .maker blockquote { margin: 0; padding-left: 1rem; border-left: 2px solid var(--orange); font-style: italic; }
@@ -143,7 +143,7 @@
 .compare caption { text-align: left; padding: 1.2rem 1.4rem; font-family: var(--font-mono); text-transform: uppercase; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; }
 .compare th,
 .compare td { padding: 1rem 1.4rem; border-top: 1px solid var(--line); text-align: left; }
-.compare thead th { font-family: var(--font-serif); text-transform: uppercase; font-weight: 400; font-size: 1.1rem; background: var(--glass); }
+.compare thead th { font-family: var(--font-sans); font-weight: 550; text-transform: uppercase; font-size: 1.1rem; background: var(--glass); }
 .compare tbody th { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-dim); font-weight: 400; }
 .compare .yes { color: var(--orange); }
 .compare .no { color: var(--muted); }
@@ -158,7 +158,7 @@
   background: radial-gradient(90% 120% at 100% 0%, rgba(242, 112, 42, 0.18), transparent 60%), var(--surface-2);
   border: 1px solid var(--line);
 }
-.gift h2 { font-family: var(--font-serif); text-transform: uppercase; font-size: var(--step-3); }
+.gift h2 { font-family: var(--font-sans); font-weight: 550; text-transform: uppercase; font-size: var(--step-3); }
 .gift p { color: var(--fg-dim); }
 .gift__tag {
   justify-self: center;
@@ -193,12 +193,12 @@
   grid-template-columns: 1fr 1.6fr;
   gap: clamp(2rem, 6vw, 6rem);
 }
-.two-col h2 { font-family: var(--font-serif); text-transform: uppercase; font-size: var(--step-3); line-height: 1; }
+.two-col h2 { font-family: var(--font-sans); font-weight: 550; text-transform: uppercase; font-size: var(--step-3); line-height: 1; }
 @media (max-width: 899.98px) { .two-col { grid-template-columns: 1fr; } }
 
 /* ABOUT ------------------------------------------------------------------ */
 .manifesto {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans); font-weight: 550;
   font-size: clamp(1.6rem, 1rem + 2.6vw, 3.4rem);
   line-height: 1.2;
   max-width: 28ch;
@@ -207,7 +207,7 @@
 .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
 .value { padding: 1.8rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); display: grid; gap: 0.9rem; align-content: start; }
 .value__n { font-family: var(--font-display); font-weight: 700; color: var(--orange); font-size: 2.4rem; letter-spacing: -0.04em; line-height: 1; }
-.value h3 { font-family: var(--font-serif); text-transform: uppercase; font-size: var(--step-1); }
+.value h3 { font-family: var(--font-sans); font-weight: 550; text-transform: uppercase; font-size: var(--step-1); }
 .value p { color: var(--fg-dim); margin: 0; }
 
 .criteria { list-style: none; margin: 0; padding: 0; counter-reset: c; }
@@ -237,7 +237,7 @@
   color: rgba(255, 237, 215, 0.92);
 }
 .member__body { padding: 1.2rem; display: grid; gap: 0.35rem; }
-.member__name { font-family: var(--font-serif); text-transform: uppercase; font-size: 1.15rem; }
+.member__name { font-family: var(--font-sans); font-weight: 550; text-transform: uppercase; font-size: 1.15rem; }
 .member__role { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--orange); letter-spacing: 0.06em; }
 .member p { color: var(--fg-dim); font-size: 0.92rem; margin: 0.4rem 0 0; }
 
@@ -262,7 +262,7 @@
 .form-step { border: 0; margin: 0; padding: 0; display: grid; gap: 1.5rem; min-width: 0; }
 .form-step[hidden] { display: none; }
 .form-step > legend {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans); font-weight: 550;
   text-transform: uppercase;
   font-size: var(--step-2);
   margin-bottom: 1rem;
@@ -285,7 +285,7 @@
   cursor: pointer;
   transition: border-color 0.3s, background 0.3s;
 }
-.choice label b { font-family: var(--font-serif); text-transform: uppercase; font-weight: 400; font-size: 1.1rem; }
+.choice label b { font-family: var(--font-sans); font-weight: 550; text-transform: uppercase; font-size: 1.1rem; }
 .choice label span { color: var(--muted); font-size: 0.9rem; }
 .choice label .price { font-family: var(--font-display); font-weight: 700; color: var(--fg); font-size: 1.5rem; letter-spacing: -0.03em; }
 .choice input:checked + label { border-color: var(--orange); background: rgba(255, 106, 31, 0.1); }

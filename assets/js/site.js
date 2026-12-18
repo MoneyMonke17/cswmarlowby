@@ -189,3 +189,19 @@ if (dialog) {
 
 /* 4 — Helpers ------------------------------------------------------------- */
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+/* 5 — Footer newsletter (demo: nothing is sent) --------------------------- */
+const news = document.querySelector("[data-news]");
+if (news) {
+  const email = news.querySelector("input");
+  const msg = news.querySelector(".footer-news__msg");
+  news.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    email.setAttribute("aria-invalid", String(!ok));
+    msg.textContent = ok
+      ? "You’re on the list. We’ll tell you the next city before anyone else. (Demo only: nothing was sent.)"
+      : "Please enter an email like name@example.com.";
+    if (ok) email.value = "";
+  });
+}

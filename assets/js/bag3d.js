@@ -34,9 +34,13 @@ const SCENES = {
   locals:    { x: 0.0,  y: -0.36, s: 0.44, rx: 0.05,  ry: TAU - 0.15,  rz: 0.12,  burst: 0,   o: 1 },
   gift:      { x: 0.0,  y: -0.04, s: 0.3,  rx: 0.0,   ry: TAU,         rz: 0.0,   burst: 0,   o: 1 },
   reel:      { x: 0.0,  y: -0.04, s: 0.24, rx: 0.0,   ry: TAU,         rz: 0.0,   burst: 0,   o: 0 },
-  how:       { x: 0.52, y: -0.02, s: 0.6,  rx: 0.04,  ry: TAU + 0.45,  rz: -0.1,  burst: 0,   o: 1 },
+  how1:      { x: 0.2,  y: -0.12, s: 0.5,  rx: 0.04,  ry: TAU + 0.35,  rz: -0.06, burst: 0,   o: 1 },
+  how2:      { x: 0.3,  y: -0.08, s: 0.46, rx: 0.08,  ry: TAU + 0.95,  rz: 0.08,  burst: 0,   o: 1 },
+  how3:      { x: 0.2,  y: -0.12, s: 0.52, rx: 0.0,   ry: TAU + 0.05,  rz: 0.0,   burst: 0,   o: 1 },
+  how4:      { x: 0.3,  y: -0.08, s: 0.46, rx: 0.06,  ry: TAU + 0.6,   rz: -0.05, burst: 0,   o: 1 },
   burst:     { x: 0.0,  y: -0.74, s: 0.4,  rx: -0.3,  ry: TAU,         rz: 0.0,   burst: 1,   o: 1 },
   inside:    { x: -0.55, y: -0.1, s: 0.46, rx: 0.0,   ry: TAU + 0.55,  rz: 0.08,  burst: 1.35, o: 1 },
+  reviews:   { x: 0.0,  y: -0.06, s: 0.4,  rx: 0.35,  ry: TAU + 0.5,   rz: -0.5,  burst: 0,   o: 1 },
   out:       { x: -0.55, y: 1.6,  s: 0.4,  rx: 0.3,   ry: TAU + 1.2,   rz: 0.3,   burst: 1.8, o: 0 }
 };
 const MOBILE = { xScale: 0.15, sScale: 0.82 };
@@ -46,8 +50,12 @@ const MOBILE_SCENES = {
   statement: { s: 0.56 },
   locals: { y: 0.0,   s: 0.36 },
   gift:   { s: 0.28 },
-  how:    { y: 0.62,  s: 0.36 },
-  inside: { y: 0.55,  s: 0.36 }
+  how1:   { y: 0.42,  s: 0.3 },
+  how2:   { y: 0.42,  s: 0.3 },
+  how3:   { y: 0.42,  s: 0.3 },
+  how4:   { y: 0.42,  s: 0.3 },
+  inside: { y: 0.55,  s: 0.36 },
+  reviews: { s: 0.3, o: 0 }
 };
 
 /* -------------------------------------------------------------------------

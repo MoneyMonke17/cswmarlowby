@@ -73,7 +73,7 @@
 </figure>
 
 <section class="section--tight wrap" aria-labelledby="values-title">
-  <h2 id="values-title" class="title-serif reveal" style="font-size:var(--step-3);margin-bottom:2.5rem">What we believe</h2>
+  <h2 id="values-title" class="title-caps reveal" style="font-size:var(--step-3);margin-bottom:2.5rem">What we believe</h2>
   <div class="values">
     <article class="value reveal">
       <span class="value__n">01</span>
@@ -112,7 +112,7 @@
 
 <section class="section wrap" id="team" aria-labelledby="team-title">
   <p class="eyebrow eyebrow--accent reveal">The team</p>
-  <h2 id="team-title" class="title-serif reveal" style="font-size:var(--step-3);margin:1rem 0 1rem">Who built this site</h2>
+  <h2 id="team-title" class="title-caps reveal" style="font-size:var(--step-3);margin:1rem 0 1rem">Who built this site</h2>
   <p class="reveal text-muted" style="max-width:60ch;margin-bottom:2.5rem">Marlowby’s website was designed and coded by our BPA Website Design &amp; Development team. Each member led one part of the project.</p>
   <div class="team">
     <article class="member reveal" style="--c:#e0913a">
@@ -155,7 +155,17 @@
   <div class="wrap">
     <div class="footer-top">
       <p class="footer-title reveal">We put a whole city in a box. <em>Imagine what’s in the next one.</em></p>
-      <a class="btn btn--orange btn--lg reveal" style="--d:.1s" href="subscribe.html">Start my subscription</a>
+      <div class="footer-cta reveal" style="--d:.1s">
+        <a class="btn btn--orange btn--lg" href="subscribe.html">Start my subscription</a>
+        <form class="footer-news" data-news action="#" novalidate>
+          <label for="news-email" class="caps">Get the next city first</label>
+          <div class="footer-news__row">
+            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="footer-news__btn" type="submit" aria-label="Join the list">→</button>
+          </div>
+          <p class="footer-news__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
     <div class="footer-cols">
       <div>

@@ -79,7 +79,7 @@ function openCity(id) {
     </div>
     <div class="city-dialog__body">
       <p class="eyebrow eyebrow--accent">${c.region} · ${c.theme}</p>
-      <h2 id="dialog-title" class="title-serif" style="font-size:var(--step-3)">${c.city}, ${c.state}</h2>
+      <h2 id="dialog-title" class="title-caps" style="font-size:var(--step-3)">${c.city}, ${c.state}</h2>
       <p style="color:var(--fg-dim);margin:0">${c.blurb}</p>
       <h3 class="mono caps" style="font-size:.75rem;color:var(--muted)">What’s inside</h3>
       <ol class="items">
